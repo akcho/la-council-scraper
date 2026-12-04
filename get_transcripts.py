@@ -8,7 +8,13 @@ import subprocess
 import re
 import time
 import os
+import tempfile
 from typing import Optional
+
+# Optional proxy for YouTube requests only. YouTube blocks caption downloads
+# from datacenter IPs (e.g. GitHub Actions runners), so in CI this should be a
+# residential proxy URL like http://user:pass@host:port. Unset = direct.
+YT_PROXY_ENV = "YT_PROXY"
 
 def parse_vtt(vtt_content: str) -> str:
     """Parse VTT subtitle file and extract text only."""
@@ -42,16 +48,17 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
 
     print(f"📺 Fetching transcript from {video_url}...")
 
+    rate_limited = False
     for attempt in range(max_retries):
         if attempt > 0:
-            wait_time = 10 * attempt  # 10s, 20s, 30s
+            # Back off longer after a 429 (rate limit) than after a bot check
+            wait_time = (45 if rate_limited else 10) * attempt
             print(f"⏳ Retry {attempt + 1}/{max_retries} after {wait_time}s...")
             time.sleep(wait_time)
 
         try:
-            # Clean up any previous vtt file
-            if os.path.exists('transcript.en.vtt'):
-                os.remove('transcript.en.vtt')
+            tmpdir = tempfile.mkdtemp(prefix="transcript_")
+            vtt_path = os.path.join(tmpdir, 'transcript.en.vtt')
 
             # Use yt-dlp to get auto-generated captions
             cmd = [
@@ -60,21 +67,24 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
                 '--write-auto-subs',  # Get auto-generated captions
                 '--sub-lang', 'en',  # English
                 '--sub-format', 'vtt',  # WebVTT format
-                '--output', 'transcript',  # Output filename
-                video_url
+                '--output', os.path.join(tmpdir, 'transcript'),
             ]
+            proxy = os.environ.get(YT_PROXY_ENV)
+            if proxy:
+                cmd += ['--proxy', proxy]
+            cmd.append(video_url)
 
             result = subprocess.run(
                 cmd,
                 capture_output=True,
                 text=True,
-                timeout=120  # 2 minutes for longer videos
+                timeout=180  # 3 minutes; proxies add latency
             )
 
             if result.returncode == 0:
                 # Read the generated VTT file
                 try:
-                    with open('transcript.en.vtt', 'r', encoding='utf-8') as f:
+                    with open(vtt_path, 'r', encoding='utf-8') as f:
                         vtt_content = f.read()
 
                     # Parse VTT to extract just the text
@@ -86,9 +96,13 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
                     continue  # Retry
             else:
                 stderr = result.stderr
-                # Check if it's a bot detection error (retriable)
+                # Bot detection and rate limiting are retriable
                 if 'Sign in to confirm' in stderr or 'bot' in stderr.lower():
                     print(f"⚠️  Bot detection on attempt {attempt + 1}, will retry...")
+                    continue
+                if '429' in stderr or 'Too Many Requests' in stderr:
+                    rate_limited = True
+                    print(f"⚠️  Rate limited (429) on attempt {attempt + 1}, will retry...")
                     continue
                 else:
                     print(f"❌ yt-dlp error: {stderr}")

@@ -104,6 +104,7 @@ def load_all_attachments() -> List[Dict]:
             data = json.load(f)
 
         council_file = data["council_file"]
+        last_seen = data.get("last_seen") or ""
 
         for attachment in data.get("attachments", []):
             # Skip if already has summary
@@ -112,6 +113,7 @@ def load_all_attachments() -> List[Dict]:
 
             # Add council file context
             attachment["council_file"] = council_file
+            attachment["last_seen"] = last_seen
             all_attachments.append(attachment)
 
     return all_attachments
@@ -474,6 +476,8 @@ def main():
                         help="Number of 'other' docs to sample in stage 2 (default: 150)")
     parser.add_argument("--stats-only", action="store_true",
                         help="Show statistics only, don't process")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="Process at most N documents, newest council files first")
     parser.add_argument("--yes", "-y", action="store_true",
                         help="Skip confirmation prompt and start processing immediately")
 
@@ -499,6 +503,11 @@ def main():
     if not documents:
         print("\n✅ No documents to process in this stage")
         return 0
+
+    if args.limit is not None and len(documents) > args.limit:
+        documents.sort(key=lambda a: a.get("last_seen", ""), reverse=True)
+        print(f"   Limiting to the {args.limit} most recent of {len(documents)} documents")
+        documents = documents[:args.limit]
 
     # Estimate cost
     cost_per_pdf = 0.0058

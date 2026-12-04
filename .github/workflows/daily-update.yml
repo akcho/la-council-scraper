@@ -2,19 +2,29 @@ name: Daily Council Update
 
 on:
   schedule:
-    # Run at 6am PT (2pm UTC) every day
-    # LA City Council meetings are typically Tue/Wed/Fri, videos upload within 24hrs
+    # 14:00 UTC = 6am PST / 7am PDT. Council meets Tue/Wed/Fri; videos post within ~24h.
     - cron: '0 14 * * *'
 
-  # Allow manual trigger
+  # Manual trigger (Actions tab -> Daily Council Update -> Run workflow)
   workflow_dispatch:
+    inputs:
+      pdf_limit:
+        description: 'Max new PDF summaries this run (0 = skip)'
+        required: false
+        default: '40'
 
 permissions:
   contents: write
 
+# Never let two runs push at the same time
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -24,227 +34,51 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+          cache: pip
 
-      - name: Set up Node.js (for yt-dlp)
-        uses: actions/setup-node@v4
+      # yt-dlp needs a JavaScript runtime to solve YouTube's challenges; Deno is its default
+      - name: Set up Deno (for yt-dlp)
+        uses: denoland/setup-deno@v2
         with:
-          node-version: '20'
-
-      - name: Cache pip dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
+          deno-version: v2.x
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch latest meetings
-        run: python fetch_meetings.py
-
-      - name: Find new meetings to process
-        id: check_new
-        run: |
-          python -c "
-          import json
-          import os
-
-          # Load meetings
-          with open('recent_meetings.json') as f:
-              meetings = json.load(f)
-
-          # Load already processed meetings
-          processed_file = 'data/processed_meetings.txt'
-          processed = set()
-          if os.path.exists(processed_file):
-              with open(processed_file) as f:
-                  processed = set(line.strip() for line in f if line.strip())
-
-          # Only process these meeting types
-          TARGET_TYPES = ['City Council Meeting', 'Housing and Homelessness Committee']
-
-          # Find meetings with video that haven't been processed
-          new_meetings = []
-          for m in meetings:
-              title = m.get('title', '')
-              # Check if it's a target type (exact match, not SAP/SPECIAL variants)
-              is_target = any(title == t or title.startswith(t + ' -') and 'SAP' not in title for t in TARGET_TYPES)
-
-              if m.get('videoUrl') and str(m['id']) not in processed and is_target:
-                  new_meetings.append(m)
-
-          if new_meetings:
-              print(f'Found {len(new_meetings)} new meeting(s) to process:')
-              for m in new_meetings:
-                  print(f'  - {m[\"id\"]}: {m[\"title\"]} ({m[\"date\"]})')
-
-              # Save list of meeting IDs to process
-              ids = ','.join(str(m['id']) for m in new_meetings)
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-                  f.write('NEW_MEETINGS=true\n')
-                  f.write(f'MEETING_IDS={ids}\n')
-                  f.write(f'MEETING_COUNT={len(new_meetings)}\n')
-          else:
-              print('No new meetings to process')
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-                  f.write('NEW_MEETINGS=false\n')
-          "
-
-      - name: Parse agendas
-        if: steps.check_new.outputs.NEW_MEETINGS == 'true'
-        run: python parse_agendas.py
-
-      - name: Process each meeting
-        if: steps.check_new.outputs.NEW_MEETINGS == 'true'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          IFS=',' read -ra MEETING_IDS <<< "${{ steps.check_new.outputs.MEETING_IDS }}"
-
-          for meeting_id in "${MEETING_IDS[@]}"; do
-            echo "=========================================="
-            echo "Processing meeting $meeting_id"
-            echo "=========================================="
-
-            # Download transcript for this meeting
-            python -c "
-          import json
-          from get_transcripts import get_youtube_transcript
-
-          with open('recent_meetings.json') as f:
-              meetings = json.load(f)
-
-          meeting = next((m for m in meetings if str(m['id']) == '$meeting_id'), None)
-          if meeting and meeting.get('videoUrl'):
-              transcript = get_youtube_transcript(meeting['videoUrl'])
-              if transcript:
-                  with open(f'data/transcripts/meeting_{meeting[\"id\"]}_transcript.txt', 'w') as f:
-                      f.write(transcript)
-                  print(f'Saved transcript for meeting {meeting[\"id\"]}')
-              else:
-                  print(f'No transcript available for meeting {meeting[\"id\"]}')
-          "
-
-            # Generate summary for this meeting
-            python -c "
-          import json
-          import os
-          from summarize_meeting import summarize_with_claude, format_summary_for_reddit
-
-          meeting_id = '$meeting_id'
-          transcript_file = f'data/transcripts/meeting_{meeting_id}_transcript.txt'
-
-          if not os.path.exists(transcript_file):
-              print(f'No transcript for meeting {meeting_id}, skipping')
-              exit(0)
-
-          with open('recent_meetings.json') as f:
-              meetings = json.load(f)
-
-          meeting = next((m for m in meetings if str(m['id']) == meeting_id), None)
-          if not meeting:
-              print(f'Meeting {meeting_id} not found')
-              exit(0)
-
-          with open(transcript_file) as f:
-              transcript = f.read()
-
-          summary = summarize_with_claude(transcript)
-          if summary:
-              # Save summary
-              os.makedirs('data/video_summaries', exist_ok=True)
-              summary_data = {
-                  'meeting_id': int(meeting_id),
-                  'video_url': meeting.get('videoUrl'),
-                  'summary': summary,
-                  'transcript_length': len(transcript)
-              }
-              with open(f'data/video_summaries/meeting_{meeting_id}_summary.json', 'w') as f:
-                  json.dump(summary_data, f, indent=2)
-
-              # Generate reddit comment
-              reddit_comment = format_summary_for_reddit(meeting, summary)
-              with open(f'meeting_{meeting_id}_reddit_comment.md', 'w') as f:
-                  f.write(reddit_comment)
-
-              print(f'Generated summary for meeting {meeting_id}')
-          "
-
-            # Mark as processed
-            mkdir -p data
-            echo "$meeting_id" >> data/processed_meetings.txt
-
-            echo "Completed meeting $meeting_id"
-            echo ""
-          done
-
-      - name: Generate site
-        if: steps.check_new.outputs.NEW_MEETINGS == 'true'
-        run: |
-          python generate_site.py
-          python aggregate_council_files.py
-          python generate_councilfile_pages.py
-
-      - name: Commit changes
-        if: steps.check_new.outputs.NEW_MEETINGS == 'true'
+      - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/processed_meetings.txt
-          git add "meeting_*_reddit_comment.md" || true
-          git commit -m "Add summaries for ${{ steps.check_new.outputs.MEETING_COUNT }} meeting(s)" || true
-          git push || true
+
+      - name: Run pipeline
+        id: pipeline
+        continue-on-error: true   # still commit + deploy partial progress; fail the job at the end
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Residential proxy used ONLY for YouTube caption downloads (GitHub's IPs are blocked)
+          YT_PROXY: ${{ secrets.YT_PROXY }}
+          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '40' }}
+        run: python run_pipeline.py --no-deploy
+
+      - name: Commit data
+        run: |
+          git add data/processed_meetings.txt data/agendas data/video_summaries data/pdf_summaries
+          [ -d data/transcripts ] && git add data/transcripts
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "Daily update: new summaries $(date -u '+%Y-%m-%d')"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Deploy to GitHub Pages
-        if: steps.check_new.outputs.NEW_MEETINGS == 'true'
+        run: ./deploy.sh
+
+      - name: Fail if pipeline reported failures
+        if: steps.pipeline.outcome == 'failure'
         run: |
-          # Deploy site to gh-pages branch using worktree (avoids checkout conflicts)
-          TEMP_DIR=$(mktemp -d)
-          cp -r site/* "$TEMP_DIR/"
-
-          # Use a separate directory for gh-pages worktree
-          WORKTREE_DIR=$(mktemp -d)
-
-          # Fetch gh-pages or create it
-          git fetch origin gh-pages:gh-pages 2>/dev/null || true
-
-          if git show-ref --verify --quiet refs/heads/gh-pages; then
-            git worktree add "$WORKTREE_DIR" gh-pages
-          else
-            git worktree add --detach "$WORKTREE_DIR"
-            cd "$WORKTREE_DIR"
-            git checkout --orphan gh-pages
-            git rm -rf . 2>/dev/null || true
-            cd - > /dev/null
-          fi
-
-          # Copy site files and commit
-          rm -rf "$WORKTREE_DIR"/* 2>/dev/null || true
-          cp -r "$TEMP_DIR"/* "$WORKTREE_DIR/"
-
-          cd "$WORKTREE_DIR"
-          git add -A
-          git commit -m "Deploy site $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
-          git push origin gh-pages
-          cd - > /dev/null
-
-          # Cleanup
-          rm -rf "$TEMP_DIR"
-          git worktree remove "$WORKTREE_DIR" --force 2>/dev/null || rm -rf "$WORKTREE_DIR"
-
-      - name: Summary
-        run: |
-          if [ "${{ steps.check_new.outputs.NEW_MEETINGS }}" == "true" ]; then
-            echo "### Processed ${{ steps.check_new.outputs.MEETING_COUNT }} meeting(s)" >> $GITHUB_STEP_SUMMARY
-            echo "" >> $GITHUB_STEP_SUMMARY
-            echo "Meeting IDs: ${{ steps.check_new.outputs.MEETING_IDS }}" >> $GITHUB_STEP_SUMMARY
-            echo "" >> $GITHUB_STEP_SUMMARY
-            echo "**Site updated:** https://councilreader.com" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "### No new meetings to process" >> $GITHUB_STEP_SUMMARY
-            echo "Only tracking: City Council Meeting, Housing and Homelessness Committee" >> $GITHUB_STEP_SUMMARY
-          fi
+          echo "::error::Pipeline reported failures (overdue meetings or PDF step). See the 'Run pipeline' step and the job summary."
+          exit 1

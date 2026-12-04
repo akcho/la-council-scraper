@@ -24,20 +24,18 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env and add your Anthropic API key
 
-# 3. Run the pipeline
-python run_pipeline.py                    # Fetch and process data
-python generate_site.py                   # Generate meeting pages
-python generate_councilfile_pages.py      # Generate council file pages
-
-# 4. Deploy
-./deploy.sh
+# 3. Run the full pipeline (fetch, summarize, build, deploy)
+python run_pipeline.py                    # add --no-deploy to build only
 ```
+
+In production this runs automatically every day on GitHub Actions; see
+[DEPLOYMENT.md](DEPLOYMENT.md#automated-daily-updates).
 
 ## Project Structure
 
 ```
 la-council-scraper/
-├── data/                      # Processed data (git-ignored)
+├── data/                      # Pipeline data (agendas + summaries are committed)
 │   ├── agendas/              # Parsed meeting agendas (JSON)
 │   ├── councilfiles/         # Aggregated council file data (JSON)
 │   ├── pdf_summaries/        # AI summaries of PDF attachments

@@ -39,6 +39,9 @@ cp -r site/* "$TEMP_DIR/"
 # Use git worktree for clean branch switching (no stash needed)
 WORKTREE_DIR=$(mktemp -d)
 
+# Sync local gh-pages with the remote (CI checkouts only have the default branch)
+git fetch origin +gh-pages:gh-pages 2>/dev/null || true
+
 # Check if gh-pages exists remotely or locally
 if git show-ref --verify --quiet refs/heads/gh-pages; then
     git worktree add "$WORKTREE_DIR" gh-pages
