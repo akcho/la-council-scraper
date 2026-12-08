@@ -83,19 +83,49 @@ Edit `site_config.json` to add your analytics domain:
 
 Then regenerate the site with `python generate_site.py`.
 
-## Workflow
+## Automated Daily Updates
 
-1. Run the pipeline to fetch new meetings and parse agendas:
-   ```bash
-   python run_pipeline.py
-   ```
+`.github/workflows/daily-update.yml` runs `run_pipeline.py` every day at 14:00 UTC
+(6am PST / 7am PDT). Each run:
 
-2. Deploy to GitHub Pages:
-   ```bash
-   ./deploy.sh
-   ```
+1. Fetches recent meetings from PrimeGov and parses new agendas
+2. Downloads YouTube captions and writes a summary for each new City Council /
+   Housing and Homelessness Committee meeting
+3. Summarizes up to 40 new high-value PDF attachments (staff reports, findings,
+   appeals, conditions), newest council files first
+4. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
+   `data/transcripts`) to `master`, then rebuilds and deploys `gh-pages`
 
-That's it! The script handles generation and deployment automatically.
+### One-time setup
+
+Add these under **Settings → Secrets and variables → Actions**:
+
+| Secret | What it is |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API key used for meeting and PDF summaries |
+| `YT_PROXY` | *Optional.* Residential proxy URL, e.g. `http://user:pass@host:port`, used **only** for YouTube caption downloads. Start without it: yt-dlp with Deno and browser impersonation often gets through from datacenter IPs. Add it if runs keep failing with "no transcript" ("Sign in to confirm you're not a bot" / HTTP 429 in the logs). |
+
+Then make sure the workflow is enabled (**Actions → Daily Council Update → Enable workflow**).
+Scheduled runs only use the workflow file on the default branch (`master`).
+
+### When a run fails
+
+A run is marked failed (and GitHub emails you) when:
+
+- a target meeting with video is more than 2 days old and still has no summary
+  (usually the YouTube proxy stopped working, or the API key is out of credit), or
+- the PDF summarization step errors.
+
+Meetings younger than 2 days that have no captions yet are retried on the next run
+without failing. Partial progress is still committed and deployed. The job summary
+lists what was created, what is waiting, and what is overdue.
+
+### Manual runs
+
+- **Actions → Daily Council Update → Run workflow** runs it now. Raise `pdf_limit`
+  to work through the PDF backlog faster (each PDF costs roughly half a cent).
+- Locally: `python run_pipeline.py` (or `--no-deploy`, `--pdf-limit N`). Set
+  `YT_PROXY` in `.env` only if your own IP is blocked by YouTube.
 
 ## Directory Structure
 

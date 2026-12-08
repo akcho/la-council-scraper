@@ -1,37 +1,59 @@
 #!/usr/bin/env python3
 """
-Full pipeline: Fetch meetings -> Get transcripts -> Summarize -> Deploy site
+Full pipeline: Fetch meetings -> Parse agendas -> Transcripts + meeting summaries
+-> PDF summaries -> Build site -> (optionally) deploy.
 
-Run this to update councilreader.com with new meeting summaries.
+This is the single entry point for both scheduled runs (GitHub Actions,
+.github/workflows/daily-update.yml) and manual local runs.
 
 Usage:
-    python run_pipeline.py              # Full pipeline with deploy
-    python run_pipeline.py --no-deploy  # Skip deployment (local testing)
+    python run_pipeline.py                  # Full pipeline with deploy
+    python run_pipeline.py --no-deploy      # Build only (CI deploys separately)
+    python run_pipeline.py --pdf-limit 200  # Summarize up to 200 new PDFs (default 40)
+    python run_pipeline.py --pdf-limit 0    # Skip PDF summaries
+
+Exit code is 1 if a meeting that should be summarized by now could not be
+(transcript or summary failure for a meeting older than GRACE_DAYS), so a
+scheduled run that silently stalls shows up as a failed run instead.
 """
 
+import argparse
+import json
+import os
 import subprocess
 import sys
-import os
-import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
+
+# Only process these meeting types
+TARGET_COMMITTEES = {1, 104}  # City Council, Housing and Homelessness Committee
+
+# YouTube auto-captions can take a while after a meeting airs. A failure for a
+# meeting younger than this is expected and only a warning.
+GRACE_DAYS = 2
 
 
 def run_command(cmd, description, allow_fail=False):
     """Run a command and handle errors."""
     print(f"\n{'='*60}")
     print(f"📋 {description}")
-    print(f"{'='*60}\n")
+    print(f"{'='*60}\n", flush=True)
 
     result = subprocess.run(cmd, shell=True)
     if result.returncode != 0:
         if allow_fail:
-            print(f"\n⚠️  Warning: {description} (continuing anyway)")
+            print(f"\n⚠️  Warning: {description} failed (continuing anyway)")
             return False
-        else:
-            print(f"\n❌ Error in: {description}")
-            sys.exit(1)
+        print(f"\n❌ Error in: {description}")
+        sys.exit(1)
     return True
+
+
+def parse_meeting_date(meeting):
+    try:
+        return datetime.strptime(meeting.get('date', ''), "%b %d, %Y")
+    except ValueError:
+        return None
 
 
 def get_meetings_needing_summaries():
@@ -42,156 +64,181 @@ def get_meetings_needing_summaries():
     with open('recent_meetings.json') as f:
         meetings = json.load(f)
 
-    # Only process these meeting types
-    TARGET_COMMITTEES = {1, 104}  # City Council, Housing Committee
-
     needs_summary = []
     for m in meetings:
-        meeting_id = m['id']
-        committee_id = m.get('committeeId')
-
-        # Skip non-target committees
-        if committee_id not in TARGET_COMMITTEES:
+        if m.get('committeeId') not in TARGET_COMMITTEES:
+            continue
+        # Skip SAP (Sign Language) and special variants
+        title = m.get('title', '')
+        if 'SAP' in title or 'SPECIAL' in title:
             continue
 
-        # Skip SAP (Sign Language) meetings
-        if 'SAP' in m.get('title', ''):
-            continue
-
-        # Check if has video but no summary
         has_video = bool(m.get('videoUrl'))
-        summary_file = Path(f"data/video_summaries/meeting_{meeting_id}_summary.json")
-        has_summary = summary_file.exists()
-
-        if has_video and not has_summary:
+        summary_file = Path(f"data/video_summaries/meeting_{m['id']}_summary.json")
+        if has_video and not summary_file.exists():
             needs_summary.append(m)
 
     return needs_summary
 
 
 def process_meeting(meeting):
-    """Download transcript and generate summary for a single meeting."""
+    """Download transcript and generate summary for a single meeting.
+
+    Returns None on success, or a short reason string on failure.
+    """
     from get_transcripts import get_youtube_transcript
     from summarize_meeting import summarize_with_claude
 
     meeting_id = meeting['id']
     video_url = meeting.get('videoUrl')
-    title = meeting.get('title', 'Meeting')
-    date = meeting.get('date', '')
 
-    print(f"\n📋 Processing: {title} ({date})")
+    print(f"\n📋 Processing: {meeting.get('title', 'Meeting')} ({meeting.get('date', '')})")
     print(f"   Meeting ID: {meeting_id}")
-    print(f"   Video: {video_url}")
+    print(f"   Video: {video_url}", flush=True)
 
-    # Step 1: Get transcript
-    transcript = get_youtube_transcript(video_url)
-    if not transcript:
-        print(f"   ⚠️  No transcript available (captions may not be ready yet)")
-        return False
-
-    # Save transcript
+    # Step 1: Transcript (reuse a saved one if a previous run got this far)
     transcript_dir = Path('data/transcripts')
     transcript_dir.mkdir(parents=True, exist_ok=True)
     transcript_file = transcript_dir / f"meeting_{meeting_id}_transcript.txt"
-    with open(transcript_file, 'w') as f:
-        f.write(transcript)
-    print(f"   ✅ Saved transcript: {len(transcript):,} characters")
 
-    # Step 2: Generate summary
+    if transcript_file.exists():
+        transcript = transcript_file.read_text()
+        print(f"   ♻️  Using saved transcript ({len(transcript):,} chars)")
+    else:
+        transcript = get_youtube_transcript(video_url)
+        if not transcript:
+            return "no transcript"
+        transcript_file.write_text(transcript)
+        print(f"   ✅ Saved transcript: {len(transcript):,} characters")
+
+    # Step 2: Summary
     try:
         full_summary, newsletter_blurb = summarize_with_claude(transcript)
     except Exception as e:
         print(f"   ❌ Summarization failed: {e}")
-        return False
+        return f"summary failed: {e}"
+    if not full_summary:
+        return "summary failed: empty response"
 
-    # Save summary to permanent location
     summary_dir = Path('data/video_summaries')
     summary_dir.mkdir(parents=True, exist_ok=True)
-    summary_file = summary_dir / f"meeting_{meeting_id}_summary.json"
-
     summary_data = {
         'meeting_id': meeting_id,
         'summary': full_summary,
         'newsletter_blurb': newsletter_blurb,
-        'video_url': video_url
+        'video_url': video_url,
+        'transcript_length': len(transcript),
     }
-    with open(summary_file, 'w') as f:
+    with open(summary_dir / f"meeting_{meeting_id}_summary.json", 'w') as f:
         json.dump(summary_data, f, indent=2)
-    print(f"   ✅ Saved summary")
 
-    return True
+    with open('data/processed_meetings.txt', 'a') as f:
+        f.write(f"{meeting_id}\n")
+
+    print("   ✅ Saved summary")
+    return None
+
+
+def write_step_summary(lines):
+    """Append markdown to the GitHub Actions job summary, if running in CI."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if path:
+        with open(path, 'a') as f:
+            f.write("\n".join(lines) + "\n")
 
 
 def main():
-    """Run the full pipeline."""
-    deploy = '--no-deploy' not in sys.argv
+    parser = argparse.ArgumentParser(description="Council Reader full pipeline")
+    parser.add_argument('--no-deploy', action='store_true', help="Build the site but don't deploy")
+    parser.add_argument('--pdf-limit', type=int, default=int(os.environ.get('PDF_LIMIT', 40)),
+                        help="Max new PDF summaries per run, newest first (0 = skip). Default 40.")
+    args = parser.parse_args()
 
     print("=" * 60)
     print("Council Reader - Full Pipeline")
     print(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
-    # Step 1: Fetch latest meetings
-    run_command(
-        "python fetch_meetings.py",
-        "Step 1/5: Fetching latest meetings from PrimeGov"
-    )
+    run_command("python fetch_meetings.py", "Step 1/6: Fetching latest meetings from PrimeGov")
+    run_command("python parse_agendas.py", "Step 2/6: Parsing meeting agendas")
 
-    # Step 2: Parse agendas
-    run_command(
-        "python parse_agendas.py",
-        "Step 2/5: Parsing meeting agendas"
-    )
-
-    # Step 3: Process meetings that need summaries
+    # Step 3: meeting summaries
     print(f"\n{'='*60}")
-    print("📋 Step 3/5: Generating summaries for new meetings")
+    print("📋 Step 3/6: Generating summaries for new meetings")
     print(f"{'='*60}\n")
 
-    meetings_to_process = get_meetings_needing_summaries()
-    if not meetings_to_process:
+    meetings = get_meetings_needing_summaries()
+    created, waiting, overdue = [], [], []
+    if not meetings:
         print("No new meetings need summaries.")
     else:
-        print(f"Found {len(meetings_to_process)} meeting(s) needing summaries:")
-        for m in meetings_to_process:
+        print(f"Found {len(meetings)} meeting(s) needing summaries:")
+        for m in meetings:
             print(f"  - {m['id']}: {m.get('title', 'Meeting')} ({m.get('date', '')})")
 
-        summaries_created = 0
-        for meeting in meetings_to_process:
-            if process_meeting(meeting):
-                summaries_created += 1
+        cutoff = datetime.now() - timedelta(days=GRACE_DAYS)
+        for m in meetings:
+            reason = process_meeting(m)
+            label = f"{m['id']} {m.get('title', '')} ({m.get('date', '')})"
+            if reason is None:
+                created.append(label)
+                continue
+            date = parse_meeting_date(m)
+            if date and date > cutoff:
+                print(f"   ⏳ {reason} - meeting is recent, will retry next run")
+                waiting.append(f"{label}: {reason}")
+            else:
+                print(f"   ❌ {reason} - meeting is past the {GRACE_DAYS}-day grace period")
+                overdue.append(f"{label}: {reason}")
 
-        print(f"\n✅ Created {summaries_created} summary(ies)")
+        print(f"\n✅ Created {len(created)} summary(ies)")
 
-    # Step 4: Generate site
-    run_command(
-        "python generate_site.py",
-        "Step 4/5: Generating site HTML"
-    )
-
-    # Step 5: Deploy (optional)
-    if deploy:
-        run_command(
-            "./deploy.sh",
-            "Step 5/5: Deploying to councilreader.com"
+    # Step 4: PDF summaries for high-value attachments (needs council file data)
+    run_command("python aggregate_council_files.py", "Step 4/6: Aggregating council files")
+    pdf_ok = True
+    if args.pdf_limit > 0:
+        pdf_ok = run_command(
+            f"python process_pdfs_staged.py --stage 1 --limit {args.pdf_limit} --yes",
+            f"Step 4/6: Summarizing up to {args.pdf_limit} new PDF attachments",
+            allow_fail=True,
         )
+        # Re-aggregate so new PDF summaries show up on council file pages
+        run_command("python aggregate_council_files.py", "Step 4/6: Re-aggregating council files")
     else:
-        print(f"\n{'='*60}")
-        print("⏭️  Step 5/5: Skipping deployment (--no-deploy)")
-        print(f"{'='*60}\n")
+        print("\n⏭️  Skipping PDF summaries (--pdf-limit 0)")
 
-    print("\n" + "=" * 60)
-    print("✅ PIPELINE COMPLETE!")
-    print("=" * 60)
+    # Step 5: site
+    run_command("python generate_site.py", "Step 5/6: Generating site HTML")
+    run_command("python generate_councilfile_pages.py", "Step 5/6: Generating council file pages")
 
-    if deploy:
-        print("\n🌐 Site updated at: https://councilreader.com")
+    # Step 6: deploy
+    if args.no_deploy:
+        print(f"\n⏭️  Step 6/6: Skipping deployment (--no-deploy)")
     else:
-        print("\n📁 Site generated locally in: site/")
-        print("   Run ./deploy.sh to push to production")
+        run_command("./deploy.sh", "Step 6/6: Deploying to councilreader.com")
 
-    print()
+    # Report
+    report = ["## Council Reader daily run", ""]
+    report.append(f"- Meeting summaries created: {len(created)}")
+    report += [f"  - {x}" for x in created]
+    if waiting:
+        report.append(f"- Waiting on captions (recent meetings, will retry): {len(waiting)}")
+        report += [f"  - {x}" for x in waiting]
+    if overdue:
+        report.append(f"- **Overdue failures: {len(overdue)}**")
+        report += [f"  - {x}" for x in overdue]
+    if not pdf_ok:
+        report.append("- **PDF summarization step failed** (see logs)")
+    print("\n" + "\n".join(report))
+    write_step_summary(report)
+
+    if overdue or not pdf_ok:
+        print("\n❌ Pipeline finished with failures")
+        return 1
+
+    print("\n✅ PIPELINE COMPLETE!")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

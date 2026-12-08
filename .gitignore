@@ -24,6 +24,10 @@ env/
 !site_config.json
 !data/agendas/*.json
 !data/processed_meetings.txt
+# Pipeline outputs that must persist between CI runs
+!data/video_summaries/*.json
+!data/pdf_summaries/*.json
+!data/transcripts/*.txt
 *.md
 !README.md
 !DEPLOYMENT.md

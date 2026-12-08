@@ -1,8 +1,9 @@
 requests
 beautifulsoup4
 playwright
-yt-dlp
+yt-dlp[default,curl-cffi]
 anthropic
 python-dotenv
 jinja2
 praw
+pypdf
