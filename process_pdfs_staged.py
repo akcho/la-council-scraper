@@ -204,7 +204,7 @@ def extract_first_n_pages(pdf_content: bytes, max_pages: int = 100) -> bytes:
     return output_buffer.read()
 
 
-def summarize_pdf_with_claude(pdf_content: bytes, filename: str, council_file: str, max_retries: int = 3, extract_pages: bool = False) -> Tuple[str, Dict]:
+def summarize_pdf_with_claude(pdf_content: bytes, filename: str, council_file: str, max_retries: int = 3, extract_pages: int = 0) -> Tuple[str, Dict]:
     """
     Send PDF to Claude Haiku 4.5 for summarization with retry logic.
 
@@ -213,7 +213,7 @@ def summarize_pdf_with_claude(pdf_content: bytes, filename: str, council_file: s
         filename: Original filename
         council_file: Council file number
         max_retries: Maximum retry attempts for rate limiting
-        extract_pages: Whether to extract first 100 pages (for large PDFs)
+        extract_pages: If nonzero, only send the first N pages (for large PDFs)
 
     Returns:
         Tuple of (summary text, usage stats dict)
@@ -225,12 +225,12 @@ def summarize_pdf_with_claude(pdf_content: bytes, filename: str, council_file: s
     # Keep original content for potential retry
     original_pdf_content = pdf_content
 
-    # Extract first 100 pages if requested
+    # Extract the first N pages if requested
     if extract_pages:
         try:
             reader = PdfReader(io.BytesIO(pdf_content))
             original_pages = len(reader.pages)
-            pdf_content = extract_first_n_pages(pdf_content, max_pages=100)
+            pdf_content = extract_first_n_pages(pdf_content, max_pages=extract_pages)
             reader_new = PdfReader(io.BytesIO(pdf_content))
             extracted_pages = len(reader_new.pages)
             print(f"   📑 Extracted {extracted_pages} of {original_pages} pages")
@@ -320,14 +320,13 @@ If this is an appeal, explain what is being appealed and the appellant's concern
                   "request_too_large" in error_str or
                   "prompt is too long" in error_str):
 
-                if not extract_pages:
-                    # First time seeing this error - retry with page extraction
+                # Retry with progressively fewer pages: 100, then 40, then 15
+                smaller = [n for n in (100, 40, 15) if not extract_pages or n < extract_pages]
+                if smaller:
                     print(f"   ⚠️  PDF too large ({error_str.split(':')[0]})")
-                    print(f"   🔄 Retrying with first 100 pages extracted...")
-                    return summarize_pdf_with_claude(original_pdf_content, filename, council_file, max_retries, extract_pages=True)
-                else:
-                    # Already tried page extraction, still failed
-                    raise
+                    print(f"   🔄 Retrying with first {smaller[0]} pages extracted...")
+                    return summarize_pdf_with_claude(original_pdf_content, filename, council_file, max_retries, extract_pages=smaller[0])
+                raise
             else:
                 # Non-recoverable error, don't retry
                 raise
@@ -518,7 +517,7 @@ def main():
         documents = documents[:args.limit]
 
     # Estimate cost
-    cost_per_pdf = 0.0058
+    cost_per_pdf = 0.023  # observed average on the first CI run
     estimated_cost = len(documents) * cost_per_pdf
     print(f"\n💰 Estimated cost: ${estimated_cost:.2f} ({len(documents)} documents × ${cost_per_pdf})")
 

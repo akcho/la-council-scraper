@@ -11,7 +11,7 @@ on:
       pdf_limit:
         description: 'Max new PDF summaries this run (0 = skip)'
         required: false
-        default: '300'
+        default: '40'
 
 permissions:
   contents: write
@@ -59,7 +59,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Residential proxy used ONLY for YouTube caption downloads (GitHub's IPs are blocked)
           YT_PROXY: ${{ secrets.YT_PROXY }}
-          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '300' }}
+          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '40' }}
         run: python run_pipeline.py --no-deploy
 
       - name: Commit data
@@ -70,7 +70,7 @@ jobs:
             echo "No data changes to commit"
           else
             git commit -m "Daily update: new summaries $(date -u '+%Y-%m-%d')"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 

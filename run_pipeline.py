@@ -9,7 +9,7 @@ This is the single entry point for both scheduled runs (GitHub Actions,
 Usage:
     python run_pipeline.py                  # Full pipeline with deploy
     python run_pipeline.py --no-deploy      # Build only (CI deploys separately)
-    python run_pipeline.py --pdf-limit 100  # Summarize up to 100 new PDFs (default 300)
+    python run_pipeline.py --pdf-limit 100  # Summarize up to 100 new PDFs (default 40)
     python run_pipeline.py --pdf-limit 0    # Skip PDF summaries
 
 Exit code is 1 if a meeting that should be summarized by now could not be
@@ -34,7 +34,7 @@ GRACE_DAYS = 2
 
 # Defaults for the PDF step. The time budget keeps a big backlog from running
 # into the workflow's 2-hour timeout; whatever is left is picked up next run.
-DEFAULT_PDF_LIMIT = 300
+DEFAULT_PDF_LIMIT = 40
 DEFAULT_PDF_MAX_MINUTES = 60
 
 
