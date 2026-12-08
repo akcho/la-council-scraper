@@ -122,7 +122,6 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
         message = client.messages.create(
             model="claude-sonnet-4-20250514",  # Latest Claude model
             max_tokens=1500,  # ~500 word article + ~100 word newsletter
-            temperature=0.3,  # Lower temp for more factual output
             system=[
                 {
                     "type": "text",

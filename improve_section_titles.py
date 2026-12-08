@@ -97,7 +97,6 @@ Return ONLY the new title, nothing else."""
         response = client.messages.create(
             model="claude-sonnet-4-20250514",
             max_tokens=50,
-            temperature=0.3,
             messages=[{"role": "user", "content": prompt}]
         )
         return response.content[0].text.strip()
