@@ -9,7 +9,7 @@ This is the single entry point for both scheduled runs (GitHub Actions,
 Usage:
     python run_pipeline.py                  # Full pipeline with deploy
     python run_pipeline.py --no-deploy      # Build only (CI deploys separately)
-    python run_pipeline.py --pdf-limit 200  # Summarize up to 200 new PDFs (default 40)
+    python run_pipeline.py --pdf-limit 100  # Summarize up to 100 new PDFs (default 300)
     python run_pipeline.py --pdf-limit 0    # Skip PDF summaries
 
 Exit code is 1 if a meeting that should be summarized by now could not be
@@ -31,6 +31,11 @@ TARGET_COMMITTEES = {1, 104}  # City Council, Housing and Homelessness Committee
 # YouTube auto-captions can take a while after a meeting airs. A failure for a
 # meeting younger than this is expected and only a warning.
 GRACE_DAYS = 2
+
+# Defaults for the PDF step. The time budget keeps a big backlog from running
+# into the workflow's 2-hour timeout; whatever is left is picked up next run.
+DEFAULT_PDF_LIMIT = 300
+DEFAULT_PDF_MAX_MINUTES = 60
 
 
 def run_command(cmd, description, allow_fail=False):
@@ -150,8 +155,12 @@ def write_step_summary(lines):
 def main():
     parser = argparse.ArgumentParser(description="Council Reader full pipeline")
     parser.add_argument('--no-deploy', action='store_true', help="Build the site but don't deploy")
-    parser.add_argument('--pdf-limit', type=int, default=int(os.environ.get('PDF_LIMIT', 40)),
-                        help="Max new PDF summaries per run, newest first (0 = skip). Default 40.")
+    parser.add_argument('--pdf-limit', type=int,
+                        default=int(os.environ.get('PDF_LIMIT') or DEFAULT_PDF_LIMIT),
+                        help=f"Max new PDF summaries per run, newest first (0 = skip). Default {DEFAULT_PDF_LIMIT}.")
+    parser.add_argument('--pdf-max-minutes', type=float,
+                        default=float(os.environ.get('PDF_MAX_MINUTES') or DEFAULT_PDF_MAX_MINUTES),
+                        help=f"Stop starting new PDFs after this many minutes. Default {DEFAULT_PDF_MAX_MINUTES}.")
     args = parser.parse_args()
 
     print("=" * 60)
@@ -198,7 +207,8 @@ def main():
     pdf_ok = True
     if args.pdf_limit > 0:
         pdf_ok = run_command(
-            f"python process_pdfs_staged.py --stage 1 --limit {args.pdf_limit} --yes",
+            f"python process_pdfs_staged.py --stage 1 --limit {args.pdf_limit} "
+            f"--max-minutes {args.pdf_max_minutes:g} --yes",
             f"Step 4/6: Summarizing up to {args.pdf_limit} new PDF attachments",
             allow_fail=True,
         )

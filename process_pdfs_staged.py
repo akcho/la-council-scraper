@@ -359,8 +359,8 @@ def save_summary(history_id: str, summary: str, attachment: Dict, usage_stats: D
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
-def process_documents(documents: List[Dict], stage: int):
-    """Process a list of documents."""
+def process_documents(documents: List[Dict], stage: int, max_minutes: float = None):
+    """Process a list of documents, stopping early once max_minutes have elapsed."""
 
     print(f"\n{'=' * 70}")
     print(f"Processing Stage {stage}")
@@ -373,8 +373,14 @@ def process_documents(documents: List[Dict], stage: int):
     total_cost = 0.0
     processed = 0
     failed = 0
+    started = time.monotonic()
 
     for i, attachment in enumerate(documents, 1):
+        if max_minutes is not None and time.monotonic() - started > max_minutes * 60:
+            print(f"\n⏱️  Time budget of {max_minutes:g} min reached; "
+                  f"{len(documents) - i + 1} document(s) left for the next run")
+            break
+
         history_id = attachment["historyId"]
         filename = attachment.get("title", "")
         council_file = attachment["council_file"]
@@ -478,6 +484,8 @@ def main():
                         help="Show statistics only, don't process")
     parser.add_argument("--limit", type=int, default=None,
                         help="Process at most N documents, newest council files first")
+    parser.add_argument("--max-minutes", type=float, default=None,
+                        help="Stop starting new documents after this many minutes")
     parser.add_argument("--yes", "-y", action="store_true",
                         help="Skip confirmation prompt and start processing immediately")
 
@@ -524,7 +532,7 @@ def main():
         print("\n🚀 Starting processing (--yes flag provided)...")
 
     # Process documents
-    return process_documents(documents, args.stage)
+    return process_documents(documents, args.stage, args.max_minutes)
 
 
 if __name__ == "__main__":

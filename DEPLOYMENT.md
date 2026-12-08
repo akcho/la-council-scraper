@@ -91,8 +91,10 @@ Then regenerate the site with `python generate_site.py`.
 1. Fetches recent meetings from PrimeGov and parses new agendas
 2. Downloads YouTube captions and writes a summary for each new City Council /
    Housing and Homelessness Committee meeting
-3. Summarizes up to 40 new high-value PDF attachments (staff reports, findings,
-   appeals, conditions), newest council files first
+3. Summarizes up to 300 new high-value PDF attachments (staff reports, findings,
+   appeals, conditions), newest council files first, stopping after 60 minutes so
+   the job stays inside its 2-hour timeout. A backlog clears over a few days on its
+   own; each run picks up where the last stopped
 4. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`) to `master`, then rebuilds and deploys `gh-pages`
 
@@ -122,9 +124,9 @@ lists what was created, what is waiting, and what is overdue.
 
 ### Manual runs
 
-- **Actions → Daily Council Update → Run workflow** runs it now. Raise `pdf_limit`
-  to work through the PDF backlog faster (each PDF costs roughly half a cent).
-- Locally: `python run_pipeline.py` (or `--no-deploy`, `--pdf-limit N`). Set
+- **Actions → Daily Council Update → Run workflow** runs it now. `pdf_limit` caps
+  how many PDFs it summarizes (each costs roughly half a cent).
+- Locally: `python run_pipeline.py` (or `--no-deploy`, `--pdf-limit N`, `--pdf-max-minutes M`). Set
   `YT_PROXY` in `.env` only if your own IP is blocked by YouTube.
 
 ## Directory Structure

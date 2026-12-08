@@ -11,7 +11,7 @@ on:
       pdf_limit:
         description: 'Max new PDF summaries this run (0 = skip)'
         required: false
-        default: '40'
+        default: '300'
 
 permissions:
   contents: write
@@ -59,7 +59,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Residential proxy used ONLY for YouTube caption downloads (GitHub's IPs are blocked)
           YT_PROXY: ${{ secrets.YT_PROXY }}
-          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '40' }}
+          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '300' }}
         run: python run_pipeline.py --no-deploy
 
       - name: Commit data
