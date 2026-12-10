@@ -1,0 +1,14 @@
+{
+  "historyId": "9476aa53-7f24-4632-aa8b-354d22a5cbcd",
+  "council_file": "25-0073",
+  "meeting_id": 23766,
+  "original_filename": "Report from Los Angeles Fire Department dated 10-14-26",
+  "category": "staff_report",
+  "summary": "# Summary: LA Fire Department NSS Replacement and Workday Integration\n\n## What is Being Proposed?\nThe Los Angeles Fire Department (LAFD) is seeking to replace its legacy Network Staffing System (NSS) with new technology to resolve longstanding payroll and scheduling issues. The department is working with the Information Technology Agency (ITA) to evaluate solutions, including integrating with the City's Workday system. A Workday sandbox environment has been requested to test how various staffing scenarios work in practice before full implementation.\n\n## Why?\nThe NSS system, while used for internal scheduling and job assignments, creates significant payroll problems because it also houses critical human resources data—including firefighter certifications and skills that determine MOU-mandated bonuses. The current system cannot automatically process this information into employee compensation, requiring manual workarounds. This has resulted in widespread payroll errors affecting thousands of LAFD members, including retroactive payment issues and delayed bonuses.\n\n## Key Details\nThe report identifies seven specific ongoing payroll issues requiring resolution: retroactive overtime calculations (with $6.05 million processed in March 2025 for over 3,300 members), lack of transparency on retro payments, sick time discrepancies, inadequate time-entry integration, uncapped IOD (Injury on Duty) claims exceeding maximum hours, manual deductible absence calculations, and archived payroll data complications. Stakeholder roles have been assigned: LAFD owns operational requirements, ITA serves as Workday Business Owner, the Personnel Department handles leave management, and the Controller's Office ensures payroll compliance.\n\n## Impact\nThis affects all LAFD employees experiencing payroll delays, incorrect calculations, and bonus processing errors. Implementing an improved system would streamline compensation, reduce administrative burden, and ensure accurate, timely payments. The evaluation period will determine the best long-term solution for the Fire Department's 3,300+ member workforce.",
+  "processing": {
+    "model": "claude-haiku-4-5-20251001",
+    "input_tokens": 4871,
+    "output_tokens": 420,
+    "cost_usd": 0.006971000000000001
+  }
+}

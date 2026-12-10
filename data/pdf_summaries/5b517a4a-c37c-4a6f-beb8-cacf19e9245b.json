@@ -1,0 +1,14 @@
+{
+  "historyId": "5b517a4a-c37c-4a6f-beb8-cacf19e9245b",
+  "council_file": "25-0073",
+  "meeting_id": 23766,
+  "original_filename": "Report from Information Technology Agency dated 2-25-25",
+  "category": "staff_report",
+  "summary": "# Summary: Los Angeles Fire Department Payroll System Improvements\n\n## What is Being Proposed?\nThe Information Technology Agency (ITA) recommends that the City Council approve a series of improvements to the Los Angeles Fire Department's (LAFD) payroll system. The main proposal involves enhancing the Workday payroll system with additional features and potentially replacing the outdated Network Staffing System (NSS) with modern third-party scheduling software. The ITA suggests conducting a comparative analysis (\"bakeoff\") between Workday and third-party solutions to determine the best approach for LAFD's needs.\n\n## Why This Matters\nLAFD has experienced persistent payroll errors affecting firefighters' paychecks because the department relies on two separate systems—the legacy NSS and Workday—that don't communicate properly. Critical information like employee certifications, pay rates, and vacation balances are scattered across systems, leading to inaccurate bonuses, overpayments, and delayed compensation. Additionally, LAFD's insufficient staffing prevents payroll personnel from adequately reviewing error reports before processing payroll, compounding these problems.\n\n## Key Details\nThe report identifies five major payroll issues: inconsistent pay rates between systems, certifications not being tracked in Workday (affecting MOU-mandated bonuses), mismatched vacation/sick leave balances, late time entry causing retroactive corrections, and fragmented employee data with no single source of truth. Workday enhancements could be implemented in 6-8 months if approved, though the fiscal impact is currently unknown. The NSS replacement would be classified as a major organizational initiative requiring significant resource allocation.\n\n## Impact\nThis affects approximately 3,000 LAFD firefighters and their families who have experienced paycheck delays and inaccuracies. Improved systems would provide firefighters direct visibility into their pay data, reduce errors, and ensure timely compensation for these critical city workers.",
+  "processing": {
+    "model": "claude-haiku-4-5-20251001",
+    "input_tokens": 11054,
+    "output_tokens": 422,
+    "cost_usd": 0.013163999999999999
+  }
+}
