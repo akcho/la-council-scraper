@@ -94,6 +94,9 @@ ABSOLUTELY DO NOT:
 
 Start the full article directly with "## What Happened" - no preamble."""
 
+MODEL = "claude-opus-5-5"
+
+
 def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, str]:
     """
     Summarize meeting transcript using Claude API.
@@ -118,10 +121,16 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
     client = Anthropic(api_key=api_key)
 
     try:
-        # Use prompt caching to reduce costs and avoid rate limits
-        message = client.messages.create(
-            model="claude-sonnet-4-20250514",  # Latest Claude model
-            max_tokens=1500,  # ~500 word article + ~100 word newsletter
+        # Opus 5.5 always thinks, and thinking tokens count against max_tokens, so
+        # leave plenty of room. Streaming avoids HTTP timeouts on the long input.
+        # Server-side fallback reruns the request on another model if this one
+        # declines it for safety reasons.
+        with client.beta.messages.stream(
+            model=MODEL,
+            max_tokens=32000,
+            output_config={"effort": "high"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
             system=[
                 {
                     "type": "text",
@@ -141,9 +150,16 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
                     ]
                 }
             ]
-        )
+        ) as stream:
+            message = stream.get_final_message()
 
-        full_response = message.content[0].text
+        if message.stop_reason == "refusal":
+            raise RuntimeError(f"Claude declined to summarize: {message.stop_details}")
+        if message.stop_reason == "max_tokens":
+            raise RuntimeError("Response hit max_tokens before finishing")
+
+        # Content can include thinking blocks; keep only the text
+        full_response = "".join(b.text for b in message.content if b.type == "text")
         print(f"✅ Got response: {len(full_response)} characters")
 
         # Parse the two outputs

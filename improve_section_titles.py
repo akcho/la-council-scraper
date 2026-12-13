@@ -95,11 +95,15 @@ Return ONLY the new title, nothing else."""
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=50,
+            model="claude-haiku-5-5",
+            max_tokens=256,
+            # A 2-5 word title needs no reasoning
+            thinking={"type": "disabled"},
+            output_config={"effort": "low"},
             messages=[{"role": "user", "content": prompt}]
         )
-        return response.content[0].text.strip()
+        text = "".join(b.text for b in response.content if b.type == "text").strip()
+        return text or "Agenda items"
     except Exception as e:
         print(f"  ⚠️ AI error: {e}")
         return "Agenda items"  # Fallback
