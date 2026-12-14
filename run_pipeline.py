@@ -41,7 +41,8 @@ DEFAULT_PDF_MAX_MINUTES = 60
 # never got a summary. Each one takes a few minutes and about $1 of Claude usage.
 DEFAULT_BACKFILL_LIMIT = 15
 DEFAULT_BACKFILL_MAX_MINUTES = 45
-BACKFILL_MAX_ATTEMPTS = 2  # some old videos never had captions
+BACKFILL_MAX_ATTEMPTS = 4  # YouTube rate-limits bursts; some old videos never had captions
+BACKFILL_PAUSE_SECONDS = 20  # spacing between downloads keeps YouTube from returning 429s
 BACKFILL_STATE_FILE = Path('data/backfill_state.json')
 
 
@@ -114,7 +115,9 @@ def backfill_meetings(limit, max_minutes):
 
     created, failed = [], []
     started = time.monotonic()
-    for m in todo[:limit]:
+    for i, m in enumerate(todo[:limit]):
+        if i:
+            time.sleep(BACKFILL_PAUSE_SECONDS)
         if time.monotonic() - started > max_minutes * 60:
             print(f"⏱️  Backfill time budget of {max_minutes:g} min reached")
             break
@@ -312,7 +315,7 @@ def main():
         report.append(f"- Older meetings backfilled: {len(backfilled)}")
         report += [f"  - {x}" for x in backfilled]
     if backfill_failed:
-        report.append(f"- Backfill failures (retried once on a later run, then skipped): {len(backfill_failed)}")
+        report.append(f"- Backfill failures (retried on later runs, skipped after {BACKFILL_MAX_ATTEMPTS} tries): {len(backfill_failed)}")
         report += [f"  - {x}" for x in backfill_failed]
     if not pdf_ok:
         report.append("- **PDF summarization step failed** (see logs)")
