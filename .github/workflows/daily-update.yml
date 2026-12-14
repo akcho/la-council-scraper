@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       pdf_limit:
-        description: 'Max new PDF summaries this run (0 = skip)'
+        description: 'Max new PDFs to submit for summarizing this run (0 = skip)'
         required: false
-        default: '40'
+        default: '1000'
 
 permissions:
   contents: write
@@ -59,12 +59,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Residential proxy used ONLY for YouTube caption downloads (GitHub's IPs are blocked)
           YT_PROXY: ${{ secrets.YT_PROXY }}
-          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '40' }}
+          PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '1000' }}
         run: python run_pipeline.py --no-deploy
 
       - name: Commit data
         run: |
           git add data/processed_meetings.txt data/agendas data/video_summaries data/pdf_summaries
+          [ -f data/pdf_batches.json ] && git add data/pdf_batches.json
           [ -d data/transcripts ] && git add data/transcripts
           if git diff --cached --quiet; then
             echo "No data changes to commit"
