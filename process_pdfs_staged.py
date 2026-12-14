@@ -176,13 +176,13 @@ def download_pdf(history_id: str) -> bytes:
     return response.content
 
 
-def extract_first_n_pages(pdf_content: bytes, max_pages: int = 40) -> bytes:
+def extract_first_n_pages(pdf_content: bytes, max_pages: int = 100) -> bytes:
     """
     Extract the first N pages from a PDF.
 
     Args:
         pdf_content: Original PDF content as bytes
-        max_pages: Maximum number of pages to extract (default: 40)
+        max_pages: Maximum number of pages to extract (default: 100)
 
     Returns:
         New PDF content with only the first N pages
@@ -216,11 +216,11 @@ OUTPUT_COST_PER_M = 0.25
 LONG_PROMPT_TOKENS = 100_000
 LONG_PROMPT_MULTIPLIER = 5
 
-# Pages sent per attempt. A PDF page runs ~2,500 tokens, so 40 pages keeps a
-# request under the 100K-token price tier; the substance of a staff report is
-# at the front. A PDF whose request errors is retried with fewer pages on the
-# next run, and given up on after the last size.
-PAGE_LIMITS = [40, 20, 10]
+# Pages sent per attempt. A PDF page runs ~2,500 tokens, so a long PDF goes over
+# 100K tokens and is billed at the 5x rate (about 6 cents for 100 pages). A PDF
+# whose request errors is retried with fewer pages on the next run, and given
+# up on after the last size.
+PAGE_LIMITS = [100, 40, 15]
 
 # Keep each batch well under the API's 256 MB request limit (base64 adds ~33%)
 MAX_BATCH_BYTES = 150 * 1024 * 1024

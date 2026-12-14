@@ -28,6 +28,7 @@ env/
 !data/video_summaries/*.json
 !data/pdf_summaries/*.json
 !data/pdf_batches.json
+!data/backfill_state.json
 !data/transcripts/*.txt
 *.md
 !README.md

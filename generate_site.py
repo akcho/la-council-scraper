@@ -96,20 +96,27 @@ def load_agenda(meeting_id):
         return json.load(f)
 
 def load_meeting_metadata(meeting_id):
-    """Load meeting metadata from recent_meetings.json."""
-    if not RECENT_MEETINGS_FILE.exists():
-        return None
+    """Load meeting metadata from recent_meetings.json, falling back to the
+    listing data saved with the meeting's parsed agenda."""
+    if RECENT_MEETINGS_FILE.exists():
+        try:
+            with open(RECENT_MEETINGS_FILE, 'r', encoding='utf-8') as f:
+                meetings = json.load(f)
 
-    try:
-        with open(RECENT_MEETINGS_FILE, 'r', encoding='utf-8') as f:
-            meetings = json.load(f)
+            # Find the meeting by ID
+            for meeting in meetings:
+                if meeting.get('id') == meeting_id:
+                    return meeting
+        except Exception as e:
+            print(f"Warning: Failed to load meeting metadata: {e}")
 
-        # Find the meeting by ID
-        for meeting in meetings:
-            if meeting.get('id') == meeting_id:
-                return meeting
-    except Exception as e:
-        print(f"Warning: Failed to load meeting metadata: {e}")
+    agenda_file = AGENDAS_DIR / f"agenda_{meeting_id}.json"
+    if agenda_file.exists():
+        try:
+            with open(agenda_file, 'r', encoding='utf-8') as f:
+                return json.load(f).get('meeting')
+        except Exception as e:
+            print(f"Warning: Failed to read agenda for meeting {meeting_id}: {e}")
 
     return None
 

@@ -70,6 +70,12 @@ def parse_meeting_agenda(scraper: LACouncilScraper, meeting: Dict) -> bool:
     parser = AgendaParser(html_content, meeting_id, template_id)
     agenda = parser.parse()
 
+    # Keep the meeting's listing data with its agenda, so the site can label
+    # meetings that have dropped out of recent_meetings.json
+    agenda['meeting'] = {k: meeting.get(k) for k in
+                         ('id', 'name', 'title', 'committeeId', 'committeeName',
+                          'date', 'dateTime', 'videoUrl')}
+
     print(f"✅ Parsed {agenda['total_items']} items in {agenda['total_sections']} sections")
 
     # Save parsed JSON

@@ -97,8 +97,13 @@ Then regenerate the site with `python generate_site.py`.
    PDFs, newest council files first. Batches finish within 24 hours (usually
    within one), so a PDF's summary appears on the next run. Open batches are
    tracked in `data/pdf_batches.json`
-4. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
-   `data/transcripts`, `data/pdf_batches.json`) to `master`, then rebuilds and deploys `gh-pages`
+4. Backfills older meetings: up to 15 City Council / Housing Committee meetings
+   from earlier in the year that have video but no summary, newest first, within a
+   45-minute budget (about $1 each). A meeting that fails twice is skipped; attempts
+   are tracked in `data/backfill_state.json`. Once the year is covered this step
+   finds nothing to do
+5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
+   `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
 
 ### One-time setup
 
@@ -126,7 +131,8 @@ lists what was created, what is waiting, and what is overdue.
 
 ### Manual runs
 
-- **Actions → Daily Council Update → Run workflow** runs it now. `pdf_limit` caps
+- **Actions → Daily Council Update → Run workflow** runs it now. `backfill_limit`
+  caps how many older meetings it summarizes (0 skips the backfill). `pdf_limit` caps
   how many PDFs it submits (each costs roughly a tenth of a cent in a batch).
 - Locally: `python run_pipeline.py` (or `--no-deploy`, `--pdf-limit N`, `--pdf-max-minutes M`). Set
   `YT_PROXY` in `.env` only if your own IP is blocked by YouTube.

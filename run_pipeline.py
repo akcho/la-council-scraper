@@ -37,6 +37,13 @@ GRACE_DAYS = 2
 DEFAULT_PDF_LIMIT = 1000
 DEFAULT_PDF_MAX_MINUTES = 60
 
+# Backfill: older meetings (from PrimeGov's archive for the current year) that
+# never got a summary. Each one takes a few minutes and about $1 of Claude usage.
+DEFAULT_BACKFILL_LIMIT = 15
+DEFAULT_BACKFILL_MAX_MINUTES = 45
+BACKFILL_MAX_ATTEMPTS = 2  # some old videos never had captions
+BACKFILL_STATE_FILE = Path('data/backfill_state.json')
+
 
 def run_command(cmd, description, allow_fail=False):
     """Run a command and handle errors."""
@@ -69,21 +76,68 @@ def get_meetings_needing_summaries():
     with open('recent_meetings.json') as f:
         meetings = json.load(f)
 
-    needs_summary = []
-    for m in meetings:
-        if m.get('committeeId') not in TARGET_COMMITTEES:
-            continue
-        # Skip SAP (Sign Language) and special variants
-        title = m.get('title', '')
-        if 'SAP' in title or 'SPECIAL' in title:
-            continue
+    return [m for m in meetings if needs_summary(m)]
 
-        has_video = bool(m.get('videoUrl'))
-        summary_file = Path(f"data/video_summaries/meeting_{m['id']}_summary.json")
-        if has_video and not summary_file.exists():
-            needs_summary.append(m)
 
-    return needs_summary
+def needs_summary(m):
+    """A City Council/Housing meeting with video and no summary yet."""
+    if m.get('committeeId') not in TARGET_COMMITTEES:
+        return False
+    # Skip SAP (Sign Language) and special variants
+    title = m.get('title', '')
+    if 'SAP' in title or 'SPECIAL' in title:
+        return False
+    summary_file = Path(f"data/video_summaries/meeting_{m['id']}_summary.json")
+    return bool(m.get('videoUrl')) and not summary_file.exists()
+
+
+def backfill_meetings(limit, max_minutes):
+    """Summarize older meetings from this year's archive, newest first.
+
+    Returns (created, failed) lists of labels. A meeting that fails
+    BACKFILL_MAX_ATTEMPTS times is skipped from then on.
+    """
+    import time
+    from fetch_meetings import LACouncilScraper
+    from parse_agendas import parse_meeting_agenda
+
+    scraper = LACouncilScraper()
+    year = datetime.now().year
+    url = f"{scraper.BASE_URL}/api/v2/PublicPortal/ListArchivedMeetings?year={year}"
+    archived = scraper.session.get(url, timeout=60).json()
+
+    state = json.loads(BACKFILL_STATE_FILE.read_text()) if BACKFILL_STATE_FILE.exists() else {}
+    todo = [m for m in archived
+            if needs_summary(m) and state.get(str(m['id']), 0) < BACKFILL_MAX_ATTEMPTS]
+    todo.sort(key=lambda m: m.get('dateTime', ''), reverse=True)
+    print(f"{len(todo)} older meeting(s) still need summaries; doing up to {limit}")
+
+    created, failed = [], []
+    started = time.monotonic()
+    for m in todo[:limit]:
+        if time.monotonic() - started > max_minutes * 60:
+            print(f"⏱️  Backfill time budget of {max_minutes:g} min reached")
+            break
+        m['committeeName'] = scraper.get_committee_name(m.get('committeeId'), m.get('title'))
+        label = f"{m['id']} {m.get('title', '')} ({m.get('date', '')})"
+
+        # The site lists meetings by their parsed agenda
+        if not Path(f"data/agendas/agenda_{m['id']}.json").exists():
+            try:
+                parse_meeting_agenda(scraper, m)
+            except Exception as e:
+                print(f"   ⚠️  Agenda parse failed: {e}")
+
+        reason = process_meeting(m)
+        if reason is None:
+            created.append(label)
+            state.pop(str(m['id']), None)
+        else:
+            failed.append(f"{label}: {reason}")
+            state[str(m['id'])] = state.get(str(m['id']), 0) + 1
+        BACKFILL_STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True))
+
+    return created, failed
 
 
 def process_meeting(meeting):
@@ -161,6 +215,11 @@ def main():
     parser.add_argument('--pdf-max-minutes', type=float,
                         default=float(os.environ.get('PDF_MAX_MINUTES') or DEFAULT_PDF_MAX_MINUTES),
                         help=f"Stop starting new PDFs after this many minutes. Default {DEFAULT_PDF_MAX_MINUTES}.")
+    parser.add_argument('--backfill', type=int,
+                        default=int(os.environ.get('BACKFILL_LIMIT') or DEFAULT_BACKFILL_LIMIT),
+                        help=f"Max older meetings from this year to summarize per run (0 = skip). Default {DEFAULT_BACKFILL_LIMIT}.")
+    parser.add_argument('--backfill-max-minutes', type=float, default=DEFAULT_BACKFILL_MAX_MINUTES,
+                        help=f"Stop starting backfill meetings after this many minutes. Default {DEFAULT_BACKFILL_MAX_MINUTES}.")
     args = parser.parse_args()
 
     print("=" * 60)
@@ -202,6 +261,18 @@ def main():
 
         print(f"\n✅ Created {len(created)} summary(ies)")
 
+    # Step 3b: older meetings from earlier in the year
+    backfilled, backfill_failed = [], []
+    if args.backfill > 0:
+        print(f"\n{'='*60}")
+        print("📋 Step 3/6: Backfilling summaries for older meetings")
+        print(f"{'='*60}\n")
+        try:
+            backfilled, backfill_failed = backfill_meetings(args.backfill, args.backfill_max_minutes)
+        except Exception as e:
+            print(f"⚠️  Backfill failed: {e}")
+            backfill_failed.append(f"backfill step: {e}")
+
     # Step 4: PDF summaries for high-value attachments (needs council file data)
     run_command("python aggregate_council_files.py", "Step 4/6: Aggregating council files")
     pdf_ok = True
@@ -237,6 +308,12 @@ def main():
     if overdue:
         report.append(f"- **Overdue failures: {len(overdue)}**")
         report += [f"  - {x}" for x in overdue]
+    if backfilled or backfill_failed:
+        report.append(f"- Older meetings backfilled: {len(backfilled)}")
+        report += [f"  - {x}" for x in backfilled]
+    if backfill_failed:
+        report.append(f"- Backfill failures (retried once on a later run, then skipped): {len(backfill_failed)}")
+        report += [f"  - {x}" for x in backfill_failed]
     if not pdf_ok:
         report.append("- **PDF summarization step failed** (see logs)")
     print("\n" + "\n".join(report))
