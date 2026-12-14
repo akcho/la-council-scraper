@@ -176,13 +176,13 @@ def download_pdf(history_id: str) -> bytes:
     return response.content
 
 
-def extract_first_n_pages(pdf_content: bytes, max_pages: int = 100) -> bytes:
+def extract_first_n_pages(pdf_content: bytes, max_pages: int = 40) -> bytes:
     """
     Extract the first N pages from a PDF.
 
     Args:
         pdf_content: Original PDF content as bytes
-        max_pages: Maximum number of pages to extract (default: 100)
+        max_pages: Maximum number of pages to extract (default: 40)
 
     Returns:
         New PDF content with only the first N pages
@@ -209,14 +209,18 @@ def extract_first_n_pages(pdf_content: bytes, max_pages: int = 100) -> bytes:
 
 MODEL = "claude-haiku-5-5"
 
-# Batch API pricing for Claude Haiku 5.5 (50% of standard), prompts up to 100K
-# tokens. Longer prompts cost 5x; the page cap below keeps nearly all PDFs under.
+# Batch API pricing for Claude Haiku 5.5 (50% of standard) for prompts up to
+# 100K tokens; a longer prompt is billed at 5x these rates.
 INPUT_COST_PER_M = 0.05
 OUTPUT_COST_PER_M = 0.25
+LONG_PROMPT_TOKENS = 100_000
+LONG_PROMPT_MULTIPLIER = 5
 
-# Pages sent per attempt. A PDF whose request errors is retried with fewer pages
-# on the next run, and given up on after the last size.
-PAGE_LIMITS = [100, 40, 15]
+# Pages sent per attempt. A PDF page runs ~2,500 tokens, so 40 pages keeps a
+# request under the 100K-token price tier; the substance of a staff report is
+# at the front. A PDF whose request errors is retried with fewer pages on the
+# next run, and given up on after the last size.
+PAGE_LIMITS = [40, 20, 10]
 
 # Keep each batch well under the API's 256 MB request limit (base64 adds ~33%)
 MAX_BATCH_BYTES = 150 * 1024 * 1024
@@ -337,6 +341,8 @@ def collect_batches(client: Anthropic, state: Dict) -> Tuple[int, int, float]:
 
             usage = message.usage
             doc_cost = (usage.input_tokens * INPUT_COST_PER_M + usage.output_tokens * OUTPUT_COST_PER_M) / 1_000_000
+            if usage.input_tokens > LONG_PROMPT_TOKENS:
+                doc_cost *= LONG_PROMPT_MULTIPLIER
             save_summary(history_id, text, attachment,
                          {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
                           "cost_usd": doc_cost})
