@@ -1,7 +1,7 @@
 {
   "meeting_id": 23765,
   "template_id": 164940,
-  "parsed_at": "2026-12-14T09:38:24.444207",
+  "parsed_at": "2026-12-14T17:41:20.860106",
   "portal_url": "https://lacity.primegov.com/Portal/Meeting?meetingTemplateId=164940",
   "sections": [
     {
@@ -239,5 +239,15 @@
   ],
   "total_items": 11,
   "total_sections": 3,
-  "meeting_datetime": "2026-10-28T21:00:00"
+  "meeting_datetime": "2026-10-28T21:00:00",
+  "meeting": {
+    "id": 23765,
+    "name": null,
+    "title": "Homelessness and Health Committee",
+    "committeeId": 121,
+    "committeeName": "Committee 121",
+    "date": "Oct 28, 2026",
+    "dateTime": "2026-10-28T14:00:00",
+    "videoUrl": null
+  }
 }

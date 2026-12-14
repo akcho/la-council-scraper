@@ -1,7 +1,7 @@
 {
   "meeting_id": 23794,
   "template_id": 165156,
-  "parsed_at": "2026-12-14T09:38:27.332787",
+  "parsed_at": "2026-12-14T17:41:23.872860",
   "portal_url": "https://lacity.primegov.com/Portal/Meeting?meetingTemplateId=165156",
   "sections": [
     {
@@ -1889,5 +1889,15 @@
   ],
   "total_items": 33,
   "total_sections": 12,
-  "meeting_datetime": "2026-10-27T17:00:00"
+  "meeting_datetime": "2026-10-27T17:00:00",
+  "meeting": {
+    "id": 23794,
+    "name": null,
+    "title": "City Council Meeting",
+    "committeeId": 1,
+    "committeeName": "City Council Meeting",
+    "date": "Oct 27, 2026",
+    "dateTime": "2026-10-27T10:00:00",
+    "videoUrl": null
+  }
 }
