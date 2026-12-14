@@ -21,8 +21,11 @@ import random
 import time
 import requests
 import io
+import base64
 from pathlib import Path
 from anthropic import Anthropic
+from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
+from anthropic.types.messages.batch_create_params import Request
 from dotenv import load_dotenv
 from typing import Dict, List, Tuple
 from pypdf import PdfReader, PdfWriter
@@ -204,41 +207,23 @@ def extract_first_n_pages(pdf_content: bytes, max_pages: int = 100) -> bytes:
     return output_buffer.read()
 
 
-def summarize_pdf_with_claude(pdf_content: bytes, filename: str, council_file: str, max_retries: int = 3, extract_pages: int = 0) -> Tuple[str, Dict]:
-    """
-    Send PDF to Claude Haiku 4.5 for summarization with retry logic.
+MODEL = "claude-haiku-5-5"
 
-    Args:
-        pdf_content: PDF file content as bytes
-        filename: Original filename
-        council_file: Council file number
-        max_retries: Maximum retry attempts for rate limiting
-        extract_pages: If nonzero, only send the first N pages (for large PDFs)
+# Batch API pricing for Claude Haiku 5.5 (50% of standard), prompts up to 100K
+# tokens. Longer prompts cost 5x; the page cap below keeps nearly all PDFs under.
+INPUT_COST_PER_M = 0.05
+OUTPUT_COST_PER_M = 0.25
 
-    Returns:
-        Tuple of (summary text, usage stats dict)
-    """
-    import base64
+# Pages sent per attempt. A PDF whose request errors is retried with fewer pages
+# on the next run, and given up on after the last size.
+PAGE_LIMITS = [100, 40, 15]
 
-    client = Anthropic()
+# Keep each batch well under the API's 256 MB request limit (base64 adds ~33%)
+MAX_BATCH_BYTES = 150 * 1024 * 1024
 
-    # Keep original content for potential retry
-    original_pdf_content = pdf_content
+BATCH_STATE_FILE = Path("data/pdf_batches.json")
 
-    # Extract the first N pages if requested
-    if extract_pages:
-        try:
-            reader = PdfReader(io.BytesIO(pdf_content))
-            original_pages = len(reader.pages)
-            pdf_content = extract_first_n_pages(pdf_content, max_pages=extract_pages)
-            reader_new = PdfReader(io.BytesIO(pdf_content))
-            extracted_pages = len(reader_new.pages)
-            print(f"   📑 Extracted {extracted_pages} of {original_pages} pages")
-        except Exception as e:
-            print(f"   ⚠️  Page extraction failed: {e}")
-            # Continue with original content
-
-    prompt = f"""You are analyzing a Los Angeles City Council document for council file {council_file}.
+PROMPT_TEMPLATE = """You are analyzing a Los Angeles City Council document for council file {council_file}.
 
 Document name: {filename}
 
@@ -254,85 +239,17 @@ If this is a motion, explain what the motion is asking for.
 If this is a committee report, explain the committee's recommendation and reasoning.
 If this is an appeal, explain what is being appealed and the appellant's concerns."""
 
-    # Encode PDF to base64
-    pdf_base64 = base64.standard_b64encode(pdf_content).decode('utf-8')
 
-    # Retry logic for rate limiting
-    for attempt in range(max_retries):
-        try:
-            # Create message with PDF attachment
-            message = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=1024,
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "document",
-                                "source": {
-                                    "type": "base64",
-                                    "media_type": "application/pdf",
-                                    "data": pdf_base64
-                                }
-                            },
-                            {
-                                "type": "text",
-                                "text": prompt
-                            }
-                        ]
-                    }
-                ]
-            )
+def load_batch_state() -> Dict:
+    if BATCH_STATE_FILE.exists():
+        with open(BATCH_STATE_FILE) as f:
+            return json.load(f)
+    return {"batches": [], "failures": {}}
 
-            summary = message.content[0].text
 
-            # Calculate costs (Haiku 4.5 pricing)
-            input_tokens = message.usage.input_tokens
-            output_tokens = message.usage.output_tokens
-            input_cost = (input_tokens / 1_000_000) * 1.00
-            output_cost = (output_tokens / 1_000_000) * 5.00
-            total_cost = input_cost + output_cost
-
-            return summary, {
-                "input_tokens": input_tokens,
-                "output_tokens": output_tokens,
-                "cost_usd": total_cost
-            }
-
-        except Exception as e:
-            error_str = str(e)
-
-            # Check if it's a rate limit error
-            if "rate_limit_error" in error_str:
-                if attempt < max_retries - 1:
-                    # Exponential backoff: 60s, 120s, 240s
-                    wait_time = 60 * (2 ** attempt)
-                    print(f"   ⏳ Rate limit hit. Waiting {wait_time}s before retry {attempt + 2}/{max_retries}...")
-                    time.sleep(wait_time)
-                    continue
-                else:
-                    # Final retry failed
-                    raise
-
-            # Check if it's a page limit or size error - try page extraction
-            elif ("100 PDF pages" in error_str or
-                  "request_too_large" in error_str or
-                  "prompt is too long" in error_str):
-
-                # Retry with progressively fewer pages: 100, then 40, then 15
-                smaller = [n for n in (100, 40, 15) if not extract_pages or n < extract_pages]
-                if smaller:
-                    print(f"   ⚠️  PDF too large ({error_str.split(':')[0]})")
-                    print(f"   🔄 Retrying with first {smaller[0]} pages extracted...")
-                    return summarize_pdf_with_claude(original_pdf_content, filename, council_file, max_retries, extract_pages=smaller[0])
-                raise
-            else:
-                # Non-recoverable error, don't retry
-                raise
-
-    # Should never reach here
-    raise Exception("Max retries exceeded")
+def save_batch_state(state: Dict):
+    with open(BATCH_STATE_FILE, "w") as f:
+        json.dump(state, f, indent=2, sort_keys=True)
 
 
 def save_summary(history_id: str, summary: str, attachment: Dict, usage_stats: Dict):
@@ -347,7 +264,8 @@ def save_summary(history_id: str, summary: str, attachment: Dict, usage_stats: D
         "category": attachment.get("category", "unknown"),
         "summary": summary,
         "processing": {
-            "model": "claude-haiku-4-5-20251001",
+            "model": MODEL,
+            "batch": True,
             "input_tokens": usage_stats["input_tokens"],
             "output_tokens": usage_stats["output_tokens"],
             "cost_usd": usage_stats["cost_usd"]
@@ -358,21 +276,94 @@ def save_summary(history_id: str, summary: str, attachment: Dict, usage_stats: D
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
-def process_documents(documents: List[Dict], stage: int, max_minutes: float = None):
-    """Process a list of documents, stopping early once max_minutes have elapsed."""
+def build_request(history_id: str, pdf_content: bytes, attachment: Dict) -> Request:
+    pdf_base64 = base64.standard_b64encode(pdf_content).decode("utf-8")
+    prompt = PROMPT_TEMPLATE.format(council_file=attachment["council_file"],
+                                    filename=attachment.get("title", ""))
+    return Request(
+        custom_id=history_id,
+        params=MessageCreateParamsNonStreaming(
+            model=MODEL,
+            max_tokens=2048,
+            # A plain summary needs no reasoning; with thinking off, max_tokens
+            # is all answer
+            thinking={"type": "disabled"},
+            output_config={"effort": "low"},
+            messages=[{
+                "role": "user",
+                "content": [
+                    {"type": "document",
+                     "source": {"type": "base64", "media_type": "application/pdf", "data": pdf_base64}},
+                    {"type": "text", "text": prompt},
+                ],
+            }],
+        ),
+    )
 
-    print(f"\n{'=' * 70}")
-    print(f"Processing Stage {stage}")
-    print(f"{'=' * 70}")
 
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print("\n❌ Error: ANTHROPIC_API_KEY environment variable not set")
-        return 1
+def collect_batches(client: Anthropic, state: Dict) -> Tuple[int, int, float]:
+    """Save results from batches that have finished. Returns (saved, failed, cost)."""
+    saved = failed = 0
+    cost = 0.0
+    still_open = []
 
-    total_cost = 0.0
-    processed = 0
-    failed = 0
+    for batch_info in state["batches"]:
+        batch = client.messages.batches.retrieve(batch_info["id"])
+        if batch.processing_status != "ended":
+            print(f"   ⏳ Batch {batch.id} still {batch.processing_status} "
+                  f"({batch.request_counts.processing} left)")
+            still_open.append(batch_info)
+            continue
+
+        print(f"   📥 Collecting batch {batch.id}")
+        for result in client.messages.batches.results(batch.id):
+            history_id = result.custom_id
+            attachment = batch_info["docs"].get(history_id, {})
+            message = result.result.message if result.result.type == "succeeded" else None
+            text = ""
+            if message is not None and message.stop_reason in ("end_turn", "max_tokens"):
+                text = "".join(b.text for b in message.content if b.type == "text").strip()
+
+            if not text:
+                reason = result.result.type
+                if result.result.type == "errored":
+                    reason = f"{result.result.error.error.type}: {result.result.error.error.message}"
+                elif message is not None:
+                    reason = f"stop_reason={message.stop_reason}"
+                print(f"   ❌ {attachment.get('title', history_id)}: {reason}")
+                state["failures"][history_id] = state["failures"].get(history_id, 0) + 1
+                failed += 1
+                continue
+
+            usage = message.usage
+            doc_cost = (usage.input_tokens * INPUT_COST_PER_M + usage.output_tokens * OUTPUT_COST_PER_M) / 1_000_000
+            save_summary(history_id, text, attachment,
+                         {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
+                          "cost_usd": doc_cost})
+            state["failures"].pop(history_id, None)
+            cost += doc_cost
+            saved += 1
+
+    state["batches"] = still_open
+    return saved, failed, cost
+
+
+def submit_batches(client: Anthropic, state: Dict, documents: List[Dict], max_minutes: float = None) -> int:
+    """Download PDFs and submit them as one or more batches. Returns docs submitted."""
     started = time.monotonic()
+    submitted = 0
+    pending, pending_docs, pending_bytes = [], {}, 0
+
+    def flush():
+        nonlocal pending, pending_docs, pending_bytes, submitted
+        if not pending:
+            return
+        batch = client.messages.batches.create(requests=pending)
+        state["batches"].append({"id": batch.id, "docs": pending_docs})
+        save_batch_state(state)  # record each batch as soon as it exists
+        print(f"   📤 Submitted batch {batch.id} with {len(pending)} PDFs")
+        submitted += len(pending)
+        pending, pending_docs, pending_bytes = [], {}, 0
 
     for i, attachment in enumerate(documents, 1):
         if max_minutes is not None and time.monotonic() - started > max_minutes * 60:
@@ -381,54 +372,73 @@ def process_documents(documents: List[Dict], stage: int, max_minutes: float = No
             break
 
         history_id = attachment["historyId"]
-        filename = attachment.get("title", "")
-        council_file = attachment["council_file"]
-
-        # Check if already processed
-        summary_file = PDF_SUMMARIES_DIR / f"{history_id}.json"
-        if summary_file.exists():
-            print(f"\n[{i}/{len(documents)}] ⏭️  Skipping {filename} (already processed)")
-            continue
-
-        print(f"\n{'─' * 70}")
-        print(f"[{i}/{len(documents)}] 📄 {filename}")
-        print(f"   Council File: {council_file}")
-        print(f"   Category: {attachment.get('category', 'unknown')}")
-        print(f"   History ID: {history_id}")
-        print(f"{'─' * 70}")
-
+        attempts = state["failures"].get(history_id, 0)
         try:
-            # Download PDF
-            print(f"   ⬇️  Downloading...")
             pdf_content = download_pdf(history_id)
-            print(f"   ✅ Downloaded {len(pdf_content):,} bytes")
-
-            # Summarize with Claude
-            print(f"   🤖 Generating summary...")
-            summary, usage_stats = summarize_pdf_with_claude(pdf_content, filename, council_file)
-
-            # Save summary
-            save_summary(history_id, summary, attachment, usage_stats)
-
-            print(f"   ✅ Summary generated")
-            print(f"   💰 Cost: ${usage_stats['cost_usd']:.4f} ({usage_stats['input_tokens']:,} in, {usage_stats['output_tokens']:,} out)")
-
-            total_cost += usage_stats["cost_usd"]
-            processed += 1
-
-            # Small delay to avoid rate limiting (50k tokens/min = ~12 seconds between large PDFs)
-            time.sleep(2)
-
         except Exception as e:
-            print(f"   ❌ Error: {e}")
-            failed += 1
+            print(f"   ⚠️  Download failed for {attachment.get('title', history_id)}: {e}")
             continue
+        try:
+            pdf_content = extract_first_n_pages(pdf_content, max_pages=PAGE_LIMITS[attempts])
+        except Exception as e:
+            # pypdf can't read every PDF; send it whole and let the API decide
+            print(f"   ⚠️  Couldn't trim {attachment.get('title', history_id)} ({e}); sending as is")
+
+        size = len(pdf_content) * 4 // 3
+        if pending_bytes + size > MAX_BATCH_BYTES:
+            flush()
+        pending.append(build_request(history_id, pdf_content, attachment))
+        pending_docs[history_id] = {k: attachment.get(k) for k in
+                                    ("council_file", "meeting_id", "title", "category")}
+        pending_bytes += size
+
+    flush()
+    return submitted
+
+
+def process_documents(documents: List[Dict], stage: int, max_minutes: float = None,
+                      limit: int = None):
+    """Collect finished batches, then submit new PDFs as batches.
+
+    Batches usually finish within an hour (at most 24h), so a run saves the
+    summaries from the previous run's batches and leaves its own for the next.
+    """
+    print(f"\n{'=' * 70}")
+    print(f"Processing Stage {stage} (Message Batches, {MODEL})")
+    print(f"{'=' * 70}")
+
+    if not os.getenv('ANTHROPIC_API_KEY'):
+        print("\n❌ Error: ANTHROPIC_API_KEY environment variable not set")
+        return 1
+
+    client = Anthropic()
+    state = load_batch_state()
+
+    print("\n📥 Collecting finished batches...")
+    saved, failed, cost = collect_batches(client, state)
+    save_batch_state(state)
+
+    # Drop PDFs summarized just now, still in a batch, or given up on, then
+    # take the newest council files first
+    in_flight = {hid for b in state["batches"] for hid in b["docs"]}
+    documents = [d for d in documents
+                 if d["historyId"] not in in_flight
+                 and state["failures"].get(d["historyId"], 0) < len(PAGE_LIMITS)
+                 and not (PDF_SUMMARIES_DIR / f"{d['historyId']}.json").exists()]
+    if limit is not None and len(documents) > limit:
+        documents.sort(key=lambda a: a.get("last_seen", ""), reverse=True)
+        print(f"   Limiting to the {limit} most recent of {len(documents)} documents")
+        documents = documents[:limit]
+
+    print(f"\n📤 Submitting up to {len(documents)} new PDFs...")
+    submitted = submit_batches(client, state, documents, max_minutes)
+    save_batch_state(state)
 
     print("\n" + "=" * 70)
     print(f"✅ Stage {stage} Complete")
-    print(f"   Processed: {processed} documents")
-    print(f"   Failed: {failed} documents")
-    print(f"   Total cost: ${total_cost:.4f}")
+    print(f"   Summaries saved: {saved} (cost ${cost:.4f})")
+    print(f"   Failed: {failed} (retried with fewer pages next run)")
+    print(f"   Submitted: {submitted} PDFs in {len(state['batches'])} open batch(es)")
     print("=" * 70)
 
     return 0
@@ -511,15 +521,10 @@ def main():
         print("\n✅ No documents to process in this stage")
         return 0
 
-    if args.limit is not None and len(documents) > args.limit:
-        documents.sort(key=lambda a: a.get("last_seen", ""), reverse=True)
-        print(f"   Limiting to the {args.limit} most recent of {len(documents)} documents")
-        documents = documents[:args.limit]
-
-    # Estimate cost
-    cost_per_pdf = 0.023  # observed average on the first CI run
-    estimated_cost = len(documents) * cost_per_pdf
-    print(f"\n💰 Estimated cost: ${estimated_cost:.2f} ({len(documents)} documents × ${cost_per_pdf})")
+    # Estimate cost: ~25K input tokens per PDF at Batch API Haiku 5.5 rates
+    cost_per_pdf = 25_000 * INPUT_COST_PER_M / 1_000_000
+    estimated_cost = min(len(documents), args.limit or len(documents)) * cost_per_pdf
+    print(f"\n💰 Estimated cost: up to ${estimated_cost:.2f} (~${cost_per_pdf:.4f} per document)")
 
     # Confirm before proceeding (unless --yes flag)
     if not args.yes:
@@ -531,7 +536,7 @@ def main():
         print("\n🚀 Starting processing (--yes flag provided)...")
 
     # Process documents
-    return process_documents(documents, args.stage, args.max_minutes)
+    return process_documents(documents, args.stage, args.max_minutes, args.limit)
 
 
 if __name__ == "__main__":

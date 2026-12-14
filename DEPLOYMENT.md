@@ -91,12 +91,14 @@ Then regenerate the site with `python generate_site.py`.
 1. Fetches recent meetings from PrimeGov and parses new agendas
 2. Downloads YouTube captions and writes a summary for each new City Council /
    Housing and Homelessness Committee meeting
-3. Summarizes up to 40 new high-value PDF attachments (staff reports, findings,
-   appeals, conditions), newest council files first, stopping after 60 minutes so
-   the job stays inside its 2-hour timeout. A backlog clears over a few days on its
-   own; each run picks up where the last stopped
+3. Summarizes high-value PDF attachments (staff reports, findings, appeals,
+   conditions) with Claude Haiku 5.5 through the Message Batches API: it saves the
+   summaries from batches submitted on earlier runs, then submits up to 1,000 new
+   PDFs, newest council files first. Batches finish within 24 hours (usually
+   within one), so a PDF's summary appears on the next run. Open batches are
+   tracked in `data/pdf_batches.json`
 4. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
-   `data/transcripts`) to `master`, then rebuilds and deploys `gh-pages`
+   `data/transcripts`, `data/pdf_batches.json`) to `master`, then rebuilds and deploys `gh-pages`
 
 ### One-time setup
 
@@ -105,7 +107,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 | Secret | What it is |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key used for meeting and PDF summaries |
-| `YT_PROXY` | *Optional.* Residential proxy URL, e.g. `http://user:pass@host:port`, used **only** for YouTube caption downloads. Start without it: yt-dlp with Deno and browser impersonation often gets through from datacenter IPs. Add it if runs keep failing with "no transcript" ("Sign in to confirm you're not a bot" / HTTP 429 in the logs). |
+| `YT_PROXY` | Residential proxy URL, e.g. `http://user:pass@gate.decodo.com:10001`, used **only** for YouTube caption downloads. YouTube blocks GitHub's IPs ("Sign in to confirm you're not a bot"), so meeting summaries fail without it. Percent-encode any `@ : / # ? % +` in the password. |
 
 Then make sure the workflow is enabled (**Actions → Daily Council Update → Enable workflow**).
 Scheduled runs only use the workflow file on the default branch (`master`).
@@ -125,7 +127,7 @@ lists what was created, what is waiting, and what is overdue.
 ### Manual runs
 
 - **Actions → Daily Council Update → Run workflow** runs it now. `pdf_limit` caps
-  how many PDFs it summarizes (each costs about 2 cents on average).
+  how many PDFs it submits (each costs roughly a tenth of a cent in a batch).
 - Locally: `python run_pipeline.py` (or `--no-deploy`, `--pdf-limit N`, `--pdf-max-minutes M`). Set
   `YT_PROXY` in `.env` only if your own IP is blocked by YouTube.
 
