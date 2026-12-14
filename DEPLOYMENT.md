@@ -99,7 +99,7 @@ Then regenerate the site with `python generate_site.py`.
    tracked in `data/pdf_batches.json`
 4. Backfills older meetings: up to 15 City Council / Housing Committee meetings
    from earlier in the year that have video but no summary, newest first, within a
-   45-minute budget (about $1 each). A meeting that fails twice is skipped; attempts
+   45-minute budget (about $1 each). Downloads are spaced 20 seconds apart, and a meeting that fails 4 times is skipped; attempts
    are tracked in `data/backfill_state.json`. Once the year is covered this step
    finds nothing to do
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
