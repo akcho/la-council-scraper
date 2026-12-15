@@ -1,0 +1,15 @@
+{
+  "historyId": "70ee7a64-7bb6-412a-818b-daaae1924e2a",
+  "council_file": "17-1125",
+  "meeting_id": 17727,
+  "original_filename": "Report from Department of Transportation 12_03_2020",
+  "category": "staff_report",
+  "summary": "This December 3, 2020 memo from the Los Angeles Department of Transportation (LADOT) asks the City Council to extend the year-one dockless mobility pilot program, which covers shared e-scooters and similar on-demand personal vehicles, by three months. The recommendation as written authorizes an extension \"until March 31, 2020,\" but the date is almost certainly a typo for March 31, 2021, since the extension follows a December 31, 2020 expiration and the memo's own logic depends on a three-month period starting then.\n\nThe reason for the extension is that in August 2020 the Council directed LADOT to revise the boundaries of \"Mobility Equity Zones\" (MEZs) and \"Mobility Disadvantaged Zones\" (MDZs), which are geographic areas meant to ensure that dockless vehicles serve lower-income and underserved communities. The Council also asked LADOT to study equity-focused fare policies. LADOT says it needs more time to consult with individual Council offices and permitted operators so the new zone policies better reflect community boundaries and combine socioeconomic and mobility-access factors. The department argues that this component is critical and needs robust public engagement before the permanent program takes shape.\n\nKey details include the fee structure for the extension period: a $5,000 application fee per operator, plus $33 per vehicle, or $10 per vehicle deployed in disadvantaged communities. Operators may choose to permit a different number of vehicles than before. Existing permits would be extended once operators pay the prorated fees and show continued compliance with the pilot program's guidelines. LADOT estimates the three-month period could generate about $430,000 in permit revenue, deposited into a city transportation permit fund to support management of the program.\n\nThe extension affects scooter and bike-share operators, who can keep operating under existing terms while paying prorated fees, and residents of the city, particularly those in equity-focused neighborhoods. Those neighborhoods could see more or fewer vehicles and different fare treatment depending on how the revised zones are drawn. For the general public, the extension means dockless mobility continues in Los Angeles for a few more months while the city works out rules intended to make the service more equitable.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 4405,
+    "output_tokens": 707,
+    "cost_usd": 0.000397
+  }
+}

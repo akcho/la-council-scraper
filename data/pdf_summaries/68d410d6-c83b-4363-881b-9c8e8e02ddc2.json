@@ -1,0 +1,15 @@
+{
+  "historyId": "68d410d6-c83b-4363-881b-9c8e8e02ddc2",
+  "council_file": "26-0005-S149",
+  "meeting_id": 19640,
+  "original_filename": "Report from Los Angeles Housing Department dated 8-10-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove ten properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord fails to correct housing code violations, tenants' rent is reduced and the withheld money is placed in an escrow account. LAHD is recommending that these ten properties be released from the program because the cited violations have been corrected and the properties meet the requirements of LAMC Section 162.08. The item is requested for the August 19, 2026 City Council agenda.\n\nThe underlying rationale is that REAP exists to encourage landlords to maintain safe and sanitary housing. Once a property's violations are verified as fixed, the program's purpose is served, and continuing the rent reductions and escrow would no longer be warranted. Before release, LAHD confirms that all orders affecting the units and common areas have been signed off by the enforcing agency, that no other outstanding orders remain, and that any unpaid electric or water charges owed to LADWP have been settled. For the example case provided (2810 S. Mansfield Ave., Case No. 930524), the violation was heating/ventilation, opened July 24, 2025, and the current status is \"Violations Corrected.\"\n\nThe report lists ten cases, including properties at 1675 W. 12th Pl., 5940 N. Lemp Ave. (North Hollywood), 1132 S. Oakhurst Dr., 1278 W. 36th St., 3519 S. McKinley Ave., 3104 W. 43rd Pl., 2810 S. Mansfield Ave., 18 E. 24th Ave. and 725 E. Milwood Ave. (Venice), and 233 S. Lafayette Park Pl. Upon approval, rents would be restored to their original levels 30 days after tenants receive notice, and the REAP recording would be cleared from each property's title. Remaining escrow funds would first pay outstanding administrative fees, code enforcement penalties, and any unpaid rent registration fees and penalties; any balance would go to the current landlord. Owners would also prepay for two additional annual inspections beyond the standard inspection.\n\nFor tenants at these addresses, the main impact is that their rent would return to its pre-REAP level after the restoration notice, and the escrow funds held on their behalf would be disbursed according to the ordinance's priority order. For property owners, the action releases their properties from program restrictions but requires payment of outstanding fees and commits them to additional inspections. For the City, it closes out ten enforcement cases, confirming that the program achieved its goal of getting repairs completed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11320,
+    "output_tokens": 845,
+    "cost_usd": 0.00077725
+  }
+}

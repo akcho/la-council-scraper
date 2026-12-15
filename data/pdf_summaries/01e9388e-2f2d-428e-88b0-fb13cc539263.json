@@ -1,0 +1,15 @@
+{
+  "historyId": "01e9388e-2f2d-428e-88b0-fb13cc539263",
+  "council_file": "21-1224",
+  "meeting_id": 17577,
+  "original_filename": "Report from City Attorney dated 7-25-24",
+  "category": "staff_report",
+  "summary": "This City Attorney report (Report No. R24-0384, dated July 25, 2024) transmits a draft ordinance to the City Council that amends Section 89.60 of Article 1, Chapter VIII of the Los Angeles Municipal Code. The ordinance would establish a base fine and late payment penalties for violating California Vehicle Code Section 22500(m), which prohibits stopping, standing, or parking any vehicle in a street portion designated for the exclusive use of public transit buses. The City Attorney's Office has approved the draft ordinance as to form and legality.\n\nThe report explains that the existing LAMC Section 80.76.2 only lists civil penalties for violations of the municipal code, not state law. Because CVC 22500(m) is a state statute, the city needed to place the penalties in Section 89.60 instead. The City Council also asked that the ordinance address towing for unlawful parking in bus-only lanes. The report notes that existing LAMC Section 80.77(d) already authorizes towing of vehicles parked in violation of an official prohibition sign, so no new towing language is needed as long as the city posts proper signage in those lanes.\n\nThe report also documents that a copy of the draft was sent to the Department of Transportation under Council Rule 38, with a request that any comments be presented directly to the Council. The file contact is Deputy City Attorney Michael Nagle at (213) 978-8130. No specific fine amounts appear in the transmittal pages provided; those would be found in the enclosed draft ordinance.\n\nFor residents, the practical effect is that drivers who block bus-only lanes in Los Angeles would face a defined base fine with late payment penalties, and vehicles parked there could be towed if signs are posted. This primarily affects drivers who stop or park in bus lanes and benefits transit riders by keeping lanes clear for faster, more reliable bus service.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 611,
+    "cost_usd": 0.00032235
+  }
+}

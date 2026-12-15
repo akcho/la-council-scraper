@@ -1,0 +1,15 @@
+{
+  "historyId": "1d221215-0d75-4683-b5a4-c59ba7095e20",
+  "council_file": "26-0005-S162",
+  "meeting_id": 18409,
+  "original_filename": "Report from Los Angeles Housing Department dated 9-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 4, 2026, asks the City Council to terminate rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP). REAP is a city program that holds a portion of a landlord's rent in an escrow account, and reduces rent for tenants, when a property has serious code violations that the landlord has not fixed. LAHD states that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08 for removal, so the rent reductions can end and the escrow accounts can close. LAHD has asked that the item be placed on the City Council agenda for September 30, 2026.\n\nThe rationale is that the city wants to keep housing safe and sanitary and encourage landlords to repair their buildings. REAP is a tool to enforce that goal. Once a property's violations are corrected, confirmed by LAHD's Code Enforcement Division, and any outstanding water and power charges are paid to the Department of Water and Power, the program's purpose is met and the property can exit. Before removal, the escrow funds are applied in a set order: unpaid administrative fees, outstanding city fees and penalties, and any unpaid rent registration fees and penalties under the Rent Stabilization Ordinance. Any money left over goes back to the landlord. The Controller may also draw on a city code enforcement trust fund to cover liabilities in the escrow account.\n\nThe report lists the 16 properties by case number, address, and assessor parcel number, spread across neighborhoods including Koreatown, Pico-Union, Boyle Heights, Eagle Rock, North Hollywood, Woodland Hills, and South Los Angeles. A separate attachment for 4047 E. Chevy Chase Drive (Case No. 889877) gives more detail: the property has three units, one of which was in REAP after four electrical violations were cited in September 2025, and those violations have now been corrected. For that property, LAHD will also conduct an expedited inspection, and the owner must prepay for two additional annual inspections beyond those normally included in the city's systematic inspection fee.\n\nFor tenants in these buildings, the main change is that their rent will return to its original level 30 days after LAHD mails them a restoration notice. For property owners, the escrow funds will be released after fees are deducted, and any remaining balance returned. Residents of the listed properties, and especially tenants who have been paying reduced rent or living with uncorrected conditions, have a direct stake in the outcome. The City Council's vote on September 30 will make the removals official.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11785,
+    "output_tokens": 842,
+    "cost_usd": 0.00079975
+  }
+}

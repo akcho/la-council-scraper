@@ -1,0 +1,15 @@
+{
+  "historyId": "7e2e0b1c-492d-4b55-8039-2c0b1f5940c6",
+  "council_file": "26-0005-S180",
+  "meeting_id": 18416,
+  "original_filename": "Report from Los Angeles Housing Department (854889) dated 9-28-26",
+  "category": "staff_report",
+  "summary": "This document is a report from the Los Angeles Housing Department (LAHD) to the City Council, dated September 28, 2026, concerning the removal of properties from the Rent Escrow Account Program (REAP). The LAHD is asking the Council to terminate the rent reductions and remove 11 cases (covering several addresses) from REAP, with the matter to be calendared for the October 21, 2026 Council meeting. The specific report attached here focuses on one property: 240 N. Robinson St. in Los Angeles (APN 5156-006-005), owned by Center Street Lending Corporation, which has 8 units and was placed into REAP under Case No. 854889.\n\nThe rationale is that REAP is a tool the City uses to pressure landlords to fix serious habitability problems. When a property is placed in REAP, tenants' rent is reduced and paid into an escrow account rather than to the owner until repairs are made. In this case, the property was opened in September 2024 with 46 cited violations, including structural hazards, fire warning and protection equipment problems, weatherproofing, maintenance, electrical, plumbing/gas, and heating/ventilation issues. LAHD's Code Enforcement Division has now independently determined that these violations were corrected, the owner has paid any outstanding water and electric charges to LADWP, and the tenant-side contractor, Inquilinos Unidos, provided an advisory opinion that the work was complete. Under the proposed resolution, the rent reductions would end, rents would return to their original levels 30 days after tenants are notified, and the escrow account would close.\n\nFrom the escrow funds, administrative fees, unpaid city fees and penalties, and any outstanding rent registration fees would be paid first, with any remainder returned to the current owner. LAHD would also conduct an expedited systematic inspection of the property, and the owner would prepay for two additional annual inspections. For tenants at 240 N. Robinson, the main effect is that rent goes back to its normal level and the repaired building remains subject to ongoing city inspections. For the owner, the result is the return of most escrow funds, offset by city fees and penalties, along with added inspection requirements.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11485,
+    "output_tokens": 704,
+    "cost_usd": 0.00075025
+  }
+}

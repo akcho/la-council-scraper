@@ -1,0 +1,15 @@
+{
+  "historyId": "2d47f20d-7b9e-49f0-893f-906eb02beee8",
+  "council_file": "26-0005-S160",
+  "meeting_id": 18409,
+  "original_filename": "Report from Los Angeles Housing Department dated 9-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 4, 2026, asks the City Council to terminate rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP). REAP is a city program in which rent is reduced and paid into an escrow account when a landlord fails to fix code violations. LAHD states that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the properties can exit the program. The item is requested for the September 30, 2026 City Council agenda.\n\nThe underlying rationale is that REAP exists to pressure landlords into maintaining safe and sanitary housing. Once repairs are verified, the program's purpose is fulfilled, so the rent reductions end and the escrow accounts are closed. For each property, the process includes confirming that all code enforcement orders are signed off, that there are no other outstanding orders, and that any unpaid electric or water charges owed to the Department of Water and Power are settled. Remaining escrow funds go first to unpaid city fees and penalties, such as administrative fees, outstanding rent registration fees, and penalties under the Rent Stabilization Ordinance. Any leftover money is returned to the current landlord. The Controller may also be authorized to draw on a code enforcement trust fund to cover any shortfall.\n\nThe 16 properties span many neighborhoods, including Koreatown, Silver Lake, Boyle Heights, Highland Park, Mid-City, South Los Angeles, Woodland Hills, and North Hollywood. The attached resolutions show one example in detail: a six-unit building at 910 S. Alandele Ave. (Case No. 892381, owned by LLM Investments LLC), where two maintenance violations were cited in August 2025 and have since been corrected. The contractor Inner City Law Center provided an advisory opinion confirming the work was complete. Under the resolution, LAHD will also conduct an expedited inspection of that property, and the owner must prepay for two additional annual inspections beyond those already covered by the Systematic Code Enforcement Program fee.\n\nFor tenants, the main effect is that rents at these properties will return to their original levels, 30 days after LAHD mails restoration notices. For landlords, the properties are released from the program and their escrowed funds are settled, minus any city charges owed. For the public, the action signals that the city is closing out enforcement cases where repairs are complete, while the follow-up inspection requirements help confirm that the buildings stay in compliance.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11727,
+    "output_tokens": 838,
+    "cost_usd": 0.0007958500000000001
+  }
+}

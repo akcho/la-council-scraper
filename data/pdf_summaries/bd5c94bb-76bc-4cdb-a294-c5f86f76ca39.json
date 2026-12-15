@@ -1,0 +1,15 @@
+{
+  "historyId": "bd5c94bb-76bc-4cdb-a294-c5f86f76ca39",
+  "council_file": "21-1224",
+  "meeting_id": 18410,
+  "original_filename": "Report from City Attorney dated 7-25-24",
+  "category": "staff_report",
+  "summary": "This City Attorney report (Report No. R24-0384, dated July 25, 2024) transmits a draft ordinance to the City Council that would amend Section 89.60 of the Los Angeles Municipal Code to set a base fine and late payment penalties for violating California Vehicle Code Section 22500(m). That state law prohibits stopping, standing, or parking any vehicle in a street area designated for the exclusive use of public transit buses. The City Attorney's Office approved the draft ordinance as to form and legality, and the Council requested it under Council File 21-1224.\n\nThe rationale is enforcement. The penalties for this state-law violation are placed in LAMC Section 89.60 rather than LAMC Section 80.76.2, because the latter only lists civil penalties for violations of the city code, not state law. Without a specific local penalty schedule, the City would have difficulty enforcing bus-lane parking restrictions consistently. The Council also asked that the draft address towing for unlawful parking in bus lanes. The report notes that existing LAMC Section 80.77(d) already authorizes towing of vehicles parked in violation of a posted official sign prohibiting stopping or parking, so no new towing language is needed as long as proper signage is posted in the bus lanes.\n\nKey details include the ordinance's target statute (CVC 22500(m)), the code sections involved (LAMC 89.60, 80.76.2, and 80.77(d)), and the report's transmittal to the Department of Transportation under Council Rule 38, with any DOT comments to be presented directly to the Council. The report does not specify dollar amounts for the fines or late penalties; those would appear in the draft ordinance itself. The practical effect is that drivers who park in dedicated bus lanes would face a set fine with late-payment penalties, and vehicles could be towed if signs are posted. Transit riders and bus operators would benefit from fewer blocked lanes, while drivers who park in these lanes would be directly affected.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 647,
+    "cost_usd": 0.00033135
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "ab9fadad-c7ed-4e4c-972e-78e635aa70b2",
+  "council_file": "26-0005-S181",
+  "meeting_id": 18416,
+  "original_filename": "Report from Los Angeles Housing Department (707367) dated 9-28-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD) asks the City Council to terminate rent reductions and remove eleven properties from the Rent Escrow Account Program (REAP). The properties are listed across eight REAP case numbers, and LAHD has asked that the items be placed on the October 21, 2026 City Council agenda. Because the attachments include a resolution specific to one property, this summary focuses on that property and the general process the report describes.\n\nThe REAP is a tool the City uses to enforce its Housing Code. When a landlord fails to correct code violations, tenants' rent is reduced and the withheld portion is placed into an escrow account until repairs are made. LAHD states that each of the listed properties has now met the requirements in Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected and outstanding obligations have been resolved. Once removed, rent is restored to its original level 30 days after tenants receive notice, and the escrow funds are used first to cover outstanding City fees and penalties, with any remainder returned to the current landlord.\n\nThe attached resolution covers one example, 3000 W. Crestmoore Place (Case No. 707367, owner Raphael Velasco, two units). The case was opened November 24, 2021, with 19 initial violations involving fire warning devices, weatherproofing, maintenance, electrical, heating/ventilation, and illegal construction. LAHD's Code Enforcement Division independently confirmed the violations were corrected, and the owner has paid any outstanding water and electric charges to LADWP. The resolution also requires the owner to prepay for two additional annual inspections and directs LAHD to conduct an expedited systematic inspection. For tenants, the result is restored rent and a property no longer under escrow. For the owner, it means release of remaining escrow funds after fees, but also added inspection costs. Residents of the other listed properties would see similar outcomes if the Council approves their removal.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11468,
+    "output_tokens": 639,
+    "cost_usd": 0.00073315
+  }
+}

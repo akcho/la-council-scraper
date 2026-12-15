@@ -1,0 +1,15 @@
+{
+  "historyId": "3d90331d-b660-4e23-bbf5-203aa444b956",
+  "council_file": "25-1474",
+  "meeting_id": 18409,
+  "original_filename": "Report from Office of Finance dated 4-13-26",
+  "category": "staff_report",
+  "summary": "This Office of Finance report responds to Council File 25-1474, a motion asking the city to study raising the small business exemption threshold for the City's Business Tax. The motion requested two things: an analysis of the feasibility and fiscal impact of raising the exemption level, and a survey of how other cities handle business tax for small businesses. Currently, under Los Angeles Municipal Code Section 21.29, businesses with global gross receipts (inside and outside the City) of $100,000 or less are exempt from the tax, provided they file their renewal on time. The threshold has been $100,000 since July 2006, when it was raised in two phases from $5,000 (and in 2005 to $50,000). The report does not itself recommend a specific change; it presents options for Council to consider.\n\nThe report models three alternative thresholds, primarily using tax year 2025 data. Raising the threshold to $200,000 would reduce city revenue by about $13 million and exempt roughly 33,000 additional businesses. A $300,000 threshold would cost about $25 million and exempt 52,000 businesses, a $500,000 threshold about $44 million and 73,000 businesses, and a $1 million threshold about $79 million and 95,000 businesses. The Office notes the smaller increases are the most efficient in terms of revenue cost per business relieved, and that any change could be phased in over several years, as the last change was. Of the roughly 313,000 businesses that filed for tax year 2025, about 143,500 (45 percent) claimed the exemption. Businesses reporting in-City receipts under $300,000 represent more than half of taxpaying businesses but paid only about $32 million in total, averaging under $350 each.\n\nThe impact falls mainly on small businesses, which would pay less or nothing under a higher threshold, and on the City's general fund, which would lose the corresponding revenue. The report cautions that its figures are estimates: they are based on in-City receipts, which can understate businesses that would still exceed the threshold through out-of-City sales, and some low-revenue taxpayers owed tax because they filed late, including many businesses found through a recent discovery program. For residents, the key question is a tradeoff between relief for small local businesses and the City revenue that funds services. The report also compares California cities: San Francisco exempts businesses under $5 million but charges a filing fee, San Jose ties exemptions to inflation-adjusted amounts, Santa Monica uses a $100,000 threshold with a $75 fee, and Long Beach and San Diego have no small-business exemption.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9196,
+    "output_tokens": 824,
+    "cost_usd": 0.0006657999999999999
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "f48add86-5523-4408-a10d-76acc157eb60",
+  "council_file": "26-0160-S123",
+  "meeting_id": 18409,
+  "original_filename": "Report from Department of Building of Safety dated 8-12-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Department of Building and Safety (dated August 12, 2026, Case #963772) asks the City Council to approve a lien of **$160,199.96** against the property at **14242 W. Victory Blvd** (APN 2240-013-003) in Council District 6. The lien would recover money the City spent abating a public nuisance on the lot after the owners failed to comply with a 2022 order. The report also asks the Council to set a date and time for any protest hearing, as required by LAMC Section 91.8906 and LAAC Section 7.35.3.\n\nThe underlying problem began July 6, 2022, when the Department ordered the owners to clear trash, debris, vehicle parts, overgrown vegetation, and unsafe conditions, to fence the lot, and to remove asbestos and demolish or repair the building. The owners did not comply within the 30-day deadline, so the City hired contractors to do the work. The costs listed include cleaning ($31,752), fencing ($6,970), demolition (roughly $94,595 across several work orders), asbestos removal ($23,639), asbestos monitoring ($3,171), and demolition/asbestos reports. The subtotal of abatement costs is $114,449.40, plus $73 in title search fees, for the total lien amount.\n\nThe main people affected are the property owners of record, Bruce E. Nownes Jr. and Bonnie Bursk, Esq., and an interested party, Inheritance Funding Company Inc., which holds an interest in the property. Under the process described, these parties are entitled to notice and can protest the lien before the Council. If the lien is confirmed and not paid, the City can collect it as a special assessment or tax against the property, which could ultimately affect the owners' ability to sell or refinance. The title reports show no open mortgages or deeds of trust, and a comparable sales report lists nearby homes selling for much more than the property's recorded sale price, which suggests the lien is a significant portion of the property's potential value.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 17376,
+    "output_tokens": 647,
+    "cost_usd": 0.00103055
+  }
+}

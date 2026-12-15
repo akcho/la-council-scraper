@@ -1,0 +1,15 @@
+{
+  "historyId": "62157aac-9391-4158-ba16-21791fd8f40d",
+  "council_file": "25-0002-S97",
+  "meeting_id": 19640,
+  "original_filename": "Report from Chief Legislative Analyst dated 9-09-26",
+  "category": "staff_report",
+  "summary": "This Chief Legislative Analyst (CLA) report, dated September 9, 2026, addresses Resolution (Lee – Rodriguez), introduced April 14, 2026, which asks the City of Los Angeles to add to its 2025-2026 State Legislative Program a position supporting legislation or administrative action that would automatically suspend the State gas tax whenever the global price of a barrel of oil exceeds 10 percent of its five-year average. The CLA recommends that the Resolution be received and filed, meaning the Council would not adopt this formal position. If the Council nonetheless wants to pursue it, the CLA suggests amending the Resolution to condition any suspension on the State guaranteeing to backfill the City's lost gas tax revenue.\n\nThe rationale behind the Resolution is that gas prices surge during global oil price spikes, hitting low- and moderate-income commuters hardest, and that the State gas tax can worsen those spikes. The Resolution argues for a predictable, automatic trigger rather than a one-time suspension. The CLA's recommendation rests on several practical concerns: the State legislature and Governor have recently opposed gas tax suspensions, pending State bills (S.B. 1035 and A.B. 1745) have stalled, and the City depends on gas tax revenue for infrastructure. The City expects about $220.6 million from State gas taxes in Fiscal Year 2026-27, up from an estimated $213.7 million in 2025-26, funding street resurfacing, Vision Zero safety projects, and bridge, hillside, and tunnel work. The State gas tax is $0.634 per gallon in 2026-27.\n\nThe report also tests how the proposed trigger would have worked. Using U.S. Energy Information Administration Brent crude data, the trigger would have activated in March, April, and May 2026 based on monthly averages. Applied to 2021 through 2023, it would have suspended the tax for most months, and the City would have lost roughly $546 million in receipts over that period. Using daily prices instead would have produced far more suspension days, which the CLA notes would require a statewide procedure for suspending the tax and getting retailers to pass on savings. For residents, the practical effect is that the proposal could lower pump prices during spikes but could also reduce funding for local road repairs and safety projects, unless the State fully reimburses cities.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 6513,
+    "output_tokens": 771,
+    "cost_usd": 0.0005184000000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "f58a9781-40b7-41c9-b176-4e9621428f77",
+  "council_file": "11-1705",
+  "meeting_id": 18575,
+  "original_filename": "Report from City Planning 03_04_2014",
+  "category": "staff_report",
+  "summary": "This March 4, 2014 report from the Los Angeles Department of City Planning to the Planning and Land Use Management (PLUM) Committee addresses two unresolved issues in the proposed citywide sign ordinance (Council File 11-1705 and related files). The first is the size of administrative civil penalties for violations of off-site sign (billboard) rules, and the second is how to resolve the legal status of over a thousand existing off-site signs that may fall under a California \"rebuttable presumption\" law. Planning staff recommends approving the penalty language as written and adopting a specific approach for each category of existing signs.\n\nOn penalties, the City argues that its current system is ineffective: the only fees are a few hundred dollars, and violations were often ignored until the City Attorney prosecuted them individually. The proposal follows New York City's 2006 model, with daily penalties ranging from $2,500 to $48,000 per day depending on sign size (under 150 square feet up to 750+ square feet) and whether it is a first, second, or subsequent violation. Violators get a 15-day grace period before penalties accrue, and penalties can be waived if the sign copy is removed during that window. Staff rejected longer grace periods and appeal tolling because they could reward illegal signs that go up quickly and cheaply, as happened with \"supergraphics\" buildings citywide. Staff notes that New York's approach has reportedly removed about 3,000 illegal billboards since 2006.\n\nOn existing signs, the state law (Business & Professions Code 5216.1) presumes signs legal if they have stood five years without a government notice. Staff recommends two different treatments. Signs that were permitted but later modified without permits are not protected by the presumption, so they would be treated as code violations, subject to penalties, and ineligible for sign-reduction credits, but given a 60-day grace period after the ordinance takes effect. Signs with no permit on record would be presumed lawfully erected and treated as legal nonconforming signs: they could stay, qualify for the sign-reduction program, but could not be converted to digital displays or significantly altered. The report also updates the list of pending sign districts that are exempt (\"grandfathered\") from new eligibility standards. For residents, the proposal matters because it would shape billboard clutter and visual character across the city, while sign owners face substantial financial risk from the new penalties.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 23574,
+    "output_tokens": 762,
+    "cost_usd": 0.0013692
+  }
+}

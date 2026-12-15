@@ -1,0 +1,15 @@
+{
+  "historyId": "59dc4a29-6e05-4a3d-95af-1b2f9b4122b0",
+  "council_file": "26-0005-S156",
+  "meeting_id": 18409,
+  "original_filename": "Report from Los Angeles Housing Department dated 9-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 4, 2026, asks the City Council to terminate rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's rental property has serious code violations, places rent payments into an escrow account and reduces the rent tenants pay until the violations are fixed. LAHD states that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08 for removal, and it asks that the items be placed on the City Council agenda for September 30, 2026.\n\nThe underlying rationale is that the violations in each case have been corrected, so the enforcement measures can end. For the example case included in the attachments, the violations were plumbing and gas issues cited in January 2022, and LAHD's Code Enforcement Division independently confirmed they were fixed. The property owner also must have paid any outstanding Department of Water and Power charges, and all orders affecting the units must be signed off by the enforcing agency. The attached resolution for the 136 E Avenue 44 property (Case No. 769459) lists the properties' owner, parcel number, and unit counts, and notes that a contractor, Inquilinos Unidos, provided an advisory opinion on the completed work.\n\nOnce removed, the rent for affected tenants is restored to its original level 30 days after LAHD mails them notice. Escrow funds are applied first to unpaid administrative fees, outstanding penalties, and any unpaid rent registration fees under the Rent Stabilization Ordinance, with any remainder returned to the current landlord. The owners must also prepay for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of each property. For tenants, this means their reduced-rent arrangement ends and their rent returns to the prior amount, while for owners it means the escrow account closes and any leftover funds, after fees, are released to them.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11742,
+    "output_tokens": 636,
+    "cost_usd": 0.0007461
+  }
+}

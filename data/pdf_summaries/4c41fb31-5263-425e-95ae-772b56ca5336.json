@@ -1,0 +1,15 @@
+{
+  "historyId": "4c41fb31-5263-425e-95ae-772b56ca5336",
+  "council_file": "20-1176",
+  "meeting_id": 19640,
+  "original_filename": "Report from City Attorney dated 9-04-24",
+  "category": "staff_report",
+  "summary": "This City Attorney report transmits a draft ordinance (Council File 20-1176) that would amend Section 5.168.1 of the Los Angeles Administrative Code in two ways. First, it authorizes the issuance of a replacement subordinate revenue bond, the \"Wastewater System Subordinate Revenue Bond, Series 2021 (WIFIA),\" in connection with an amended loan agreement with the U.S. Environmental Protection Agency under the Water Infrastructure Finance and Innovation Act (WIFIA). Second, it creates a new construction fund to receive the bond proceeds, which will finance capital costs of the Donald C. Tillman Water Reclamation Plant Project (DCTWRP Project) in the San Fernando Valley.\n\nThe reason for the change is a revised funding plan for the DCTWRP Project. The original WIFIA loan, which the Council previously authorized to finance and/or refinance a new advanced water purification facility and other facilities at the plant, needs a different repayment (amortization) schedule. Because of that revised schedule, the City must issue a replacement bond with a final maturity one year earlier than the original: June 1, 2055 instead of June 1, 2056. The report notes that the Chief Legislative Analyst and the City Administrative Officer reviewed the draft under Council Rule 38, and their comments have been incorporated.\n\nFor residents, the practical effect is largely administrative: the City is restructuring existing federal loan financing for wastewater infrastructure rather than taking on a new project. The wastewater system's revenue bonds are repaid from ratepayer revenues, so the change ultimately affects how and when wastewater customers' payments support this debt. The shortened maturity may mean faster repayment, while the new construction fund ensures the proceeds are dedicated to the Tillman plant upgrades, including the advanced water purification facility that supports local water supply.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 623,
+    "cost_usd": 0.00032535
+  }
+}

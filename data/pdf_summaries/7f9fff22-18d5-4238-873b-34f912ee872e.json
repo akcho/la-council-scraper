@@ -1,0 +1,15 @@
+{
+  "historyId": "7f9fff22-18d5-4238-873b-34f912ee872e",
+  "council_file": "24-1168",
+  "meeting_id": 17723,
+  "original_filename": "Report from City Attorney dated 3-13-26",
+  "category": "staff_report",
+  "summary": "This City Attorney report asks the City Council to hold a closed session, under California Government Code Section 54956.9(d)(1), to discuss and receive legal advice on pending litigation in *Oceans 11 RV Park, LLC v. City of Los Angeles, et al.* (LASC Case No. 24STCV16728). The report does not propose a policy change or spending action itself. Instead, it asks the Council to meet privately with its attorneys so they can weigh in on a future recommendation for Council action in the case. The City Attorney also notes that the Council must publicly state, before entering closed session, the legal basis for the closed meeting and that it is conferring with legal counsel on pending litigation.\n\nThe underlying dispute concerns a recreational vehicle (RV) park being developed by Oceans 11 RV Park LLC at 23416 President Avenue in Harbor City (Council District 15). The project was pursued under the Public Benefits provisions of Los Angeles Municipal Code Section 14.00.A.7. The Superior Court entered a Judgment on October 13, 2025, and issued a Writ of Mandate on October 15, 2025. The City appealed the Judgment on October 29, 2025. On March 3, 2026, the court issued an order lifting the automatic stay that had been in place pending appeal. That order directs the City to issue permits for the project, with a compliance deadline of March 17, 2026.\n\nFor residents, the key point is that the City is under a court order to issue permits for this RV park on a short timeline, even though it has appealed the underlying judgment. The closed session allows the Council to consider how to respond to that deadline, including whether to comply, seek further relief, or take other legal steps, without publicly disclosing privileged legal advice. The decision will directly affect the developer, the surrounding Harbor City community, and the City's land-use and permitting processes, and the outcome may shape how similar public-benefit projects are handled in the future.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 4260,
+    "output_tokens": 631,
+    "cost_usd": 0.00037075
+  }
+}

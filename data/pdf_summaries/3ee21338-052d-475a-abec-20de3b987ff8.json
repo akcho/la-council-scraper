@@ -1,0 +1,15 @@
+{
+  "historyId": "3ee21338-052d-475a-abec-20de3b987ff8",
+  "council_file": "11-1705",
+  "meeting_id": 18575,
+  "original_filename": "Report from City Attorney 10_17_2013",
+  "category": "staff_report",
+  "summary": "This document is a memorandum from Deputy City Attorney Kenneth T. Fong to the Los Angeles City Council, dated October 17, 2013, and addressed to Legislative Assistant Sharon Gin. It concerns the Citywide Sign Ordinance (council file 11-1705) and transmits a technical correction to the ordinance text. Rather than proposing a new policy, the memo asks the Council to replace the previously transmitted version of the ordinance with a corrected one.\n\nThe reason for the correction is a drafting error in Section 23 of the ordinance. Subsection C, which contains grandfathering language for projects \"Initiated or Applied for Specific Plans\" (page 52), contains a cross-reference error. Its final sentence says that a required finding must meet the requirements of \"Subsection C of Section 13.11,\" but the City Attorney's office intended to cite \"Subsection F.\" The parallel grandfathering provision for \"Initiated or Applied for Sign Districts\" in Subsection B of Section 23 already correctly refers to Subsection F, so the memo treats this as an oversight rather than a substantive policy change.\n\nThe memo is short and its practical effect is limited. The corrected cross-reference matters to any property owner or sign company whose project was initiated or applied for under a specific plan before the ordinance takes effect, since the grandfathering protections depend on satisfying the referenced findings requirement. Those applicants and the neighborhoods affected by sign regulations are the main stakeholders. The correction ensures that the ordinance's exemption process points to the correct section, avoiding confusion or disputes over which standards apply.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 2481,
+    "output_tokens": 531,
+    "cost_usd": 0.0002568
+  }
+}

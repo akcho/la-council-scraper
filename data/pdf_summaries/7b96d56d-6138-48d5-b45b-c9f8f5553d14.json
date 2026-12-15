@@ -1,0 +1,15 @@
+{
+  "historyId": "7b96d56d-6138-48d5-b45b-c9f8f5553d14",
+  "council_file": "25-0530",
+  "meeting_id": 20688,
+  "original_filename": "Report from Department of Water and Power dated 9-24-26",
+  "category": "staff_report",
+  "summary": "This document is a status report from the Los Angeles Department of Water and Power (LADWP) to the City Council's Personnel and Hiring Committee, dated September 24, 2026. It is an informational update rather than a request for a vote or funding. It describes progress on LADWP's Enterprise Resource Planning (ERP) Program, a multi-year effort to replace the utility's aging, end-of-life administrative software, including its core legacy mainframe, with a unified cloud-based system.\n\nThe program was undertaken to eliminate manual, paper-based processes, enable real-time data reporting across the department, and modernize the tools employees use. It was rolled out in two phases. Phase 1, covering Human Resources and Payroll, launched June 16, 2025, and has since moved into steady-state operations; the report notes 31 payroll cycles processed through August 23, 2026, and on-time application of collective bargaining adjustments. Phase 2, covering Financial Management (including banking, budgeting, customer billing, accounts payable, travel and expense management, grants, projects, and supplier accounts), went live July 1, 2026, on the Workday platform. Before launch, the team migrated over 110,000 legacy work orders, mapped 26,000 general ledger accounts, resolved 505 defects across 67 weeks of testing, and trained roughly 11,000 learning modules' worth of employee participation.\n\nEarly results cited in the report include processing 16,863 supplier invoices and disbursing payments on 16,172 of them, managing over $672 million in transactions, capturing a 96% early-payment discount rate, and shifting 42% of employee expense reimbursements to direct deposit. The report also acknowledges ongoing friction points, including bottlenecks in the HR \"job change\" process during high transaction volumes and the need for continued system refinement and post-launch support. For residents and ratepayers, the update matters because it shows how a major utility's back-office systems are being modernized, and the stated goal is greater efficiency and better financial oversight, with the department expecting these benefits to ultimately flow to the City and its ratepayers.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 17950,
+    "output_tokens": 685,
+    "cost_usd": 0.00106875
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "a6b8c7b2-e911-4e51-8ec7-1e5ce6941911",
+  "council_file": "26-0005-S154",
+  "meeting_id": 18409,
+  "original_filename": "Report from Los Angeles Housing Department dated 9-04-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's building has serious code violations, tenants' rent is reduced and the withheld money is placed into an escrow account until the problems are fixed. The report requests that the Council approve closing out these 16 cases, restoring rent to its original level, and releasing the escrow funds, so that the matters can be calendared for the September 30, 2026 City Council meeting.\n\nThe rationale is that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08 for removal. For the example property provided in the attached packet (2868 W. Francis Ave., Case No. 854294, six units), the Code Enforcement Division cited 15 electrical violations beginning May 23, 2025, and has since independently confirmed they were corrected. The owner has also paid any outstanding LADWP electric or water charges, and the tenant advocacy group Inquilinos Unidos provided an advisory opinion on the completed work. The other 15 cases are listed by address and APN in the letter, spanning neighborhoods such as Koreatown, Echo Park, Boyle Heights, South Los Angeles, North Hollywood, and Woodland Hills.\n\nUnder the ordinance, escrow funds are first applied to unpaid administrative fees, outstanding penalties, and any unpaid rent registration fees, with any remainder returned to the current landlord. The rent restoration takes effect 30 days after tenants receive notice. Each property will also undergo an expedited systematic inspection, and owners must prepay for two additional annual inspections. For tenants, the practical result is that their rent returns to its original amount once the cases are closed, and for property owners, the escrow balance is released after fees are settled. The packet provided covers only the first property in detail, so the attached resolutions for the remaining 15 properties would need to be reviewed for their specific figures.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11750,
+    "output_tokens": 650,
+    "cost_usd": 0.00075
+  }
+}

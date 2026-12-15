@@ -1,0 +1,15 @@
+{
+  "historyId": "9db06a14-80b1-44cf-aedc-077f37bb8ca1",
+  "council_file": "17-0005-S269",
+  "meeting_id": 18409,
+  "original_filename": "Report from Los Angeles Housing Department datd 9-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 4, 2026, asks the City Council to end rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP). REAP is a city program that lowers tenants' rent and holds rent payments in an escrow account when a landlord fails to fix serious code violations. LAHD says all 16 properties have now met the requirements in Los Angeles Municipal Code Section 162.08 for removal, and it wants the matter calendared for the City Council agenda on September 30, 2026.\n\nThe underlying rationale is that the violations at each property have been corrected or otherwise resolved, so the program's purpose of pressuring landlords to maintain safe housing has been met. The report includes a sample resolution for one property, at 4865 N. Bakman Ave. in North Hollywood (Case No. 758541), which was placed in REAP in March 2022 with 17 initial violations covering fire warning devices, weatherproofing, maintenance, electrical, and plumbing/gas. That case was closed because the violations were cleared, with the unit vacant. Before removal, each owner must also pay any outstanding Department of Water and Power charges. Once approved, rents return to their original levels 30 days after tenants receive notice, remaining escrow funds go first to unpaid city fees and penalties, and any balance goes back to the owner. The owners are also required to prepay for two extra annual inspections.\n\nThe 16 properties are spread across Los Angeles, including Silver Lake, Koreatown, Mid-City, South Los Angeles, Boyle Heights, Eagle Rock, Highland Park, Woodland Hills, and North Hollywood, with each identified by case number and assessor parcel number. For residents, this means that tenants at these addresses would see their reduced rents restored after the council acts, and the city would release escrowed funds to pay fees and return any remainder to landlords. Tenants at these buildings would benefit from confirmed repairs, while owners regain control of their rent and escrow funds once the city's conditions are met.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11756,
+    "output_tokens": 682,
+    "cost_usd": 0.0007583000000000001
+  }
+}

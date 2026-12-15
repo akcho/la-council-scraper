@@ -1,0 +1,15 @@
+{
+  "historyId": "c34f9c47-75cd-4dcc-9dc6-abd86c47298d",
+  "council_file": "14-0005-S316",
+  "meeting_id": 18416,
+  "original_filename": "Report from Los Angeles Housing Department dated 9-28-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 28, 2026, asks the City Council to end rent reductions and remove 11 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's building has serious code violations, places the tenants' rent payments into an escrow account and reduces rent until the violations are fixed. LAHD argues that all 11 properties have now met the requirements in Los Angeles Municipal Code Section 162.08 and should be released from the program. The item is requested for the City Council agenda on October 21, 2026.\n\nThe rationale is that the code violations that triggered REAP have been corrected. For each property, LAHD states that the cited orders have been signed off by the appropriate enforcement agency, no other orders remain open, and any unpaid water or electric charges owed to the Los Angeles Department of Water and Power have been paid. The report includes a resolution for one example case, 1804 S. Kingsley Drive (Case No. 844468), which had 22 violations for illegal construction across four units, opened May 8, 2026, and now listed as \"violations corrected.\" The owner is listed as Helen Gardner. The resolution notes that a contractor, Strategic Actions for a Just Economy, provided an advisory opinion on completion of the work, and LAHD's Code Enforcement Division independently confirmed the repairs.\n\nThe 11 cases cover properties in Canoga Park, Exposition Park, South Los Angeles, Mid-City, Echo Park, Silver Lake/Hollywood area, and the Westwood/Crestmoore area, among others. Several cases involve the same address: 240 N. Robinson St. has three cases, and 3000 W. Crestmoore Pl. has three cases. On release, the escrow funds are paid in order to outstanding administrative fees, unpaid fees and penalties under city code, and any unpaid rent registration fees and penalties if the property is under the Rent Stabilization Ordinance. Any remaining money goes back to the current landlord. The city will also conduct an expedited systematic inspection of each property, and owners must prepay for two additional annual inspections.\n\nFor tenants, the main effect is that rent will return to its original level 30 days after LAHD mails them notice, ending the temporary reduction. For owners, the release means their escrow balances are settled and the program's recording is removed, but they must cover outstanding fees and prepay for future inspections. For the public, the report shows the city's process for holding landlords accountable: properties stay under enhanced monitoring after repairs, and the city can recover its costs from the escrowed rent.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11380,
+    "output_tokens": 860,
+    "cost_usd": 0.000784
+  }
+}

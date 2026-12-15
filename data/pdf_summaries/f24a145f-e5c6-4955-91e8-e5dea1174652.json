@@ -1,0 +1,15 @@
+{
+  "historyId": "f24a145f-e5c6-4955-91e8-e5dea1174652",
+  "council_file": "26-0005-S180",
+  "meeting_id": 18416,
+  "original_filename": "Report from Los Angeles Housing Department (836714) dated 9-28-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated September 28, 2026, asks the City Council to terminate rent reductions and remove eleven properties from the Rent Escrow Account Program (REAP). The attached materials are a cover letter requesting that these items be calendared for the October 21, 2026 City Council agenda, a letter to Councilmember Hugo Soto-Martínez's office regarding one property, and a draft resolution for the 240 N. Robinson St. case. REAP is a program in which rent is reduced and paid into an escrow account while a landlord fails to correct housing code violations. LAHD's position is that all eleven properties have met the requirements of Los Angeles Municipal Code Section 162.08 because their violations have been corrected.\n\nThe report's central example is 240 N. Robinson St. in Los Angeles (APN 5156-006-005), an eight-unit building owned by Center Street Lending Corporation. The case was opened on July 7, 2023, with 149 initial violations involving weatherproofing, maintenance, and plumbing/gas. LAHD's Code Enforcement Division independently confirmed the violations were corrected, and the contractor Inquilinos Unidos provided an advisory opinion on the completed work. The owner has also reportedly paid any outstanding Department of Water and Power charges. Notably, three separate REAP cases (836714, 854889, and 925556) are listed for this same address, and the other ten properties are spread across the city, including Canoga Park, Exposition Boulevard, Crestmoore Place, and Parkside Avenue.\n\nIf approved, the resolution would end the rent reductions, with rents restored to their original levels 30 days after tenants receive notice. The REAP escrow account would close, and funds would go first to unpaid LAHD administrative fees, penalties, and any outstanding rent registration fees, with any remainder returned to the current landlord. The property would also receive an expedited systematic inspection, and the owner must prepay for two additional annual inspections. For tenants, the outcome means their rent goes back to the original amount after the notice period, while for owners it means the escrow funds are released after deductions for city fees and penalties.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11439,
+    "output_tokens": 717,
+    "cost_usd": 0.0007512
+  }
+}

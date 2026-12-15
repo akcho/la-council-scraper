@@ -1,0 +1,15 @@
+{
+  "historyId": "7adaa93f-4d1b-42f9-8849-f94738c34cb7",
+  "council_file": "17-1125",
+  "meeting_id": 15255,
+  "original_filename": "Report from Department of Transportation 05_18_2018",
+  "category": "staff_report",
+  "summary": "This May 18, 2018 report from the Los Angeles Department of Transportation (LADOT), submitted under Council File 17-1125, responds to Council direction to create rules and guidelines for dockless bicycles, electric-assist bicycles, and electric scooters. LADOT recommends that the City Council receive and file the report, adopt the proposed \"On-demand Dockless Mobility Rules and Regulations,\" direct LADOT to report back in 90 days, and authorize the Controller to create a new \"Dockless On-demand Mobility Program\" account within an existing permit parking revenue fund so that permit fees and administrative costs can be collected and spent on the program.\n\nThe rationale is that these shared, app-based vehicles were spreading quickly across the city without clear rules. The City wants to welcome new mobility options while protecting safety, keeping sidewalks and the public right-of-way accessible (including for ADA compliance), and ensuring service is distributed equitably. LADOT drew on rules from ten peer cities, a bikeshare roundtable in Austin, and meetings with operators such as Bird, JUMP, Limebike, Spin, iMotor, and Zagster. The report identifies recurring problems to address: sidewalk clutter, fleet size, enforcement, safety, maintenance, data access, and equity.\n\nKey provisions in the draft rules include a one-year beta period with an initial fleet minimum of 500 vehicles per operator, a cap of 2,500 vehicles per operator, and up to 2,500 additional vehicles allowed in disadvantaged communities as defined by CalEnviroScreen. Operators must share real-time and historical trip and availability data through a new open-source Mobility Data Specification, provide a non-smartphone reservation option and cash payment option, offer a low-income plan, and staff a Los Angeles operations center. Parking must be within the \"furniture zone\" of sidewalks, with a 3-mile geofence around Metro Bike Share stations where dockless bikes are restricted and no e-scooters allowed in the Downtown Metro buffer. Proposed fees include a $500 annual permit fee, $50 per vehicle, and an $80 per-bicycle performance bond. The report also notes that the City may need legislation to preserve its regulatory authority over the right-of-way, referencing pending state bill AB 2989.\n\nFor residents, the proposal means more dockless bikes and scooters on city streets under clearer standards, with the City gaining tools to enforce parking, collect data, and remove improperly parked or unsafe vehicles at operators' expense. Pedestrians, people with disabilities, and neighborhoods with limited transit or low incomes are the groups most directly affected by how vehicles are parked and priced, while operators face new compliance and financial requirements.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 47277,
+    "output_tokens": 913,
+    "cost_usd": 0.0025921
+  }
+}

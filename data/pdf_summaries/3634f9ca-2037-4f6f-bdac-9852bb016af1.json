@@ -1,0 +1,15 @@
+{
+  "historyId": "3634f9ca-2037-4f6f-bdac-9852bb016af1",
+  "council_file": "26-0005-S141",
+  "meeting_id": 19640,
+  "original_filename": "Report from Los Angeles Housing Department dated 8-10-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove ten rental properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's building has serious code violations, tenants pay reduced rent and the withheld portion goes into an escrow account until the violations are fixed. LAHD reports that all ten properties have now met the requirements of Los Angeles Municipal Code Section 162.08, so the Council is being asked to approve their removal from the program, with the item expected on the August 19, 2026 City Council agenda.\n\nThe rationale is that REAP is meant to push landlords to maintain safe, sanitary housing, and once the cited repairs are verified as complete, the program's purpose has been met. For each property, the removal resolution requires that all orders from enforcing agencies be signed off, no other outstanding orders remain, and any unpaid water or electric charges owed to the Department of Water and Power be settled. When removed, rents return to their original level 30 days after tenants receive notice, and a certificate terminating the REAP recording is filed with the County Recorder.\n\nThe memo lists ten cases, with addresses spanning Venice, North Hollywood, Koreatown, South Los Angeles, and other neighborhoods. The attached example for Case No. 849404 (1675 W 12th Place, 90015) shows the process in practice: four total units, two placed in REAP, 40 initial violations (fire warning devices and electrical issues), and violations now corrected. Remaining escrow funds go first to unpaid administrative fees, outstanding fines, and any unpaid rent registration fees and penalties, with any balance returned to the current landlord. The property is also to receive an expedited inspection, and the owner must prepay for two additional annual inspections.\n\nFor tenants in these buildings, the decision means their rent will go back to the full amount, and the repairs they were waiting for should be in place. For landlords, it closes the escrow account but also brings cost recovery for city fees and a required prepayment for future inspections. For the public, it shows the city tracking whether repairs are actually completed before releasing properties from enforcement.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11347,
+    "output_tokens": 705,
+    "cost_usd": 0.0007436000000000001
+  }
+}
