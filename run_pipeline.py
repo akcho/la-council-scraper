@@ -41,7 +41,7 @@ DEFAULT_PDF_MAX_MINUTES = 60
 # never got a summary. Each one takes a few minutes and about $1 of Claude usage.
 DEFAULT_BACKFILL_LIMIT = 15
 DEFAULT_BACKFILL_MAX_MINUTES = 45
-BACKFILL_MAX_ATTEMPTS = 4  # YouTube rate-limits bursts; some old videos never had captions
+BACKFILL_MAX_ATTEMPTS = 4  # failures other than YouTube rate limits (e.g. summary errors)
 BACKFILL_PAUSE_SECONDS = 20  # spacing between downloads keeps YouTube from returning 429s
 BACKFILL_STATE_FILE = Path('data/backfill_state.json')
 
@@ -95,8 +95,9 @@ def needs_summary(m):
 def backfill_meetings(limit, max_minutes):
     """Summarize older meetings from this year's archive, newest first.
 
-    Returns (created, failed) lists of labels. A meeting that fails
-    BACKFILL_MAX_ATTEMPTS times is skipped from then on.
+    Returns (created, failed) lists of labels. Rate-limited meetings are
+    retried every run; a video that is gone or has no captions is skipped at
+    once; other failures are skipped after BACKFILL_MAX_ATTEMPTS tries.
     """
     import time
     from fetch_meetings import LACouncilScraper
@@ -137,7 +138,11 @@ def backfill_meetings(limit, max_minutes):
             state.pop(str(m['id']), None)
         else:
             failed.append(f"{label}: {reason}")
-            state[str(m['id'])] = state.get(str(m['id']), 0) + 1
+            key = str(m['id'])
+            if reason == "no transcript (permanent)":
+                state[key] = BACKFILL_MAX_ATTEMPTS
+            elif reason != "no transcript (rate limited)":
+                state[key] = state.get(key, 0) + 1
         BACKFILL_STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True))
 
     return created, failed
@@ -148,7 +153,7 @@ def process_meeting(meeting):
 
     Returns None on success, or a short reason string on failure.
     """
-    from get_transcripts import get_youtube_transcript
+    import get_transcripts
     from summarize_meeting import summarize_with_claude
 
     meeting_id = meeting['id']
@@ -167,9 +172,11 @@ def process_meeting(meeting):
         transcript = transcript_file.read_text()
         print(f"   ♻️  Using saved transcript ({len(transcript):,} chars)")
     else:
-        transcript = get_youtube_transcript(video_url)
+        transcript = get_transcripts.get_youtube_transcript(video_url)
         if not transcript:
-            return "no transcript"
+            if get_transcripts.last_failure == "permanent":
+                return "no transcript (permanent)"
+            return "no transcript (rate limited)"
         transcript_file.write_text(transcript)
         print(f"   ✅ Saved transcript: {len(transcript):,} characters")
 
@@ -315,7 +322,7 @@ def main():
         report.append(f"- Older meetings backfilled: {len(backfilled)}")
         report += [f"  - {x}" for x in backfilled]
     if backfill_failed:
-        report.append(f"- Backfill failures (retried on later runs, skipped after {BACKFILL_MAX_ATTEMPTS} tries): {len(backfill_failed)}")
+        report.append(f"- Backfill failures (rate limits retried every run; missing videos skipped): {len(backfill_failed)}")
         report += [f"  - {x}" for x in backfill_failed]
     if not pdf_ok:
         report.append("- **PDF summarization step failed** (see logs)")

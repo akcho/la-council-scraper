@@ -99,8 +99,10 @@ Then regenerate the site with `python generate_site.py`.
    tracked in `data/pdf_batches.json`
 4. Backfills older meetings: up to 15 City Council / Housing Committee meetings
    from earlier in the year that have video but no summary, newest first, within a
-   45-minute budget (about $1 each). Downloads are spaced 20 seconds apart, and a meeting that fails 4 times is skipped; attempts
-   are tracked in `data/backfill_state.json`. Once the year is covered this step
+   45-minute budget (about $1 each). Downloads are spaced 20 seconds apart. Meetings
+   that YouTube rate-limits are retried on every run; a video that is gone or has no
+   captions is skipped at once; other failures are skipped after 4 tries. Attempts are
+   tracked in `data/backfill_state.json`. Once the year is covered this step
    finds nothing to do
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
@@ -112,7 +114,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 | Secret | What it is |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key used for meeting and PDF summaries |
-| `YT_PROXY` | Residential proxy URL, e.g. `http://user:pass@gate.decodo.com:10001`, used **only** for YouTube caption downloads. YouTube blocks GitHub's IPs ("Sign in to confirm you're not a bot"), so meeting summaries fail without it. Percent-encode any `@ : / # ? % +` in the password. |
+| `YT_PROXY` | Residential proxy URL, e.g. `http://user:pass@gate.decodo.com:10001`, used **only** for YouTube caption downloads. YouTube blocks GitHub's IPs ("Sign in to confirm you're not a bot"), so meeting summaries fail without it. Percent-encode any `@ : / # ? % +` in the password. With a sticky port (10001–49999), retries after a rate limit switch to a random port in that range, which gives a fresh IP. |
 
 Then make sure the workflow is enabled (**Actions → Daily Council Update → Enable workflow**).
 Scheduled runs only use the workflow file on the default branch (`master`).
