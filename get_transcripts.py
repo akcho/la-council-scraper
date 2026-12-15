@@ -9,12 +9,35 @@ import re
 import time
 import os
 import tempfile
+import random
 from typing import Optional
+from urllib.parse import urlsplit, urlunsplit
 
 # Optional proxy for YouTube requests only. YouTube blocks caption downloads
 # from datacenter IPs (e.g. GitHub Actions runners), so in CI this should be a
 # residential proxy URL like http://user:pass@host:port. Unset = direct.
 YT_PROXY_ENV = "YT_PROXY"
+
+# Decodo residential gives a different sticky IP on each port in this range,
+# so after a 429 we retry on a random port to get a fresh IP.
+STICKY_PORTS = range(10001, 50000)
+
+# Why the last get_youtube_transcript() call failed: "transient" (rate limit,
+# bot check, timeout; worth retrying on a later run) or "permanent" (video
+# unavailable or no English captions; retrying won't help).
+last_failure = None
+
+
+def proxy_for_attempt(proxy: str, attempt: int) -> str:
+    """Use the configured proxy first, then a fresh sticky port per retry."""
+    if attempt == 0:
+        return proxy
+    parts = urlsplit(proxy)
+    if parts.port not in STICKY_PORTS:
+        return proxy
+    netloc = parts.netloc.rsplit(':', 1)[0] + f":{random.choice(STICKY_PORTS)}"
+    return urlunsplit(parts._replace(netloc=netloc))
+
 
 def parse_vtt(vtt_content: str) -> str:
     """Parse VTT subtitle file and extract text only."""
@@ -37,22 +60,24 @@ def parse_vtt(vtt_content: str) -> str:
 
     return ' '.join(lines)
 
-def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str]:
+def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str]:
     """
     Download auto-generated captions from YouTube video.
     Uses yt-dlp to extract subtitles with retry logic for bot detection.
     """
 
+    global last_failure
+    last_failure = "permanent"
     if not video_url:
         return None
 
     print(f"📺 Fetching transcript from {video_url}...")
 
-    rate_limited = False
+    proxy = os.environ.get(YT_PROXY_ENV)
     for attempt in range(max_retries):
         if attempt > 0:
-            # Back off longer after a 429 (rate limit) than after a bot check
-            wait_time = (45 if rate_limited else 10) * attempt
+            # A new proxy IP needs only a short pause; without one, back off
+            wait_time = 5 if proxy else 30 * attempt
             print(f"⏳ Retry {attempt + 1}/{max_retries} after {wait_time}s...")
             time.sleep(wait_time)
 
@@ -69,9 +94,8 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
                 '--sub-format', 'vtt',  # WebVTT format
                 '--output', os.path.join(tmpdir, 'transcript'),
             ]
-            proxy = os.environ.get(YT_PROXY_ENV)
             if proxy:
-                cmd += ['--proxy', proxy]
+                cmd += ['--proxy', proxy_for_attempt(proxy, attempt)]
             cmd.append(video_url)
 
             result = subprocess.run(
@@ -92,8 +116,9 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
                     print(f"✅ Got transcript: {len(transcript)} characters")
                     return transcript
                 except FileNotFoundError:
-                    print("⚠️  Transcript file not found")
-                    continue  # Retry
+                    # yt-dlp succeeded but wrote nothing: no English captions
+                    print("❌ No English captions for this video")
+                    return None
             else:
                 stderr = result.stderr
                 # Bot detection and rate limiting are retriable
@@ -101,11 +126,14 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
                     print(f"⚠️  Bot detection on attempt {attempt + 1}, will retry...")
                     continue
                 if '429' in stderr or 'Too Many Requests' in stderr:
-                    rate_limited = True
                     print(f"⚠️  Rate limited (429) on attempt {attempt + 1}, will retry...")
                     continue
                 else:
                     print(f"❌ yt-dlp error: {stderr}")
+                    gone = ('unavailable', 'private video', 'has been removed',
+                            'does not exist', 'terminated')
+                    if not any(g in stderr.lower() for g in gone):
+                        last_failure = "transient"  # e.g. proxy or network error
                     return None
 
         except subprocess.TimeoutExpired:
@@ -116,9 +144,11 @@ def get_youtube_transcript(video_url: str, max_retries: int = 3) -> Optional[str
             return None
         except Exception as e:
             print(f"❌ Error: {e}")
+            last_failure = "transient"
             return None
 
     print(f"❌ Failed after {max_retries} attempts")
+    last_failure = "transient"
     return None
 
 
