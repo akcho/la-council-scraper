@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ meeting_title }} - LA Council Tracker</title>
+    <title>{{ meeting_title }} - Council Reader</title>
     <meta name="description" content="Agenda items and details for {{ meeting_title }}">
     <meta property="og:title" content="{{ meeting_title }} - Council Reader">
     <meta property="og:description" content="Agenda items and details for {{ meeting_title }}">
@@ -23,10 +23,12 @@
             <h1>{{ meeting_title }}</h1>
             <div class="meeting-meta">
                 <div>{{ meeting_date }}</div>
-                <div>Meeting ID: {{ meeting_id }}</div>
+                {% if portal_url %}<div>Meeting ID: {{ meeting_id }}</div>{% endif %}
             </div>
             <div class="meeting-links">
+                {% if portal_url %}
                 <a href="{{ portal_url }}" target="_blank" rel="noopener">View Official Agenda</a>
+                {% endif %}
                 {% if video_url %}
                 <a href="{{ video_url }}" target="_blank" rel="noopener">Watch Video</a>
                 {% endif %}
