@@ -60,6 +60,40 @@ def parse_vtt(vtt_content: str) -> str:
 
     return ' '.join(lines)
 
+def _redact(text: str) -> str:
+    """Hide proxy credentials if yt-dlp echoes a proxy URL."""
+    return re.sub(r'//[^/@\s]+@', '//***@', text)
+
+
+def _error_lines(stderr: str, n: int = 3) -> str:
+    lines = [l for l in stderr.splitlines() if 'ERROR' in l or 'WARNING' in l]
+    return _redact('\n'.join('     ' + l[:300] for l in lines[-n:]))
+
+
+def _log_caption_tracks(video_url: str, proxy: Optional[str]) -> None:
+    """After repeated failures, log which caption tracks the video offers.
+
+    Helps tell a rate limit on translated captions (no English original
+    track) apart from a plain IP block.
+    """
+    cmd = ['yt-dlp', '--skip-download', '--list-subs']
+    if proxy:
+        cmd += ['--proxy', proxy_for_attempt(proxy, 1)]
+    try:
+        out = subprocess.run(cmd + [video_url], capture_output=True, text=True, timeout=180)
+    except Exception as e:
+        print(f"   (caption track listing failed: {e})")
+        return
+    text = out.stdout + out.stderr
+    orig = [l.split()[0] for l in text.splitlines() if l.split() and l.split()[0].endswith('-orig')]
+    has_en = any(l.split() and l.split()[0] == 'en' for l in text.splitlines())
+    manual = 'Available subtitles for' in text
+    print(f"   🔎 Caption tracks: original={orig or 'none'} en={'yes' if has_en else 'no'} "
+          f"manual_subs={'yes' if manual else 'no'}")
+    if out.returncode != 0:
+        print(_error_lines(out.stderr))
+
+
 def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str]:
     """
     Download auto-generated captions from YouTube video.
@@ -127,6 +161,7 @@ def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str
                     continue
                 if '429' in stderr or 'Too Many Requests' in stderr:
                     print(f"⚠️  Rate limited (429) on attempt {attempt + 1}, will retry...")
+                    print(_error_lines(stderr))
                     continue
                 else:
                     print(f"❌ yt-dlp error: {stderr}")
@@ -148,6 +183,7 @@ def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str
             return None
 
     print(f"❌ Failed after {max_retries} attempts")
+    _log_caption_tracks(video_url, proxy)
     last_failure = "transient"
     return None
 
