@@ -108,6 +108,10 @@ def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str
     print(f"📺 Fetching transcript from {video_url}...")
 
     proxy = os.environ.get(YT_PROXY_ENV)
+    # "en" is sometimes a machine translation (e.g. videos with several
+    # interpretation audio tracks), which YouTube rate-limits on every IP.
+    # After a 429, ask for the untranslated English track instead.
+    sub_lang = 'en'
     for attempt in range(max_retries):
         if attempt > 0:
             # A new proxy IP needs only a short pause; without one, back off
@@ -117,14 +121,14 @@ def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str
 
         try:
             tmpdir = tempfile.mkdtemp(prefix="transcript_")
-            vtt_path = os.path.join(tmpdir, 'transcript.en.vtt')
+            vtt_path = os.path.join(tmpdir, f'transcript.{sub_lang}.vtt')
 
             # Use yt-dlp to get auto-generated captions
             cmd = [
                 'yt-dlp',
                 '--skip-download',  # Don't download video
                 '--write-auto-subs',  # Get auto-generated captions
-                '--sub-lang', 'en',  # English
+                '--sub-lang', sub_lang,
                 '--sub-format', 'vtt',  # WebVTT format
                 '--output', os.path.join(tmpdir, 'transcript'),
             ]
@@ -162,6 +166,9 @@ def get_youtube_transcript(video_url: str, max_retries: int = 4) -> Optional[str
                 if '429' in stderr or 'Too Many Requests' in stderr:
                     print(f"⚠️  Rate limited (429) on attempt {attempt + 1}, will retry...")
                     print(_error_lines(stderr))
+                    if sub_lang == 'en' and "subtitles for 'en'" in stderr:
+                        sub_lang = 'en-orig'
+                        print("   ↪️  Switching to the untranslated English track (en-orig)")
                     continue
                 else:
                     print(f"❌ yt-dlp error: {stderr}")
