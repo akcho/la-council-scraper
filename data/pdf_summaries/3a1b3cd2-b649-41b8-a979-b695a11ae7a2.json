@@ -1,0 +1,15 @@
+{
+  "historyId": "3a1b3cd2-b649-41b8-a979-b695a11ae7a2",
+  "council_file": "26-0005-S132",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's building has serious code violations, places the building's rent into an escrow account and reduces the rent tenants pay until the violations are fixed. LAHD is requesting that these 17 cases be placed on the City Council agenda for August 4, 2026. LAHD says each property has met the requirements of Los Angeles Municipal Code Section 162.08 for removal, meaning the cited violations have been cleared and outstanding utility charges have been resolved.\n\nThe rationale is straightforward: the code violations that triggered REAP have been corrected or no longer apply, so the enforcement measure is no longer needed. For the properties listed, LAHD states that violations were cleared, in some cases because the unit became vacant or was occupied by the owner. The report includes a resolution for each property, which would restore rent to its original level 30 days after tenants are notified, record a certificate ending the REAP recording with the County Recorder, and distribute remaining escrow funds. Funds go first to unpaid administrative fees, outstanding fees and penalties, and unpaid rent registration fees, with any remainder returned to the owner. The resolutions also require the owner to prepay for two additional annual inspections beyond the standard inspection, and LAHD to conduct an expedited systematic inspection of each property.\n\nThe properties are spread across Los Angeles, including North Hollywood, Reseda, Hollywood, Koreatown, Mid-City, South Los Angeles, Venice, and Watts. Case numbers range from 681297 to 924367. The report's attached example for 6181 N Cleon Ave (Case 906087, owner Edgar Villegas) shows a two-unit building with five initial violations involving fire warning devices, maintenance, and plumbing/gas, now listed as cleared due to vacancy or owner occupancy. Affected parties include the 17 property owners, whose escrowed funds will be partly used for fees and partly returned, and tenants, whose rents will rise back to pre-REAP levels. Residents of these buildings should expect a rent increase notice from LAHD before rent is restored. The report also notes the city's Code Enforcement Trust Fund may cover REAP escrow liabilities, so the city's financial exposure is limited.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11776,
+    "output_tokens": 807,
+    "cost_usd": 0.0007905500000000001
+  }
+}

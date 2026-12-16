@@ -1,0 +1,15 @@
+{
+  "historyId": "1c3a4d04-38bc-420e-8b33-b8bdef89fac7",
+  "council_file": "26-0005-S109",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-15-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove 15 REAP (Rent Escrow Account Program) cases, covering 11 properties, from the program. REAP is a tool that lets tenants pay reduced rent into an escrow account while a landlord fails to fix code violations. LAHD states that all properties have met the requirements of LAMC 162.08, meaning the violations have been corrected, so the program can be closed out. The request is slated for the June 24, 2026 City Council agenda.\n\nThe underlying rationale is that REAP exists to push landlords to maintain safe, sanitary housing. Once the violations are cured and the property is in compliance, the rent reductions end and the escrow account is closed. For each property, LAHD's recommendation depends on several conditions: all enforcement orders are signed off, no other outstanding orders remain, and any electric or water charges owed to LADWP have been paid. The resolutions attached to the report also direct that escrow funds first pay outstanding LAHD administrative fees, code enforcement penalties, and any unpaid rent registration fees and penalties, with any remainder returned to the current owner.\n\nThe cases span many neighborhoods, including Venice Blvd, Koreatown-area streets, South Los Angeles, Mid-City, Highland Park/Eagle Rock-adjacent areas, Silver Lake/Echo Park-adjacent Fairmount, and San Pedro. Case 776549 at 404 N State St (owned by White Memorial Medical Center, 5 units, 4 in REAP, 25 initial violations) is one example; LAHD notes its violations were corrected and that the tenant advocacy group Inquilinos Unidos gave an advisory opinion on the completed work. Four separate REAP cases are listed for 593 W 14th St in San Pedro, which suggests multiple tenancies or case files at one building.\n\nFor tenants in these buildings, rent will be restored to its original level 30 days after LAHD mails a notice of restoration, and the REAP recording will be removed from the property title. For owners, the action ends rent reductions and escrow obligations, but they will still owe any outstanding fees and penalties, and LAHD will conduct expedited inspections with two prepaid annual inspections beyond the standard schedule. Residents of these properties may want to watch for the restoration notice and confirm that their rent is adjusted accordingly.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11695,
+    "output_tokens": 788,
+    "cost_usd": 0.00078175
+  }
+}

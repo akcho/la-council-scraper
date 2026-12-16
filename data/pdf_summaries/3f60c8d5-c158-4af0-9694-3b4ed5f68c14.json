@@ -1,0 +1,15 @@
+{
+  "historyId": "3f60c8d5-c158-4af0-9694-3b4ed5f68c14",
+  "council_file": "26-0005-S106",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department (909674) dated 6-15-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove 15 rental properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's building has code violations, tenants' rent is reduced and the withheld money goes into an escrow account until the problems are fixed. LAHD is now recommending that these properties be released from the program because they have met the requirements under Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the properties are ready to exit REAP. The report is a request for the Council to calendar these cases for its June 24, 2026 agenda.\n\nThe attached document focuses on one of the 15 cases, Case No. 909674, at 593 W 14th St in San Pedro (APN 7454-027-001), owned by Edward Francis Stapleton. The building has four units, but only one was placed in REAP. The case was opened on November 24, 2025, after the Code Enforcement Division cited two maintenance violations. LAHD's own inspectors have since determined those violations were corrected, the owner has paid any outstanding LADWP water and electric charges, and a contractor (Strategic Actions for a Just Economy) provided an advisory opinion confirming the work was completed. The resolution attached to the report directs that rent be restored to its original level 30 days after tenants receive notice, that a certificate terminating the REAP recording be filed with the County Recorder, and that remaining escrow funds go first to unpaid administrative fees, penalties, and any rent registration fees, with anything left returned to the landlord.\n\nThe impact falls on the tenant, who will see their rent go back up after the required notice period, and on the owner, who regains full control of rent and must cover outstanding city fees out of the escrow funds. The property will also undergo an expedited systematic inspection, and the owner must prepay for two additional annual inspections beyond the standard included ones, a measure meant to help prevent the building from falling back into noncompliance. For residents more broadly, the report shows how REAP works from start to finish: violations trigger rent withholding, repairs must be verified by LAHD, and only then does the program release the property.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11636,
+    "output_tokens": 699,
+    "cost_usd": 0.00075655
+  }
+}

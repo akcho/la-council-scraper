@@ -1,0 +1,15 @@
+{
+  "historyId": "5e4a701f-0f2c-4327-b9a0-a71d5e899078",
+  "council_file": "26-0005-S128",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 residential properties from the Rent Escrow Account Program (REAP) at its August 4, 2026 meeting. REAP is a city program that holds a portion of tenants' rent in an escrow account, and reduces rent, when a landlord has failed to correct serious housing code violations. LAHD says each of the 17 properties has now met the requirements in Los Angeles Municipal Code Section 162.08 for removal, meaning the violations have been corrected and the property is ready to exit the program.\n\nThe underlying purpose of REAP is to encourage landlords to maintain safe and sanitary housing by making non-compliance costly. Once violations are fixed and verified, the program's job is complete, so LAHD recommends releasing the properties. For each property, the recommended steps include confirming that all code enforcement orders have been signed off, that outstanding Department of Water and Power charges have been paid, and that a contractor (Strategic Actions for a Just Economy) has provided an advisory opinion that the work was completed. Rent will be restored to its original level 30 days after tenants receive written notice, and the REAP recording on each property will be terminated with the county recorder.\n\nThe 17 cases involve properties across Los Angeles, including addresses in North Hollywood, Reseda, Venice, Koreatown, South Los Angeles, and Westlake, among other neighborhoods. A detailed attachment on one example, 1637 S. Greenfield Ave. (Case No. 833561, four units), shows 41 initial violations, covering fire warning devices, maintenance, electrical, plumbing/gas, and heating/ventilation, all now listed as corrected. Remaining escrow funds are applied first to unpaid administrative fees, penalties, and rent registration fees owed to the city, with any balance returned to the current landlord. Owners must also prepay for two additional annual inspections beyond the standard ones.\n\nFor tenants, the main effect is that rent in these units returns to its original level after the required notice period, ending the temporary reduction. For landlords, the properties exit the program once escrow obligations are settled, but they become subject to expedited inspections and prepaid fees. For the city, the action closes out 17 enforcement files and confirms that the corrective work has been verified, though the final decision rests with the City Council.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11842,
+    "output_tokens": 792,
+    "cost_usd": 0.0007901000000000001
+  }
+}

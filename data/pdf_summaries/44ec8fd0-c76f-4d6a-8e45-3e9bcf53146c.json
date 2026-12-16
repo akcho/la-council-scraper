@@ -1,0 +1,15 @@
+{
+  "historyId": "44ec8fd0-c76f-4d6a-8e45-3e9bcf53146c",
+  "council_file": "26-0005-S122",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's property has serious code violations, places rent payments into an escrow account and reduces tenants' rent until the violations are fixed. LAHD is asking that these 17 cases be placed on the City Council agenda for August 4, 2026, so the Council can formally release the properties. LAHD says every property has met the requirements of Los Angeles Municipal Code Section 162.08 for removal.\n\nThe rationale is straightforward: the cited code violations have been corrected. For each property, LAHD's Code Enforcement Division confirmed the repairs, outstanding utility charges to the Department of Water and Power have been paid, and, for at least one case, the Coalition for Economic Survival provided an advisory opinion on whether the work was complete. Under the program, once violations are resolved, rents are restored to their original level (after 30 days' notice to tenants), the escrow account is closed, and remaining funds are paid out in a set order: unpaid LAHD administrative fees, outstanding penalties and fees, and any unpaid rent registration fees. Whatever is left goes back to the current landlord. Properties are also required to undergo expedited inspections, and owners must prepay for two additional annual inspections.\n\nThe letter lists 17 cases with case numbers, addresses, and parcel numbers, spread across Los Angeles neighborhoods including North Hollywood, Reseda, Venice, Koreatown, South Los Angeles, and Watts-area addresses. The report includes one detailed example: 913 S. Catalina St. (Case No. 863099), a six-unit building owned by the Yoon Family Revocable Living Trust and Sung Yoon. It was opened August 14, 2025, with 53 initial violations relating to weatherproofing, maintenance, plumbing/gas, and heating/ventilation, and those violations are now listed as corrected.\n\nFor tenants in these buildings, the main effect is that their rent will return to the original amount after notice, and the rent reduction tied to the program will end. For landlords, the properties will be released from REAP once the Council acts, with escrow funds applied to fees and penalties first and any balance returned to the owner. For the public, the action signals that the city's enforcement program is working as designed: problem properties are held accountable until they are repaired, then released.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11814,
+    "output_tokens": 820,
+    "cost_usd": 0.0007957000000000001
+  }
+}

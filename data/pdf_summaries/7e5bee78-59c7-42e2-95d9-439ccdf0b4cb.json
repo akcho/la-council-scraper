@@ -1,0 +1,15 @@
+{
+  "historyId": "7e5bee78-59c7-42e2-95d9-439ccdf0b4cb",
+  "council_file": "26-0005-S126",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP) at its August 4, 2026 meeting. REAP is a city program that, when a landlord's rental property has serious code violations, requires rent to be reduced and paid into an escrow account until the violations are fixed. LAHD states that all 17 properties have met the requirements of Los Angeles Municipal Code Section 162.08 for removal, meaning the violations have been corrected and the property is ready to exit the program.\n\nThe underlying purpose of REAP is to keep the city's housing stock safe and sanitary by pressuring landlords to maintain and repair their buildings. Once a property has been cured, the program's goal is met, so the city moves to end the rent reductions and release the escrow funds. For each property, the report lists the case number, address, and Assessor Parcel Number, ranging from Case No. 681297 at 2017 E 112th St to Case No. 924367 at 523 S Main St in Venice, with the properties spread across many neighborhoods in the city. The attached resolutions add that the Code Enforcement Division independently verified the corrections, that the Department of Water and Power outstanding charges must be paid, and that the Coalition for Economic Survival provided an advisory opinion on the completed work. A sample property profile for 901 W 62nd Pl (owner Francisco Lopez, 5 units, 18 initial violations for maintenance and electrical issues, now corrected) illustrates the typical case.\n\nFor tenants, the main effect is that rent will be restored to its original level 30 days after LAHD mails a notice, so rent increases back to the pre-REAP amount. For owners, escrow funds will first go toward unpaid administrative fees, penalties, and any unpaid rent registration fees, with any remaining balance returned to the current landlord. Owners of the properties must also prepay for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of each property. Tenants and owners alike benefit from confirmed repairs, while the city recovers its costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11822,
+    "output_tokens": 715,
+    "cost_usd": 0.00076985
+  }
+}

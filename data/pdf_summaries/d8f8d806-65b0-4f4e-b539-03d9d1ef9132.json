@@ -1,0 +1,15 @@
+{
+  "historyId": "d8f8d806-65b0-4f4e-b539-03d9d1ef9132",
+  "council_file": "26-0369",
+  "meeting_id": 18328,
+  "original_filename": "Report from City Attorney dated 3-12-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles City Attorney (Report No. R26-0150, dated March 12, 2026) recommends that the City Council discuss and receive legal advice on a pending lawsuit in closed session. The City Attorney's Office asks the Council to hold this discussion under California Government Code Section 54956.9(d)(1), which permits closed-door conferences with counsel about pending litigation. The report also reminds the Council that, under Section 54956.9(g), it must publicly state the legal basis for the closed session before entering it. The report itself does not ask for a vote on policy or spending; it is a procedural request to allow confidential legal consultation.\n\nThe case at issue is *SR West Pico v. City of Los Angeles* (LASC No. 25STCP00669), which falls within Council District 10. It is a petition for a writ of administrative mandate, a type of lawsuit asking a court to review a city administrative decision. The petition challenges the city's designation of certain residential real property as subject to the Rent Stabilization Ordinance (RSO). Under that ordinance, covered rental units are subject to limits on rent increases and eviction protections, so whether a property falls under the RSO directly affects what landlords may charge and what tenants are entitled to.\n\nFor residents, the key points are that a property owner (the petitioner, \"SR West Pico\") is contesting the city's classification of a residential building under the rent stabilization rules, and the city is defending that decision in court. The report does not identify the specific address, the outcome of the administrative decision, or the court's schedule. Tenants in the affected property and landlords with similar holdings would be most directly affected by the outcome. Because the substance of the legal advice is confidential, the public will likely learn more only once the court issues a ruling or the matter is otherwise resolved.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3966,
+    "output_tokens": 582,
+    "cost_usd": 0.0003438
+  }
+}

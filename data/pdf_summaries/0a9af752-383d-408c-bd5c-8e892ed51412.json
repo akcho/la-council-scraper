@@ -1,0 +1,15 @@
+{
+  "historyId": "0a9af752-383d-408c-bd5c-8e892ed51412",
+  "council_file": "21-0643",
+  "meeting_id": 17801,
+  "original_filename": "Report from City Administrative Officer dated 6-18-26",
+  "category": "staff_report",
+  "summary": "This CAO report recommends that the City Council approve $9,423,000 from the Development Services Trust Fund (Fund 58V) to fund the fifth year of the BuildLA Project, a multi-departmental effort to build a centralized electronic planning and permitting system. The bulk of the request is split into two parts: $4,750,000 for consultant services supporting multi-departmental components (such as the Customer Service Request system, a customer notification system, GIS integration, and the Permit Approval and Clearance System), and $4,673,000 distributed across departments including the Bureau of Engineering ($1.5 million), Department of Transportation ($650,000), City Planning ($625,000), StreetsLA ($500,000), Bureau of Contract Administration ($425,000), and others. The report also asks the Controller to make the necessary appropriations and transfers and instructs departments to report expenditures and continue annual reporting on the project.\n\nThe rationale is that Los Angeles development services are spread across many departments, forcing customers to navigate each process separately. BuildLA aims to give applicants a transparent, predictable, and efficient experience by consolidating permit status and services in one portal, while simplifying internal workflows for City staff. Many legacy departmental systems must be rebuilt or upgraded to connect to the new data warehouse, and City staffing alone is insufficient to do this quickly, so the project relies on a consultant (Psomas) under a time-and-materials task order. The project has already received funding in prior years, totaling roughly $2 million in Year 1 through $8.78 million in Year 4, and is expected to take at least seven years and about $24 million overall.\n\nFor residents and development applicants, the project is funded by a one-percent surcharge on permit fees rather than the General Fund, so the report states there is no General Fund impact. The surcharge's sunset provision is being revisited because costs have already exceeded the original $21.76 million allocation. The benefits described include a central portal showing permit and clearance status, online appointments and virtual inspections, and online submission of planning applications. Affected stakeholders include developers, contractors, property owners, and residents who interact with the Bureau of Engineering, LADBS, City Planning, LAFD, LAHD, and other departments. The report's recommendations have been concurred with by the City Administrative Officer.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 126836,
+    "output_tokens": 754,
+    "cost_usd": 0.0326515
+  }
+}

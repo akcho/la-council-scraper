@@ -1,0 +1,15 @@
+{
+  "historyId": "92591609-67f9-43cd-9e80-de9dcb84ddbd",
+  "council_file": "25-1360",
+  "meeting_id": 17801,
+  "original_filename": "Attachment to Appeal dated 11-14-25 - Exhibit 7 (Sierra Club Letter)",
+  "category": "appeal",
+  "summary": "This document is a November 6, 2025 supplemental comment letter from the Sierra Club to the Los Angeles Department of Water and Power (LADWP), filed as Exhibit 7 to an appeal in council file 25-1360. It does not propose a city action itself. Rather, it asks LADWP to reconsider its environmental review of the Scattergood Generating Station Units 1 and 2 Green Hydrogen-Ready Modernization Project, which would replace two methane-fired generating units with units that burn a blend of methane and hydrogen to support the city's electrical system.\n\nThe Sierra Club's core argument is that the project's Environmental Impact Report (EIR) wrongly dismissed feasible alternatives that rely on battery storage instead of combustion. The letter relies on an earlier analysis by PSE Healthy Energy, which found that the EIR understated battery energy density. The EIR assumed about 45 MWh per acre for a four-hour battery system, while existing lithium-ion installations (such as Tesla Megapack arrays) can reach about 62 MWh per acre, and newer technology could go higher. Applied to the 18 acres available at the Scattergood site, PSE estimates roughly 1,116 MWh of storage and 279 MW of power capacity, with battery stacking potentially doubling storage. The letter contends this could approach the project's 346 MW target without acquiring additional land.\n\nThe letter offers three alternatives: siting high-density batteries on the existing site with stacking to reach 346 MW; using denser products such as Envision Energy's 8 MWh containers, which could exceed 500 MW of four-hour storage; and combining batteries with demand response or local solar and storage, including programs involving nearby large loads such as LAX and the Hyperion Water Reclamation Plant. The authors, Julia Dowell and Katherine Ramsey of Sierra Club, argue these options were eliminated without adequate justification, leaving a significant gap in the EIR's alternatives analysis and power modeling.\n\nThe impact of the outcome falls on Los Angeles ratepayers, neighboring communities near Scattergood in Playa Del Rey, and regional air quality, since continued or hydrogen-blended gas combustion affects local emissions. If the appeal succeeds, LADWP may need to re-examine storage-based alternatives before approving the project, potentially delaying the modernization or changing its design.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 5083,
+    "output_tokens": 791,
+    "cost_usd": 0.0004519
+  }
+}

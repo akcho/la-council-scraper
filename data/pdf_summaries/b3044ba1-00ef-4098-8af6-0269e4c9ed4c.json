@@ -1,0 +1,15 @@
+{
+  "historyId": "b3044ba1-00ef-4098-8af6-0269e4c9ed4c",
+  "council_file": "25-0006-S57",
+  "meeting_id": 15255,
+  "original_filename": "Report from City Administrative Officer dated 10-02-25",
+  "category": "staff_report",
+  "summary": "This CAO report, dated October 2, 2025, updates the General Fund fiscal impact estimate for a proposal to waive City plan check and permit fees for rebuilding private property damaged in the January 2025 wildfires. The CAO recommends the Council amend its May 7, 2025 report, raising the estimated General Fund cost from $86 million to as much as $278.35 million (not including borrowing costs), based on a draft ordinance prepared by the City Attorney in response to a Park-Blumenfield motion.\n\nThe reason for the revised figure is that the May estimate was narrow. It covered only fees collected by the Los Angeles Department of Building and Safety (LADBS) for \"eligible projects\" under Mayor's Emergency Executive Order No. 1, meaning repairs or rebuilds within 110 percent of the original footprint with the same use. The draft ordinance goes further: it includes fees not in the original LADBS estimate and does not cap how much a project can grow beyond the original footprint. Because the scope of future expansion requests is unpredictable, LADBS modeled a sliding scale from 110 percent up to 150 percent of original size, producing the $86 million to $278.35 million range. The estimate also excludes Los Angeles Department of Transportation fees (which LADOT expects no impact from), Los Angeles Fire Department fees (which it could not estimate), and the LAUSD impact fee of roughly $146 million, which the City cannot waive.\n\nCurrent figures show the scale of activity so far. As of August 31, 2025, LADBS had suspended about $3.75 million in permit fees across 566 unique addresses under Executive Order No. 7, and the monthly total rose by almost 50 percent in the four months after that order took effect. LADBS is not yet tracking the type or size of the projects involved. The report also notes that the City's financial policies require a Council finding of public benefit to waive fees for individual users, and that a General Fund appropriation would be needed so other fee payers do not subsidize the waived fees.\n\nThe main impact falls on the General Fund, which would absorb lost fee revenue that currently supports the departments that provide these permit and plan-check services. Wildfire-affected homeowners and businesses would benefit from lower rebuilding costs, but the broader the scope of waived projects, the larger the fiscal burden on the City's budget. The Council must weigh the relief to fire victims against the potential cost, which could be substantially higher than the earlier $86 million estimate depending on how far project scopes are allowed to expand.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 10124,
+    "output_tokens": 827,
+    "cost_usd": 0.0007129500000000001
+  }
+}

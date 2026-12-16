@@ -1,0 +1,15 @@
+{
+  "historyId": "57cfe14e-2e67-4061-838a-a2c98cb908f8",
+  "council_file": "24-0524",
+  "meeting_id": 15255,
+  "original_filename": "Report from City Attorney dated 4-25-24",
+  "category": "staff_report",
+  "summary": "This City Attorney report (Report No. R24-0206, dated April 25, 2024) recommends that the City Council discuss and receive legal advice about the recommended legal representation of a city employee in a pending lawsuit, and that this discussion take place in closed session. Under California Government Code Section 54956.9(d)(1), the council must publicly state before the closed session that the meeting is authorized for conferring with legal counsel about pending litigation. The report is marked privileged and confidential attorney-client communication, so its content is limited to the procedural request.\n\nThe underlying case is Danielle M. Halyak v. City of Los Angeles, et al., LASC Case No. 23STCV25850, which arises from a claim (No. 23-97276) involving an LAPD officer in an incident on or about September 5, 2022. The report does not describe the facts of the incident, the nature of the alleged harm, or the specific representation being recommended, since those details are withheld to protect the city's legal position. Closed sessions of this kind are a standard mechanism that lets the council get candid legal advice on litigation without disclosing strategy to opposing parties.\n\nFor residents, the practical impact is limited in the short term: the employee's legal representation is a matter of city administration, and the closed session itself will not be open to the public. The matter does affect the LAPD officer involved and the city's finances, since defense costs and any eventual liability fall on the city. The main public-facing element is the council's required announcement of the closed session's legal basis and, after the litigation concludes, the possibility that some outcome may be reported in open session.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 507,
+    "cost_usd": 0.00029635
+  }
+}

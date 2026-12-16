@@ -1,0 +1,15 @@
+{
+  "historyId": "03e60265-f8c3-418d-88a5-2aed27c86457",
+  "council_file": "26-0005-S121",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP), a city program that holds a portion of tenants' rent in escrow when a landlord fails to maintain a rental building. LAHD states that all 17 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the cited code violations have been corrected. The request is slated for the Council agenda on August 4, 2026. For each property, the rent reduction would end, the escrow account would close, and the property would be removed from REAP.\n\nThe rationale is straightforward: REAP exists to pressure landlords into fixing unsafe or unsanitary conditions, and once the violations are corrected and utility charges are settled, the program's purpose has been fulfilled. The report includes a sample property profile at 1916 S Pacific Ave in Venice, where a 3-unit building owned by the Hickerson Bypass Trust and Glenn Hickerson had electrical violations (Case No. 878887, opened August 2025). LAHD's Code Enforcement Division independently confirmed the repairs, the property owner paid any outstanding LADWP charges, and the tenant advocacy group Inquilinos Unidos provided an advisory opinion on the completed work. Escrow funds would be distributed first to unpaid administrative fees and penalties owed to the city, then to any unpaid rent registration fees under the Rent Stabilization Ordinance, with any remainder returned to the current landlord.\n\nKey details include the 17 case numbers and addresses spread across Los Angeles neighborhoods such as Valley communities (North Hollywood, Reseda, Van Nuys area), Hollywood, Mid-City, South Los Angeles, and Venice. Each property must also undergo an expedited systematic inspection, and owners must prepay for two additional annual inspections beyond the standard fee. Tenants will see their rent restored to the original level 30 days after LAHD mails them a restoration notice, and the city will record a certificate ending the REAP recording on each property. Affected parties include the 17 property owners, their tenants, and the city's Code Enforcement Trust Fund, which may be used to cover escrow liabilities. Tenants benefit from safer housing and the return of their full rent, while owners regain control of their rental income once the city releases the escrow funds.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11774,
+    "output_tokens": 795,
+    "cost_usd": 0.0007874500000000001
+  }
+}

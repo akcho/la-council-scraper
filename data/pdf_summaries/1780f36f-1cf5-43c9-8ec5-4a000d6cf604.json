@@ -1,0 +1,15 @@
+{
+  "historyId": "1780f36f-1cf5-43c9-8ec5-4a000d6cf604",
+  "council_file": "25-0005-S150",
+  "meeting_id": 17636,
+  "original_filename": "Report from Los Angeles Housing Department dated 11-20-25",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated November 20, 2025, asks the City Council to end rent reductions and remove twelve residential properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's building has serious code violations, requires tenants' rent to be paid into an escrow account and reduces the rent until the problems are fixed. LAHD recommends that the Council approve removing these properties from the program because each has met the requirements under Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected. LAHD has requested that the item be placed on the Council's December 3, 2025 agenda.\n\nThe rationale is that the program exists to push landlords to maintain safe and sanitary housing, and once repairs are verified, the reduced rent and escrow arrangement should end. For each property, LAHD's Code Enforcement Division independently confirmed the violations were corrected, owners have paid any outstanding Department of Water and Power charges, and orders affecting the units have been signed off. The report lists the case numbers, addresses, and parcel numbers for all twelve properties. One example is Case No. 756357 at 1035 W. Venice Blvd., a four-unit building owned by Pico Union Housing Corp., where 15 violations involving fire warning devices, sanitation, maintenance, and heating/ventilation were cited starting August 31, 2023. Other affected addresses include locations in Pico-Union, Mid-City, Hollywood, Echo Park, Marina del Rey, and San Pedro.\n\nFor each property, the proposed resolution would restore the original rent levels 30 days after tenants are notified, record a certificate ending the REAP recording with the county, and release escrow funds in a set order: first unpaid administrative fees, then outstanding city fines and penalties, then any unpaid rent registration fees and penalties. Any remaining money goes back to the current landlord. The resolution also requires LAHD to conduct an expedited systematic inspection of each property and requires owners to prepay for two additional annual inspections. For tenants, this means their rent returns to the pre-REAP amount after the notice period, and their building will be subject to follow-up inspections. For owners, it means the escrow is closed, leftover funds are returned after fees are paid, and they take on prepayment for future inspections.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9903,
+    "output_tokens": 773,
+    "cost_usd": 0.0006884000000000001
+  }
+}

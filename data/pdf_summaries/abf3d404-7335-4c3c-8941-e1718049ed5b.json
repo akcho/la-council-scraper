@@ -1,0 +1,15 @@
+{
+  "historyId": "abf3d404-7335-4c3c-8941-e1718049ed5b",
+  "council_file": "26-0369",
+  "meeting_id": 17723,
+  "original_filename": "Report from City Attorney dated 3-12-26",
+  "category": "staff_report",
+  "summary": "This City Attorney report, dated March 12, 2026 (Report No. R26-0150), recommends that the City Council discuss and receive legal advice about a pending lawsuit in closed session. Under California Government Code Section 54956.9(d)(1), the Council may meet privately with its attorneys about active litigation, and the Council must publicly state the legal basis for the closed session before entering it. The report itself does not ask the Council to approve a policy, spend money, or change any law. It is a procedural request to hold a confidential legal briefing.\n\nThe underlying case is *SR West Pico v. City of Los Angeles* (LASC No. 25STCP00669), a petition for a writ of administrative mandate filed in Los Angeles Superior Court. The petitioner challenges the City's designation of a residential property as subject to the Rent Stabilization Ordinance (RSO). A writ of administrative mandate asks a court to review whether a City decision was lawful, so the case centers on whether the City correctly applied the RSO to this property. The report does not describe the petitioner's specific arguments or the City's defenses, since those details are kept confidential while the case is pending.\n\nThe matter falls within Council District 10. Its direct stakeholders are the property owner (SR West Pico), the City, and the tenants of the property, whose rent-control protections depend on the outcome. Residents more broadly may be interested because the case could clarify how the City designates properties under the RSO. Any ruling from the court could affect future designation decisions and the rights and obligations of landlords and tenants in similar situations.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3966,
+    "output_tokens": 507,
+    "cost_usd": 0.00032505
+  }
+}

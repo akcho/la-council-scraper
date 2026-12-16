@@ -1,0 +1,15 @@
+{
+  "historyId": "05d3f082-2f66-42f9-b592-8e83edaa955f",
+  "council_file": "26-0005-S106",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department (790744) dated 6-15-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove 15 cases, covering 14 properties, from the Rent Escrow Account Program (REAP). REAP is a city program in which rent is reduced and paid into an escrow account while a landlord fails to fix code violations, giving owners an incentive to make repairs. The Department says all listed properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the properties can exit the program. The request is slated for the June 24, 2026 City Council agenda, and LAHD asks for prompt action.\n\nThe attached materials focus on one property, 593 W 14th St in San Pedro (Case No. 790744, owner Edward Francis Stapleton, 4 units, of which 1 was placed in REAP). The case opened June 9, 2025, with four violations cited under maintenance, plumbing/gas, and heating/ventilation. LAHD's Code Enforcement Division independently determined the violations were corrected, and the owner has paid any outstanding LADWP charges. A contractor, Strategic Actions for a Just Economy, also provided an advisory opinion on the completed work. The same address appears in three other REAP cases (600524, 815761, 909674), though the attached resolution covers only case 790744.\n\nIf approved, the rent reductions end and tenants' rent is restored to its original level 30 days after they receive notice. The escrow account closes, and funds go first to unpaid LAHD administrative fees, outstanding penalties and rent registration fees, with any remainder returned to the current landlord. The owner must also prepay for two additional annual inspections beyond the standard inspection fee, and LAHD will conduct an expedited systematic inspection. For tenants, the outcome means restored rent and a property with corrected conditions; for the owner, it means release from the program but added inspection and fee costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11656,
+    "output_tokens": 620,
+    "cost_usd": 0.0007378
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "27c650f2-7c89-484e-9bb7-427a41cec989",
+  "council_file": "26-0005-S110",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-15-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 15 properties from the Rent Escrow Account Program (REAP), a program that holds tenants' rent in escrow when a landlord has code violations. LAHD says all 15 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected. The request is slated for the City Council agenda on June 24, 2026.\n\nREAP is designed to push landlords to maintain and repair rental buildings. When a property has serious code violations, tenants' rent is reduced and the difference is placed in an escrow account, which gives owners a financial incentive to fix problems. Once the violations are corrected and other conditions are satisfied, the program ends, the rent is restored, and remaining escrow funds are released. LAHD's recommendation is the final step in that process for these properties.\n\nThe report covers 15 cases at 14 addresses across Los Angeles, including Venice Blvd., W 22nd St., E 23rd St., S 8th Ave., S Normandie Ave., N Ardmore Ave., N State St., N Boyle Ave., E Fairmount St., S Willowbrook Ave., and four separate cases at 593 W 14th St. in San Pedro. The attached resolution for one property, 2743 E Fairmount St. (Case No. 843846, six units, 20 initial violations), states that violations were verified as corrected, outstanding utility charges were paid to LADWP, and the escrow balance will first cover unpaid administrative fees and penalties, with any remainder returned to the current owner. The resolution also requires LAHD to conduct an expedited systematic inspection and the owner to prepay for two additional annual inspections.\n\nFor tenants, the main effect is that rent will return to its original level 30 days after they receive notice from LAHD. For owners, the action ends the escrow arrangement and any rent reductions, though outstanding fees and penalties will be deducted from escrow funds and the owner may face required follow-up inspections. For the city, it closes out cases where housing code compliance has been achieved, while maintaining oversight through future inspections.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11736,
+    "output_tokens": 717,
+    "cost_usd": 0.0007660500000000001
+  }
+}

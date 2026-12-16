@@ -1,0 +1,15 @@
+{
+  "historyId": "31a66efa-e9a4-42cc-b7cc-7f39f97ac716",
+  "council_file": "26-0005-S123",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP) at its August 4, 2026 meeting. REAP is a program that, when a landlord's property has serious code violations, requires rent to be reduced and paid into an escrow account until the violations are fixed. LAHD states that all 17 properties have met the requirements of Los Angeles Municipal Code Section 162.08 for release, meaning the violations have been corrected and related obligations satisfied.\n\nThe underlying rationale is the City's goal of keeping housing safe and sanitary by encouraging landlords to maintain their buildings. Once a property's violations are verified as corrected, REAP's purpose has been met, so LAHD recommends ending the rent reduction and closing the escrow account. Before release, the escrow funds are first applied to any unpaid administrative fees, code enforcement penalties, and rent registration fees owed to the City, with any remaining balance returned to the current landlord. The report also notes that for at least one example property, the owner must prepay for two extra annual inspections, and that rent will be restored to its original level 30 days after tenants receive notice.\n\nThe report lists the 17 affected cases, with addresses and parcel numbers spread across neighborhoods including North Hollywood, Reseda, Venice, Hollywood, Koreatown, South Los Angeles, and Watts. A sample property file (4522 W. St. Elmo Dr., Case No. 851023, a four-unit building) shows the case was opened in January 2025 with nine initial violations related to sanitation, plumbing/gas, and heating/ventilation, all now corrected. The impact is mainly on the property owners, who regain full rent and receive remaining escrow funds, and on tenants, whose rent returns to the pre-REAP level. For residents generally, the action signals that these buildings have been brought into compliance with habitability standards.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11836,
+    "output_tokens": 658,
+    "cost_usd": 0.0007563000000000001
+  }
+}

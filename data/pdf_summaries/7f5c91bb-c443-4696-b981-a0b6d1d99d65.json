@@ -1,0 +1,15 @@
+{
+  "historyId": "7f5c91bb-c443-4696-b981-a0b6d1d99d65",
+  "council_file": "25-0005-S150",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-15-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 15, 2026, asks the City Council to terminate rent reductions and remove 15 properties (covering 15 REAP cases) from the Rent Escrow Account Program (REAP). The request is scheduled for the City Council agenda on June 24, 2026. LAHD states that all properties have met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, which governs when a property can exit the program.\n\nREAP is a tool the City uses to pressure landlords to repair code violations in rental buildings. When a property is placed in REAP, tenants' rent is reduced and the withheld money is deposited into an escrow account until the violations are fixed. Once LAHD confirms repairs are complete and the owner has settled outstanding utility charges and administrative fees, the rent reduction ends, rent is restored to its original level (30 days after tenants are notified), and the escrow funds are disbursed to cover unpaid city fees and penalties first, with any remainder returned to the landlord. The report also requires LAHD to conduct an expedited systematic inspection of each property and requires owners to prepay for two additional annual inspections.\n\nKey details include the case numbers and addresses across several Los Angeles neighborhoods, such as Pico-Union, Koreatown, Mid-City, South Los Angeles, Boyle Heights, Highland Park, and San Pedro. Most entries are single-unit cases, but the four cases at 593 W 14th St in San Pedro share one parcel, suggesting multiple enforcement cases against the same building. The attached sample resolution for the Pico-Union property (Case No. 960170, a four-unit building with one unit in REAP) notes that the code violation was heating and ventilation, that LAHD's Code Enforcement Division confirmed the fix, and that the tenant advocacy group Inquilinos Unidos provided an opinion on completed work.\n\nFor tenants, the main effect is that their rent returns to the pre-REAP level, though the report does not describe any relief for rent that was reduced during the program. For owners, the process returns full rent collection and releases escrow funds, minus city charges. For the City, it closes out enforcement cases and recovers administrative costs while maintaining ongoing inspection oversight of these buildings. Residents of these properties should expect a notice from LAHD regarding the rent restoration.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11661,
+    "output_tokens": 790,
+    "cost_usd": 0.0007805500000000001
+  }
+}

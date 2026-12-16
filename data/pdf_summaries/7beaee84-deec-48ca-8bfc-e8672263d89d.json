@@ -1,0 +1,15 @@
+{
+  "historyId": "7beaee84-deec-48ca-8bfc-e8672263d89d",
+  "council_file": "26-0005-S105",
+  "meeting_id": 17723,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-15-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove 15 properties (across 14 distinct REAP cases, one property at 593 W 14th St in San Pedro appearing four times) from the Rent Escrow Account Program (REAP). LAHD states that each property has met the requirements of LAMC 162.08, meaning the code violations that triggered REAP have been corrected. The request is scheduled for the City Council agenda on June 24, 2026.\n\nREAP is a tool the city uses to pressure landlords to maintain habitable buildings. When a property has serious code violations, tenants' rent is reduced and the withheld amounts go into an escrow account until repairs are completed. Once LAHD confirms the work is done and the owner has settled outstanding utility charges with LADWP, the program can be closed out, rent restored, and escrow funds released. The report's resolution language also requires that outstanding administrative fees, penalties, and any rent registration fees be paid from the escrow funds first, with any remaining balance returned to the current landlord.\n\nKey details include the case numbers and parcel numbers for each property, spread across neighborhoods such as Venice Blvd, Koreatown, Mid-City, South LA, Normandie, Ardmore, Fairmount/Boyle Heights-adjacent areas, and San Pedro. The 916 S Normandie Ave property (Case 870970, 13 units, 61 initial violations including exiting, sanitation, weatherproofing, plumbing/gas, and heating/ventilation) is detailed separately, and LAHD notes that the tenant advocacy group Inquilinos Unidos provided an advisory opinion on the completed work. For that property, LAHD also requires an expedited systematic inspection and prepayment for two additional annual inspections.\n\nFor tenants in these buildings, the practical impact is that rent will return to its original level about 30 days after LAHD mails restoration notices, and the REAP recording will be cleared from the property records. For owners, the action closes escrow accounts and requires settlement of fees. For the public, it signals that these properties have been brought into code compliance, though the expedited inspections on at least one property suggest ongoing monitoring.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11687,
+    "output_tokens": 720,
+    "cost_usd": 0.00076435
+  }
+}

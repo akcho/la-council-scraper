@@ -1,0 +1,15 @@
+{
+  "historyId": "ce803f2b-7ee4-44bb-9da6-cb55f70d514a",
+  "council_file": "26-0005-S135",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-27-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 27, 2026, asks the City Council to terminate rent reductions and remove ten properties (covering seven separate REAP case files, with two properties each having two cases) from the Rent Escrow Account Program (REAP) at the August 5, 2026 Council meeting. REAP is a program that reduces tenants' rent and places landlord rent payments into an escrow account when a building has serious code violations. LAHD says all of the listed properties have now met the requirements of Los Angeles Municipal Code Section 162.08 for removal, meaning the violations have been corrected and the owners have settled related obligations.\n\nThe underlying rationale is that REAP exists to pressure landlords into maintaining safe, habitable housing. Once violations are fixed and verified, the rent reductions and escrow hold no longer serve that purpose, so LAHD recommends ending them. The attached resolutions show the specific steps for each property: LAHD's Code Enforcement Division confirmed the violations were corrected, the Los Angeles Department of Water and Power confirmed outstanding utility charges were paid, and the Coalition for Economic Survival provided an advisory opinion on the completed work. For the example property at 113 E 95th Street (Case No. 795670, owner KARLZINI LLC, a two-unit building), 23 violations were cited in weatherproofing, maintenance, and electrical systems after the case opened January 18, 2024, and all are now corrected.\n\nOnce approved, rents will be restored to their original levels 30 days after tenants receive notice, the REAP recording on each property will be terminated, and escrow funds will be distributed first to unpaid city fees and penalties, then to any outstanding rent registration fees, with any remaining balance returned to the current landlord. The owners must also prepay for two extra annual inspections, and LAHD will conduct an expedited systematic inspection of each property. Tenants in these buildings will see their rent return to the pre-REAP level, while landlords regain control of the escrowed funds after administrative costs are paid, and residents broadly benefit from confirmed repairs and added follow-up inspections.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11328,
+    "output_tokens": 711,
+    "cost_usd": 0.00074415
+  }
+}
