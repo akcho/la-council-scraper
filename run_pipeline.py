@@ -237,8 +237,14 @@ def main():
     print(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
-    run_command("python fetch_meetings.py", "Step 1/6: Fetching latest meetings from PrimeGov")
+    run_command("python fetch_meetings.py", "Step 1/6: Fetching latest meetings from PrimeGov",
+                allow_fail=True)
     run_command("python parse_agendas.py", "Step 2/6: Parsing meeting agendas")
+    # PrimeGov has no meetings after Oct 28, 2026 (LA moved to a new system);
+    # newer meetings come from the City Clerk's YouTube channel.
+    run_command("python youtube_meetings.py",
+                "Step 2/6: Adding meetings from the City Clerk's YouTube channel",
+                allow_fail=True)
 
     # Step 3: meeting summaries
     print(f"\n{'='*60}")

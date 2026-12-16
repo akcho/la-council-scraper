@@ -88,7 +88,11 @@ Then regenerate the site with `python generate_site.py`.
 `.github/workflows/daily-update.yml` runs `run_pipeline.py` every day at 14:00 UTC
 (6am PST / 7am PDT). Each run:
 
-1. Fetches recent meetings from PrimeGov and parses new agendas
+1. Fetches recent meetings from PrimeGov and parses new agendas.
+   Newer meetings come from the City Clerk's YouTube channel (`youtube_meetings.py`):
+   LA moved agendas from PrimeGov to lms.lacity.gov in late October 2026, which
+   disallows automated access, so PrimeGov lists nothing after Oct 28, 2026. These
+   meetings get summaries but no agenda items or council file links
 2. Downloads YouTube captions and writes a summary for each new City Council /
    Housing and Homelessness Committee meeting
 3. Summarizes high-value PDF attachments (staff reports, findings, appeals,
