@@ -1,0 +1,15 @@
+{
+  "historyId": "3b434e98-e2d9-452d-a678-dd3346d3817d",
+  "council_file": "26-0005-S73",
+  "meeting_id": 18006,
+  "original_filename": "Report from Los Angeles Housing Department (896292) dated 5-04-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove nine properties (across several cases and addresses) from the Rent Escrow Account Program (REAP). REAP is a City program in which tenants' rent is reduced and paid into an escrow account while a landlord's habitability violations remain uncorrected. The Department states that all listed properties have now met the requirements of LAMC Section 162.08, so the rent reductions and escrow accounts can be closed. The report is scheduled for the City Council agenda on May 13, 2026.\n\nThe underlying rationale is that REAP exists to push landlords to maintain and repair residential buildings. Once the cited violations are corrected and verified by LAHD's Code Enforcement Division, the program's purpose is fulfilled and the properties should exit it. Each resolution attached to the report requires that all orders be signed off by the enforcing agency, no other orders remain outstanding, and any unpaid LADWP electric or water charges be settled. The example resolution for 2219 W 15th St (Case No. 896292) notes that the violations, which included fire warning devices, maintenance, and electrical issues, were corrected, and that a contractor, Strategic Actions for a Just Economy, provided an advisory opinion on the completed work.\n\nKey details include the properties' addresses and APNs, the nine REAP case numbers, and the financial mechanics of closing the accounts. Upon termination, rent returns to its original level 30 days after tenants receive notice. Escrow funds are paid first to outstanding LAHD administrative fees, penalties, and any unpaid rent registration fees, with any remainder returned to the current owner. The Controller may draw from the Code Enforcement Trust Fund to cover any shortfall in the escrow account. The owners must also prepay for two additional annual inspections beyond the standard SCEP inspection, and LAHD will conduct an expedited systematic inspection of each property.\n\nFor tenants, the impact is that rent in these units will return to its pre-REAP level after a notice period, and the properties will receive follow-up inspections to help confirm that conditions remain safe. For owners, the action closes their escrow accounts and clears the program, but it also carries repayment of fees and prepaid inspection costs. For the City, the item formally completes the enforcement cycle for these properties.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11269,
+    "output_tokens": 759,
+    "cost_usd": 0.0007532000000000001
+  }
+}

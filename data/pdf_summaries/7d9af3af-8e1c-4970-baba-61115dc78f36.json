@@ -1,0 +1,15 @@
+{
+  "historyId": "7d9af3af-8e1c-4970-baba-61115dc78f36",
+  "council_file": "25-0583",
+  "meeting_id": 17594,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "This CAO report, dated May 13, 2025, recommends that the City Council adopt an ordinance approving Board Order 611 from the Board of Transportation Commissioners. Board Order 611 sets new legal rates that private ambulance companies may charge for services originating in the City of Los Angeles, and establishes a new method for future rate adjustments. The recommendation also calls for rescinding Board Order 609, which set the previous rates. Under Los Angeles Administrative Code Section 22.484, any rate resolution must be approved by Council ordinance before it takes effect.\n\nThe rate increase is justified, according to LADOT, by rising operating costs reported by the ambulance industry. These include wages and benefits for EMTs, paramedics, and registered nurses; vehicle costs for fuel, insurance, and maintenance; and investments in newer medical technology. LADOT also found its previous method, which relied on industry surveys, inter-county comparisons, and CPI review, to be slow and duplicative of Los Angeles County's rate-setting process. The new approach ties City rates to annual percentage changes in the County's ambulance rate schedule, which the County sets each July 1 using minimum wage changes or a 2% floor, whichever is higher, along with the Medical Care CPI. The report notes that the Board found the new rates and methodology to be just, reasonable, and non-discriminatory.\n\nKey figures include a base rate of $1,703.75 for basic life support and $2,417.00 for advanced life support, a mileage charge of $29.00 per mile (up from $19.00), and waiting time of $80.25 per 15 minutes. The average increase across categories is about 29.3%, ranging from 14.7% to 52.6%. The City's rates are roughly 16% below the County's maximum. The Board approved the order on February 13, 2025, and the adjustment has no General Fund impact because the increases are paid by ambulance users rather than the City. Ambulance users, including patients and their insurers, Medi-Cal, and Medicare recipients, will see higher charges, while the companies gain revenue to cover costs. Hardship and certain organizational discounts remain available under the order.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 707,
+    "cost_usd": 0.002173
+  }
+}

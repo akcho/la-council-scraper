@@ -1,0 +1,15 @@
+{
+  "historyId": "1506de21-9c51-4997-8f39-624218dda9b2",
+  "council_file": "26-0005-S147",
+  "meeting_id": 18198,
+  "original_filename": "Report from Los Angeles Housing Department 8-10-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove ten properties from the Rent Escrow Account Program (REAP), a program that holds a portion of tenants' rent in escrow when landlords fail to correct code violations. LAHD states that all ten properties have met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08 and asks that the items be placed on the August 19, 2026 City Council agenda. Once removed, the rent reductions end, the escrow accounts close, and the funds are distributed to outstanding fees and penalties, with any remainder returned to the current landlord.\n\nThe rationale is that REAP exists to push landlords to maintain and repair residential buildings, and it is designed to end once the violations are fixed. For each property, LAHD's Code Enforcement Division has confirmed that the cited violations were corrected, outstanding orders have been signed off, and any unpaid Department of Water and Power charges have been settled. The properties span a range of Los Angeles neighborhoods, including Hollywood/North Hollywood (5940 N Lemp Ave), Mid-City and Koreatown areas (1278 W 36th St, 3104 W 43rd Pl, 2810 S Mansfield Ave, 3519 S McKinley Ave, 1675 W 12th Pl), Venice (18 E 24th Ave and 725 E Milwood Ave), and the Westside/Pico area (1132 S Oakhurst Dr). The memo highlights one example in detail: 3519 S McKinley Ave, a six-unit property owned by ANVAR LLC, which entered REAP in May 2025 with 21 initial violations spanning sanitation, maintenance, electrical, plumbing/gas, and heating/ventilation. The Coalition for Economic Survival provided an advisory opinion on the completed work.\n\nFor tenants, the most immediate effect is that rent will be restored to its original level 30 days after LAHD notifies them, so tenants in these buildings should expect rent increases to resume. For landlords, the properties come off the program, but the owners must also prepay for two additional annual inspections beyond the standard inspection, and LAHD will conduct an expedited systematic inspection of each building. The action also means the escrowed funds, which were collected from tenants' withheld rent, will be used to cover city fees and penalties before anything is returned to the landlord.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11415,
+    "output_tokens": 802,
+    "cost_usd": 0.00077125
+  }
+}

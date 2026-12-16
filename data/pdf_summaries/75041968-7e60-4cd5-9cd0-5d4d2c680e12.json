@@ -1,0 +1,15 @@
+{
+  "historyId": "75041968-7e60-4cd5-9cd0-5d4d2c680e12",
+  "council_file": "26-0005-S73",
+  "meeting_id": 17721,
+  "original_filename": "Report from Los Angeles Housing Department (896292) dated 5-04-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove nine properties from the Rent Escrow Account Program (REAP), a city program that holds tenants' rent in escrow when a building has serious code violations. LAHD says all of the properties have met the requirements of Los Angeles Municipal Code Section 162.08 and should be taken off the program. The request is scheduled for the City Council's May 13, 2026 agenda. This particular document, the 896292 report, focuses on one property: 2219 W 15th St in the Pico-Union area, owned by \"15 Group Trust & Tia Berg,\" a four-unit building with three units in REAP.\n\nREAP exists to push landlords to maintain and repair rental housing. When a property is placed in the program, a portion of tenants' rent is diverted into an escrow account rather than paid to the landlord, and the rent is reduced while violations remain open. The 2219 W 15th St case was opened July 17, 2025, after LAHD's Code Enforcement Division cited 52 violations in areas including fire warning devices, general maintenance, and electrical systems. LAHD now reports those violations have been corrected. The owner has also paid any outstanding Department of Water and Power charges, and a contractor, Strategic Actions for a Just Economy, provided an advisory opinion on the completed work.\n\nIf the Council approves, the rent reductions end, and rent returns to its original level 30 days after tenants receive written notice. The REAP recording on the property will be removed from county records. The escrow funds will first pay any unpaid administrative fees, outstanding penalties, and rent registration fees owed to the city, with any remainder returned to the current landlord. LAHD will also conduct an expedited inspection of the building, and the owner must prepay for two additional annual inspections. For tenants, this means their rent goes back to the full amount and the building is no longer under the program's restrictions, while the owner pays the city's costs and must accept ongoing inspection oversight.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11269,
+    "output_tokens": 660,
+    "cost_usd": 0.0007284500000000001
+  }
+}

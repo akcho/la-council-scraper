@@ -1,0 +1,15 @@
+{
+  "historyId": "c233c08c-ecd2-4a6a-96f3-29ffa0f8f25e",
+  "council_file": "26-0005-S152",
+  "meeting_id": 18575,
+  "original_filename": "Report from Los Angeles Housing Department dated 8-17-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove five properties from the Rent Escrow Account Program (REAP) at its August 26, 2026 meeting. REAP is a City enforcement tool that, when a landlord is cited for serious housing code violations, requires tenants to pay reduced rent into an escrow account while the violations remain unfixed. LAHD says all five properties have now met the requirements of Los Angeles Municipal Code Section 162.08 and should be released from the program.\n\nThe properties listed are 225 S Columbia Pl (Case No. 878284), 11943 W Vanowen St (Case Nos. 729500 and 864357, two separate cases at the same address), 11802 W Hamlin St (Case No. 812970), and 1511 S St Andrews Pl (Case No. 821799). The attached resolution for 11802 W Hamlin St, which has three total units with two placed in REAP, shows the case was opened March 1, 2023, with 14 initial violations covering electrical, plumbing/gas, and illegal construction. LAHD's Code Enforcement Division has independently confirmed those violations were corrected, the owner has paid any outstanding LADWP charges, and a contractor (Inner City Law Center) has issued an advisory opinion on the completed work. For this property, the escrow funds would first cover unpaid administrative fees, outstanding Code fees and penalties, and any unpaid rent registration fees, with any remaining balance returned to the current landlord. The owner must also prepay for two additional annual inspections beyond the standard inspection fee.\n\nFor tenants, the practical result is that rent will return to its original level 30 days after LAHD mails a restoration notice, which means their rent will increase after the reduction ends. For landlords, the escrow balance is applied to unpaid City fees and penalties before any remainder is released, and the properties may face expedited inspections and prepayment requirements going forward. For the broader community, the removal signals that the cited conditions were fixed and that the units are back under standard code oversight.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11008,
+    "output_tokens": 671,
+    "cost_usd": 0.00071815
+  }
+}

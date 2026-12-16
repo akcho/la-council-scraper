@@ -1,0 +1,15 @@
+{
+  "historyId": "76a5a022-2eff-4364-bc7d-74225572fc64",
+  "council_file": "25-0583",
+  "meeting_id": 17570,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "This CAO report recommends that the City Council adopt an ordinance approving Board Order 611 from the Board of Transportation Commissioners. Board Order 611 sets new legal rates that private ambulance companies may charge for services originating in the City of Los Angeles, and establishes a new method for making future rate adjustments. The recommendation also calls for rescinding Board Order 609, the rate schedule adopted in April 2022. Under Los Angeles Administrative Code Section 22.484, any resolution fixing these rates must be approved by the Council by ordinance before it takes effect.\n\nThe rationale is that private ambulance operators reported rising operational costs, including wages and benefits for EMTs, paramedics, and registered nurses; vehicle fuel, insurance, and maintenance; and new advanced medical equipment. The City's previous approach required surveying companies, reviewing other counties' rates, and checking the Consumer Price Index. LADOT found this slow and duplicative, since the County of Los Angeles already conducts a similar annual review. Response rates to past surveys were also low, with only 17 companies responding in the 2021-22 survey, about 36 percent of permitted operators.\n\nKey figures from the new schedule include a Basic Life Support base rate rising from $1,305.00 to $1,703.75 and an Advanced Life Support base rate rising from $1,852.00 to $2,417.00. The mileage rate increases from $19.00 to $29.00 per mile, and the average increase across categories is about 29.3 percent. The City's rates are roughly 16 percent below the County's maximum rates. Future adjustments will automatically track the percentage change in County ambulance rates. The rate changes apply to private ambulance users, not to City fees, so the report states there is no General Fund impact. Rates may be negotiated for certain entities, such as schools, limited-time charity events, religious institutions, and individuals facing financial hardship.\n\nThe primary affected groups are private ambulance companies, who gain revenue to cover costs and invest in equipment and staffing, and the patients and families who use these services and will pay higher fares. Most private ambulance users are covered by Medicare, County contracts, or private insurance, which the report expects will limit the direct financial impact on City residents. The change is also expected to support better response times and recruitment and retention of trained medical personnel.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 765,
+    "cost_usd": 0.0021875
+  }
+}

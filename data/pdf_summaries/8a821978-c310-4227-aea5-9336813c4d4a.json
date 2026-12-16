@@ -1,0 +1,15 @@
+{
+  "historyId": "8a821978-c310-4227-aea5-9336813c4d4a",
+  "council_file": "26-0005-S120",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP). The requested action would be placed on the City Council agenda for August 4, 2026. LAHD states that each property has met the requirements of Los Angeles Municipal Code Section 162.08, which governs REAP.\n\nREAP is a tool the City uses to pressure landlords to fix code violations in rental housing. When a property is placed in REAP, tenants' rent is reduced and the withheld money goes into an escrow account until the violations are corrected. Under this report, the violations at the listed properties have been resolved, so LAHD recommends ending the rent reductions, restoring rents to their original levels (after 30 days' notice to tenants), closing the escrow accounts, and releasing the funds. Any unpaid administrative fees, penalties, or rent registration fees are paid from the escrow funds first, and any remainder goes back to the current landlord. The owners of these properties must also prepay for two extra annual inspections beyond the standard inspection.\n\nThe report lists 17 cases with addresses and assessor parcel numbers, spread across neighborhoods including Hollywood, the San Fernando Valley, Mid-City, South Los Angeles, Venice, and Watts. One attached example, for 523 S. Main St. in Venice (owned by Short Line Railroad LLC, case 924367), involved fire warning device and maintenance violations that were cited in April 2026 and are now corrected. LAHD's Code Enforcement Division independently verified the repairs, and the contractor Inner City Law Center provided an advisory opinion on completed work.\n\nFor tenants at these 17 properties, the main change is that their rent will return to the pre-REAP level, which may be a meaningful increase, and the protections tied to the program will end. For landlords, the properties will be released from the program once the City Council acts, but they will pay outstanding fees and accept additional inspections. For the City, the action closes out cases where code compliance has been achieved and returns the housing to normal oversight, while the escrow process ensures that the City's costs are covered.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11760,
+    "output_tokens": 721,
+    "cost_usd": 0.00076825
+  }
+}

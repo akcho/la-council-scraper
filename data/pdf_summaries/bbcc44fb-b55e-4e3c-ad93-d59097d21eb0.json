@@ -1,0 +1,15 @@
+{
+  "historyId": "bbcc44fb-b55e-4e3c-ad93-d59097d21eb0",
+  "council_file": "25-0583",
+  "meeting_id": 17471,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "The City Administrative Officer (CAO) recommends that the City Council, with the Mayor's concurrence, adopt an ordinance approving Board Order 611 from the Board of Transportation Commissioners. Board Order 611 sets new legal rates that private ambulance companies may charge for trips originating in the City of Los Angeles, and establishes a new method for making future rate adjustments. The ordinance would also rescind the previous rate schedule, Board Order 609. Under Los Angeles Administrative Code Section 22.484, rate-fixing resolutions must be approved by the Council by ordinance before taking effect.\n\nThe rate increase is driven by rising operating costs reported by the ambulance industry, including wages and benefits for EMTs, paramedics, and registered nurses; vehicle fuel, insurance, and maintenance; and investments in advanced medical equipment. The Department of Transportation (LADOT) also found its previous method, which relied on industry surveys that drew very few responses (as few as 1 company in 2011–13 and 17 in 2021–22), time-consuming and duplicative of the County of Los Angeles's own rate process. The new methodology simply applies the percentage change in the County's annual ambulance rates to the City's rates, which LADOT expects will speed up future adjustments.\n\nKey figures under the new schedule include a Basic Life Support (BLS) base rate of $1,703.75 (up from $1,305.00), an Advanced Life Support (ALS) base rate of $2,417.00 (up from $1,852.00), and a per-mile rate of $29.00 (up from $19.00). Waiting time rises to $80.25 per 15 minutes, and night service to $29.00. On average, the increases range from about 15% to 53% across categories, with the mileage rate showing the largest jump, and the City's rates remain roughly 16% below the County's maximum. The Board approved the order on February 13, 2025, after a public hearing.\n\nThe change affects private ambulance users, who pay these rates directly, and the companies providing the service. LADOT states that most users are covered by Medicare, County contracts, or private insurance, so the financial impact on residents should be limited. The adjustment does not affect City revenue or the General Fund, and the CAO reports no fiscal impact to the City.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 748,
+    "cost_usd": 0.00218325
+  }
+}

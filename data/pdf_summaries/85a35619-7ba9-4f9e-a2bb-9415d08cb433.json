@@ -1,0 +1,15 @@
+{
+  "historyId": "85a35619-7ba9-4f9e-a2bb-9415d08cb433",
+  "council_file": "26-1089",
+  "meeting_id": 18198,
+  "original_filename": "Report from Controller dated 8-06-26",
+  "category": "staff_report",
+  "summary": "This Controller's report, dated August 6, 2026, accompanies the annual Tax Rate Ordinance that the City Council must adopt under Section 331 of the City Charter. The Charter requires the Council to levy a tax rate per $100 of assessed property valuation sufficient to pay bond redemption and interest costs. The Controller's role here is to supply the data needed to calculate that rate, not to make a policy choice. The report is informational, and the City Attorney will submit the draft ordinance separately for Council consideration and approval.\n\nThe rationale is straightforward: the City has general obligation bonds outstanding, and each year the property tax rate must be recalculated to generate enough revenue to cover the principal and interest coming due. As of June 30, 2026, those outstanding bonds totaled $1,036,090,000. The City's total assessed valuation, certified by the County Auditor, is $926,203,643,170, which is 4.37% higher than the prior year's $887,463,129,803. Because the tax base grew, the rate needed to raise a given amount of money would normally fall, but the report notes that the overall rate is nonetheless rising because the City's net debt service requirements increased.\n\nThe specific rate for general obligation bond debt is $0.012603 per $100 of valuation for fiscal year 2026-27, up from $0.012232 in 2025-26, an increase of $0.000371 per $100. Put another way, a property assessed at $100,000 would pay roughly $37 more per year toward these bonds than it did under the prior rate, all else being equal.\n\nThe impact falls on property owners across the City, since general obligation bond debt is paid through a property tax levied on assessed value. Homeowners, renters whose landlords pass costs through, and businesses with property in the City would all see the effect in their tax bills. The increase is modest in dollar terms, but it reflects the City's growing debt service obligations, which residents may want to track as the Council considers the final ordinance.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 2421,
+    "output_tokens": 633,
+    "cost_usd": 0.0002793
+  }
+}

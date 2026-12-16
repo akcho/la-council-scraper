@@ -1,0 +1,15 @@
+{
+  "historyId": "e7080107-3804-4db7-9e75-aefc7ab66014",
+  "council_file": "19-1308-S1",
+  "meeting_id": 18560,
+  "original_filename": "Report from City Administrative Officer dated 6-10-26",
+  "category": "staff_report",
+  "summary": "The City Council is being asked to authorize the General Manager of the Los Angeles Department of Transportation (LADOT) to execute a First Amendment to Agreement C-135548 with EV Charging Solutions, Inc. (EVCS). The agreement, originally approved in 2019 and executed in 2020, governs EVCS's installation, operation, and maintenance of electric vehicle charging stations in LADOT parking facilities. The amendment would modify equipment specifications, clarify how utilities are reimbursed when charging stations share utility meters with city facilities, and add new sites for charger operation. The City Administrative Officer (CAO) recommends approval, subject to City Attorney review as to form.\n\nThe amendment is needed because EV charging technology has changed significantly since the original contract. The current equipment specifications refer to outdated hardware, so LADOT wants more general language that allows EVCS to install newer-generation Direct Current Fast Chargers (DCFC) and Level 2 chargers, including connector standards such as NACS (SAE J-3400). The utility provisions were also unclear: where a separate meter isn't practical, EVCS would now reimburse LADOT for electricity drawn from shared meters, calculated at an average per-kilowatt-hour rate set annually and paid monthly. Many existing Level 2 chargers are also near the end of their service life, and LADOT sees replacement as the most effective way to restore reliable service. The amendment adds four sites: Lots 601 (Council District 6), 629 (CD 4), 689 (CD 5), and 731 (CD 11), and updates the broader Phase II site list in Exhibit A.\n\nFinancially, the CAO reports no impact to the General Fund. EVCS funds installation through California Energy Commission grants and Los Angeles Department of Water and Power (LADWP) rebates, and operates the chargers on a revenue-neutral basis, with user charges covering electricity, networking, and maintenance. The reimbursements for shared-meter electricity will be deposited into the Special Parking Revenue Fund. The amendment also updates the contract to the current Standard Provisions for City Contracts (Rev. 5/26), which strengthen data protection, AI use, and confidentiality terms. The contract term runs through May 4, 2030. Because the term exceeds three years, Council approval is required; if no action is taken within 60 days of receipt, the amendment is deemed approved under LAAC Section 10.5(a). For residents, the change means more and newer public EV charging options at City parking facilities across several council districts, at no direct cost to the City.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 98124,
+    "output_tokens": 849,
+    "cost_usd": 0.00511845
+  }
+}

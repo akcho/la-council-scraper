@@ -1,0 +1,15 @@
+{
+  "historyId": "26871b6b-b095-4a69-bba3-cafac595b993",
+  "council_file": "11-1013-S12",
+  "meeting_id": 18421,
+  "original_filename": "Report from Information Technology Agency dated 9-26-25",
+  "category": "staff_report",
+  "summary": "This report from the Information Technology Agency (ITA), dated September 26, 2025, responds to a City Council motion (Rodriguez-Lee, Council File 11-1013-S12) requesting an update on the new MyLA311 system. The report is informational only: the ITA recommends that the Council \"note and file\" it. It describes the implementation, current performance, and planned improvements of MyLA311, the City's primary portal for requesting city services, reporting problems like graffiti, potholes, and illegal dumping, and accessing information on over 1,300 knowledge-base articles.\n\nThe report explains the reason for the replacement. The legacy MyLA311 ran on end-of-life technology launched in 2015, designed for a seven-year lifespan, and had experienced multi-hour outages almost monthly in its final year. It was handling 2.5 million requests annually, well above the 1 million it was built for, and the City's Cyber Security Office had flagged it for outdated software with vulnerabilities. The City Controller had also called for replacement in a 2021 report. The new platform, launched in March 2025 on a cloud-based Salesforce system built by Deloitte through a competitive RFP, was designed to address these problems. The go-live was delayed slightly by the January 2025 windstorms and wildfires.\n\nKey figures in the report include 68 city services across 12 departments, a consolidated catalog reduced from 88 request types to 68, over 1.6 million service requests submitted through the new system (on track for more than 3 million in its first year, up from 2.5 million), a 20% increase in usage, and more than 40% of requests entered directly by the public. Roughly 1,000 support tickets have been filed by departments, with over 73% resolved, and the weekly Change Management meeting now sets improvement priorities. The report also notes that LASAN Ambassadors will log recurring illegal dumping sites through MyLA311 at no additional cost, and lists seven next steps, including a survey of elected-office users, additional training, field-app fixes for the Bureau of Sanitation, and a funding request in the FY2026-27 budget.\n\nFor residents, the new system is intended to provide more reliable service, better mapping and address search, a dedicated field-crew app, ADA-related reporting through the Department of Disability, and stronger security. Residents and neighborhood groups benefit from fewer outages and faster routing, while city departments and field crews are affected by the new workflows and training requirements. The report also acknowledges remaining problems, including route scheduling in the field app and departments closing requests without confirming that issues were resolved.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 17444,
+    "output_tokens": 838,
+    "cost_usd": 0.0010817000000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "8134f3dd-5487-4021-9a81-8033f6caba44",
+  "council_file": "26-0005-S150",
+  "meeting_id": 18198,
+  "original_filename": "Report from Los Angeles Housing Department dated 8-10-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the City Council to terminate rent reductions and remove ten properties from the Rent Escrow Account Program (REAP), a program that holds tenants' rent in escrow when a landlord fails to maintain a building. LAHD says every listed property has met the requirements of Los Angeles Municipal Code Section 162.08, so the City Council is being asked to formally close out these cases so the rent can be restored and the escrow funds released. The item is requested for the August 19, 2026 City Council agenda.\n\nThe underlying rationale is that REAP exists to push landlords to repair code violations. When a property is placed in REAP, tenants pay reduced rent into an escrow account until the violations are fixed. Once LAHD confirms the violations have been corrected, the purpose of the program is served, and the properties should be released. The report also notes that LAHD's Code Enforcement Division independently verified the repairs, and that the owner must have paid any outstanding water and electric charges to the Los Angeles Department of Water and Power (LADWP).\n\nThe report covers ten cases, each with a case number, address, and Assessor Parcel Number. They include properties in Downtown/Westlake (1675 W 12th Pl), North Hollywood (5940 N Lemp Ave), Venice (18 E 24th Ave and 725 E Milwood Ave), and several in South and Central LA. A separate attached resolution for 18 E 24th Ave (Case No. 820910) gives the most detail: the case opened July 12, 2024, two of the property's three units were in REAP, seven violations were initially cited (all electrical), and the violations are now corrected. It also directs that remaining escrow funds first pay outstanding administrative fees and penalties, with any balance returned to the current owner, and that the property receive an expedited systematic inspection with the owner prepaying for two additional annual inspections.\n\nFor tenants in these buildings, the main effect is that their rent will return to its original level 30 days after LAHD notifies them, and their escrowed payments will be released according to the ordering above. For property owners, the action closes the escrow account and imposes added inspection costs and fees. For residents in general, the report is a routine but important example of how the city enforces habitability standards: properties are held accountable through rent withholding until repairs are verified, and then the protections are lifted once the work is complete.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11282,
+    "output_tokens": 762,
+    "cost_usd": 0.0007546
+  }
+}

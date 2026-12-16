@@ -1,0 +1,15 @@
+{
+  "historyId": "11a921c0-0729-429c-897f-25a945210b2e",
+  "council_file": "25-0583",
+  "meeting_id": 18197,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "The City Administrative Officer (CAO) recommends that the City Council, with the Mayor's concurrence, adopt an ordinance approving Board Order 611 from the Board of Transportation Commissioners. Board Order 611 sets new legal rates that private ambulance companies may charge for trips originating in the City of Los Angeles, and it establishes a new method for making future rate adjustments. The ordinance would also rescind Board Order 609, which set the previous rates. Under Los Angeles Administrative Code Section 22.484, any resolution fixing these rates must be approved by the Council by ordinance before it takes effect.\n\nThe rate increase is justified by the Department of Transportation (LADOT) on the basis that private ambulance operators have faced rising costs for payroll and benefits for medical technicians, paramedics, and registered nurses; vehicle fuel, insurance, and maintenance; and new medical technology. LADOT also found its previous approach inefficient. That process relied on surveying companies, which produced very low response rates (for example, 17 companies responded to the 2021-22 survey, about 36 percent of permitted operators), and it duplicated work already done by the County of Los Angeles. The new methodology ties City rate changes to the percentage change in the County's annual ambulance rates, which should be quicker and require less staff time.\n\nKey figures in the new schedule include a Basic Life Support (BLS) base rate of $1,703.75 (up from $1,305.00), an Advanced Life Support (ALS) base rate of $2,417.00 (up from $1,852.00), and a mileage rate of $29.00 per mile (up from $19.00). Waiting time is $80.25 per 15 minutes, and night service is $29.00. The increases average about 29 percent, and the City's rates remain roughly 16 percent below the County's maximum. The CAO notes there is no General Fund impact because the fees are paid by ambulance users, not to the City. The impact falls mainly on private ambulance riders, although the report states most users are covered by Medicare, County contracts, or private insurance, and that certain entities such as schools, charities, religious institutions, and hardship cases may negotiate lower rates.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 714,
+    "cost_usd": 0.00217475
+  }
+}

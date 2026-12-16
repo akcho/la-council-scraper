@@ -1,0 +1,15 @@
+{
+  "historyId": "5eb93163-f8f7-40de-9e64-cf68cad73528",
+  "council_file": "25-0922",
+  "meeting_id": 18533,
+  "original_filename": "Report from Department of Water and Power dated 2-27-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Department of Water and Power (LADWP) is an after-action response to a water service disruption on August 5, 2025, affecting Granada Hills and Porter Ranch. The department recommends that the City Council simply receive and file the report, meaning no new policy or funding is being requested. The report's purpose is to document what happened, how the city responded, and what should be improved for future emergencies.\n\nThe disruption occurred when crews working at a pump station connected to Susana Tank, a 10-million-gallon water storage tank, broke a 24-inch gate valve (Valve 112) during repairs, and the valve then failed to open. Water flow into a 54-inch pipe serving the area was cut off, causing an outage across the region bounded by Rinaldi Avenue, Balboa Boulevard, De Soto Avenue, and the foothills. LADWP coordinated with the Los Angeles Fire Department, the Emergency Management Department, and other partner agencies to address public health and safety. Key actions included removing and replacing the broken valve, restoring full service, temporarily deploying intersystem pumps, issuing conservation and boil water notices, setting up bottled water distribution sites, delivering water to vulnerable residents, and opening bathroom, shower, and laundry facilities.\n\nAccording to the report, the response showed strong interagency collaboration, rapid resource deployment, and effective use of multilingual alerts, social media, and GIS mapping. However, it also identified problems, including delays in internal approvals, gaps in radio interoperability, inconsistent communication between field crews and command, and logistical inefficiencies in food and equipment delivery. Repair work was further complicated by underground communication, gas, and oil lines, overhead power lines, and extreme heat, which required deep excavation (about 24 feet) and extensive shoring. For residents of Granada Hills and Porter Ranch, the incident meant a temporary loss of water service and boil water and conservation instructions, while the report's recommendations aim to make future outages shorter and better managed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 4009,
+    "output_tokens": 668,
+    "cost_usd": 0.00036745000000000007
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "94d41e3a-9752-4416-bb60-d1acc3b145c6",
+  "council_file": "11-1013-S12",
+  "meeting_id": 18421,
+  "original_filename": "Government Operations Committee Report 10-21-25",
+  "category": "staff_report",
+  "summary": "This Government Operations Committee report (Council File 11-1013-S12) concerns the MyLA311 system, the City of Los Angeles' primary platform for requesting city services and reporting problems like potholes, graffiti, and illegal dumping. The committee reviewed a September 26, 2025 report from the Information Technology Agency (ITA) and recommended that the City Council note and file that report, and instruct the ITA to report back on three items: current 311 call center staffing, answer rates, and callback times; recommendations for call center improvements; and communication issues with the Bureau of Sanitation regarding Bulky Item Pickups, so that service requests are streamlined and accurately recorded. The committee voted 3-0 to advance these recommendations, and the matter now awaits Council action.\n\nThe report's background is that the prior MyLA311 system was over ten years old, ran on end-of-life technology, and risked outages. The City replaced it in March 2025 with a new cloud-based Salesforce platform, implemented by Deloitte after a competitive bidding process. The launch was delayed by the January 2025 windstorms and wildfires, which pulled departments away from the project. The ITA reports that the new system offers access to over 68 services across 12 City departments, includes a knowledge base of more than 1,300 articles, and is available through a website, Android and iOS apps, social media, chat, email, and phone. Usage has risen about 20% since launch, with over 1.6 million service requests submitted so far and a projected 3 million in the first year, compared with 2.5 million in the old system's last year. The ITA also says ticket closure rates have improved.\n\nFor residents, this means the new system is becoming the main way to interact with City services, so its reliability and responsiveness matter directly. The requested follow-up reports focus on the areas residents most often experience: whether the 311 phone line is answered promptly, how quickly callbacks happen, and whether bulky item pickup requests are accurately passed from 311 to the Bureau of Sanitation. The report also notes the ITA has limited staff and continues to receive enhancement requests from departments, elected offices, and the public, so the pace of improvements may depend on available resources. The report does not include a fiscal impact analysis, so any cost implications of the recommended improvements are not yet known.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 6715,
+    "output_tokens": 743,
+    "cost_usd": 0.0005215
+  }
+}

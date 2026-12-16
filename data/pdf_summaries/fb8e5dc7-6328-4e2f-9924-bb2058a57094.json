@@ -1,0 +1,15 @@
+{
+  "historyId": "fb8e5dc7-6328-4e2f-9924-bb2058a57094",
+  "council_file": "26-0005-S116",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to remove 17 residential properties from the Rent Escrow Account Program (REAP) and end the rent reductions and escrow accounts tied to them. The item is requested for the August 4, 2026 City Council agenda. LAHD states that each property has met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, meaning the code violations that triggered REAP have been corrected and the owners have met the program's conditions.\n\nREAP is a tool the city uses to pressure landlords to repair substandard rental housing. When a property has serious code violations and the owner does not fix them, the rent is reduced and tenants' rent payments go into a city-held escrow account, which is then used for repairs and penalties. Once violations are corrected and outstanding fees are settled, the property can be removed from the program. For the attached example, 2017 E 112th St. in Los Angeles (Case No. 681297, owners Christopher Eustaquio and Brian Villanueva, two units), the case opened in May 2019 with ten initial violations involving fire warning devices, plumbing/gas, and illegal construction. LAHD's Code Enforcement Division confirmed the violations were corrected, and the owners have paid any outstanding water and power charges to LADWP.\n\nUpon approval, rent for affected tenants would be restored to its original level 30 days after notices are mailed. The escrow funds would go first to unpaid administrative fees, outstanding city fines and penalties, and any unpaid rent registration fees and penalties, with any remainder returned to the current landlord. LAHD would also conduct an expedited inspection of each property and require owners to prepay for two additional annual inspections. For tenants, this means rent returns to the normal amount and their homes have been certified as repaired. For property owners, it means the rent reduction ends, but they must cover city fees and accept added inspection requirements. The report's list of 17 properties spans neighborhoods across the city, including North Hollywood, Reseda, Venice, Koreatown, South Los Angeles, and Watts-area addresses.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11805,
+    "output_tokens": 709,
+    "cost_usd": 0.0007675
+  }
+}

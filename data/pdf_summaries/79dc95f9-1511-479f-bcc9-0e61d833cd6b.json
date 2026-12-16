@@ -1,0 +1,15 @@
+{
+  "historyId": "79dc95f9-1511-479f-bcc9-0e61d833cd6b",
+  "council_file": "26-0005-S124",
+  "meeting_id": 18421,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-21-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 21, 2026, asks the City Council to terminate rent reductions and remove 17 properties from the Rent Escrow Account Program (REAP) at its August 4, 2026 meeting. REAP is a program in which tenants' rent is reduced and withheld in an escrow account when a landlord fails to correct code violations. LAHD states that each property has met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the property is ready to exit the program.\n\nThe underlying rationale is that the program exists to encourage landlords to maintain and repair housing that is safe and sanitary. Once violations are fixed, the rent reductions and escrow arrangement are no longer needed, so LAHD recommends ending them. For each property, the resolution requires that all enforcement orders be signed off, no other orders remain outstanding, and any unpaid Department of Water and Power charges be settled. The Code Enforcement Division independently verified the corrections, and in at least one case the Coalition for Economic Survival provided an advisory opinion on completed work.\n\nThe 17 properties are spread across the city, including North Hollywood, Reseda, Venice, Koreatown, South Los Angeles, and Watts. Each has a case number and assessor parcel number. A sample attachment for 612 E 87th St. shows the case was opened February 4, 2025, with 11 initial maintenance violations now corrected, and that the owner must prepay for two additional annual inspections. When a property exits REAP, the escrow funds first pay outstanding LAHD administrative fees, unpaid penalties, and any overdue rent registration fees. Any remaining money is returned to the current landlord, and tenants' rent is restored to its original level 30 days after notice is mailed.\n\nThis action affects tenants, who regain full rent amounts and see their units brought up to code, and property owners, who recover any leftover escrow funds but must cover administrative costs and fees. For residents, it signals that the city considers these buildings repaired and no longer under enforcement restrictions. It also reflects the program working as designed: properties are held to repair standards and released once they meet them.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11815,
+    "output_tokens": 720,
+    "cost_usd": 0.00077075
+  }
+}

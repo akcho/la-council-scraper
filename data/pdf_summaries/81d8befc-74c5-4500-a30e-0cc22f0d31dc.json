@@ -1,0 +1,15 @@
+{
+  "historyId": "81d8befc-74c5-4500-a30e-0cc22f0d31dc",
+  "council_file": "25-0583",
+  "meeting_id": 17800,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "The City Administrative Officer (CAO) is recommending that the City Council approve Board Order 611 from the Board of Transportation Commissioners. This order sets new legal rates that private ambulance companies may charge for trips originating in the City of Los Angeles, establishes a new method for making future rate adjustments, and rescinds the previous rate schedule (Board Order 609). Under the Administrative Code, rate changes of this kind must be approved by the Council through an ordinance before they can take effect.\n\nThe increase is justified by the Board and the Department of Transportation (LADOT) as necessary because private ambulance operators have experienced rising costs for payroll and benefits for medical technicians, paramedics, and nurses; vehicle fuel, insurance, and maintenance; and new medical equipment. The previous approach required LADOT to survey companies, review other counties' rates, and track the Consumer Price Index, a process that was time-consuming and produced limited responses (only 17 companies responded to the most recent survey). The new method simply mirrors the annual percentage changes in the Los Angeles County ambulance rate schedule, which the County already reviews each year.\n\nKey details include a base rate of $1,703.75 for a basic life support (BLS) response, up from $1,305.00; $2,417.00 for an advanced life support (ALS) response, up from $1,852.00; and a mileage rate of $29.00 per mile, up from $19.00. Overall, the rates rose about 29 percent on average and remain roughly 16 percent below the County's maximum rates. The CAO reports no impact on the General Fund, since the increases are paid by ambulance users rather than the City. The impact falls mainly on private ambulance patients, most of whom are covered by Medicare, County contracts, or private insurance, and on the ambulance companies, which the Board says will be better able to recruit staff, purchase equipment, and maintain vehicles, potentially improving response times.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 630,
+    "cost_usd": 0.00215375
+  }
+}

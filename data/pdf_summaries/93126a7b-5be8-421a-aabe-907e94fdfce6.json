@@ -1,0 +1,15 @@
+{
+  "historyId": "93126a7b-5be8-421a-aabe-907e94fdfce6",
+  "council_file": "26-0978",
+  "meeting_id": 18474,
+  "original_filename": "Report from Los Angeles Housing Department dated 7-06-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated July 6, 2026, asks the City Council to authorize changes to two existing city loans on the Avalon Terrace/Nicolet Apartments, a 38-unit affordable housing project in South Los Angeles (Council Districts 10 and 15). LAHD wants the General Manager to negotiate and sign the necessary documents, and asks the City Attorney to prepare the legal paperwork to combine the two loans and modify their terms. The project was recently purchased by a new ownership partnership, Avalon Nicolet Housing, L.P., and the new owners need the loan changes to secure new financing for rehabilitation.\n\nThe rationale is that the lender financing the purchase and rehabilitation, Fannie Mae through Greystone Servicing Company, requires the city's loans to be restructured. Fannie Mae does not allow hard subordinated debt of the kind the city currently holds, which is an interest-bearing amortized loan. To satisfy this requirement, LAHD proposes converting both loans into a single residual receipts loan, meaning repayment comes from the project's surplus cash flow rather than fixed payments. The two existing loans total roughly $2.56 million as of June 18, 2026: about $641,848 on loan BA0546 and $1,916,746 on loan BA0547. Both were originally funded with federal Community Development Block Grant money and were set to mature in June 2040.\n\nThe proposed changes include setting the combined loan's interest rate to 0%, extending the loan maturity by 20 years to June 13, 2060, and extending the affordability covenant (regulatory agreement) by 20 years to July 13, 2070. The replacement reserve would be set at $13,300 per year. According to LAHD, the project would generate more cash flow under these terms, so the city would be repaid sooner from surplus revenue, and affordability would be preserved for about 44 more years without any new city funding. The report states there is no impact to the General Fund.\n\nFor residents, the main impact is that the 38 units, which serve low-income families earning 35% to 50% of area median income, would remain affordable for decades longer. Tenants should also benefit from planned rehabilitation, including soft-story seismic retrofitting, electrical panel and breaker upgrades to reduce fire risk, elevator improvements, and general maintenance. The city gives up some near-term interest income and accelerates its own repayment timeline only indirectly, trading earlier repayment for long-term preservation of affordable housing.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9632,
+    "output_tokens": 826,
+    "cost_usd": 0.0006881
+  }
+}

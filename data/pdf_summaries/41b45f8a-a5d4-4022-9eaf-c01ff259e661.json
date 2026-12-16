@@ -1,0 +1,15 @@
+{
+  "historyId": "41b45f8a-a5d4-4022-9eaf-c01ff259e661",
+  "council_file": "26-0005-S143",
+  "meeting_id": 18198,
+  "original_filename": "Report from Los Angeles Housing Department dated 8-10-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated August 10, 2026, asks the City Council to terminate rent reductions and remove ten properties from the Rent Escrow Account Program (REAP). REAP is a city program that places a landlord's rent payments into an escrow account and reduces rent for tenants when a property has serious, unresolved code violations. LAHD states that all ten properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected, so the properties can exit the program. LAHD asks that the item be placed on the City Council agenda for August 19, 2026.\n\nThe underlying rationale is that REAP exists to pressure landlords to maintain safe, sanitary housing. Once repairs are verified, the program's purpose has been met, and the rent reductions and escrow arrangement should end. Under the ordinance, the council's approval is required, and LAHD must first confirm that all orders have been signed off by the enforcing agency, that no other orders remain outstanding, and that any unpaid Department of Water and Power charges have been settled. For the attached example, 1132 S. Oakhurst Dr. in Los Angeles (Case No. 894935, owner Oakhurst Empire Property LLC), the cited violations involved sanitation, maintenance, and plumbing/gas issues, and LAHD's Code Enforcement Division confirmed they were corrected. The Coalition for Economic Survival also provided an advisory opinion on the completed work.\n\nOnce removed, the escrow funds are paid out in a set order: first any unpaid administrative fees, then outstanding code fees and penalties, then any unpaid rent registration fees and penalties if the property is under rent stabilization, with any remainder returned to the current owner. Tenants' rent will be restored to its original level 30 days after they receive notice. The owners must also prepay for two additional annual inspections beyond the standard inspection schedule, and LAHD will conduct an expedited systematic inspection of the property. For residents, the practical effect is that tenants at these ten addresses will see their rent return to the pre-REAP level, while owners regain control of the funds, subject to the fee deductions and the added inspection requirements.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11339,
+    "output_tokens": 730,
+    "cost_usd": 0.00074945
+  }
+}

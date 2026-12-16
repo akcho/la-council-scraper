@@ -1,0 +1,15 @@
+{
+  "historyId": "8131bf46-30ad-436a-a2d3-a2a54e6586bb",
+  "council_file": "25-0583",
+  "meeting_id": 17559,
+  "original_filename": "Report from City Administrative Officer dated 5-13-25",
+  "category": "staff_report",
+  "summary": "This CAO report, dated May 13, 2025, recommends that the City Council adopt an ordinance approving Board Order 611 from the Board of Transportation Commissioners. Board Order 611 sets new legal rates that private ambulance companies may charge for trips originating in the City of Los Angeles, and it establishes a new method for making future rate adjustments. The recommendation also calls for rescinding Board Order 609, which contained the previous rate schedule. Under Los Angeles Administrative Code Section 22.484, any resolution fixing these rates must be approved by the Council by ordinance before it takes effect.\n\nThe rate increase is justified, according to the Department of Transportation (LADOT), by rising operational costs in the ambulance industry. These include wages and benefits for EMTs, paramedics, and registered nurses; vehicle costs for fuel, insurance, and maintenance; and investments in newer medical technology. LADOT also found its previous approach, which relied on surveying companies (with very low response rates in past surveys), comparing other counties' rates, and reviewing inflation data, to be time-consuming and duplicative of the County of Los Angeles's own rate-setting process. The new method ties City rates to annual percentage changes in the County's ambulance rate schedule, which is set each July 1.\n\nKey figures include a basic life support base rate rising from $1,305.00 to $1,703.75, an advanced life support base rate rising from $1,852.00 to $2,417.00, and a per-mile rate rising from $19 to $29. The average increase across categories is about 29.3 percent, and the City's rates are on average about 16 percent below the County's maximum. The Board approved the order on February 13, 2025, after a June 2024 presentation and public hearing process. The report states there is no General Fund impact, since the increases apply to what private ambulance users pay rather than to City fees. Affected parties include private ambulance companies, patients who use private ambulance service in the City, and hospitals and facilities that contract with these providers, some of whom may negotiate discounted rates for qualifying entities such as schools, charities, and hardship cases.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 39925,
+    "output_tokens": 691,
+    "cost_usd": 0.002169
+  }
+}
