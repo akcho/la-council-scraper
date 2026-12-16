@@ -252,6 +252,13 @@ def needs_regeneration(meeting_id):
     if template_file.exists() and template_file.stat().st_mtime > output_mtime:
         return True
 
+    # Rebuild pages that don't carry the current analytics snippet (file
+    # timestamps can't be trusted after a fresh git checkout)
+    analytics = load_site_config().get('analytics_script', '')
+    src = re.search(r'src="([^"]+)"', analytics)
+    if src and src.group(1) not in output_file.read_text(encoding='utf-8'):
+        return True
+
     return False
 
 
