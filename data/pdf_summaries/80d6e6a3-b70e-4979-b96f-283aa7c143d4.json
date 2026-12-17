@@ -1,0 +1,15 @@
+{
+  "historyId": "80d6e6a3-b70e-4979-b96f-283aa7c143d4",
+  "council_file": "26-0005-S92",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department (931865)  dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This LAHD report asks the Los Angeles City Council, at its June 16, 2026 meeting, to remove fifteen properties from the Rent Escrow Account Program (REAP) and end the rent reductions and escrow accounts tied to them. The document is a cover letter and resolution for these removals, and the specific file here (case 931865) concerns one property, 627 N Brittania St in the Fairfax-area neighborhood of Los Angeles (ZIP 90033).\n\nThe underlying rationale is that REAP is a tool the city uses to pressure landlords to repair substandard housing. When a building has code violations, rent is reduced and paid into an escrow account until the violations are fixed. Once the work is complete and verified, the program's purpose is served, so the property is released. For 627 N Brittania St, the case opened March 12, 2026, cited one maintenance violation affecting one of the building's five units, and LAHD's Code Enforcement Division has now confirmed the violation was corrected. The owner, 627 Brittania Street LLC, has also paid any outstanding water and electric charges to LADWP, and a contractor (Inner City Law Center) provided an advisory opinion on the completed work.\n\nOn approval, rent for the tenant would be restored to its original level 30 days after tenants receive written notice, and a certificate ending the REAP recording would be filed with the County Recorder. The escrow funds would first pay any unpaid LAHD administrative fees, outstanding penalties, and overdue rent registration fees, with any remainder returned to the current owner. The resolution also requires LAHD to conduct an expedited systematic inspection and requires the owner to prepay for two additional annual inspections, which is a condition on the property's continued oversight. Tenants of the building are the most directly affected, since their rent is restored, and the owner is affected by the fees and inspection prepayment. The broader public benefit is that the city confirms a unit's repairs and keeps the enforcement process moving as designed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11685,
+    "output_tokens": 647,
+    "cost_usd": 0.000746
+  }
+}

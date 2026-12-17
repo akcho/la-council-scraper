@@ -1,0 +1,15 @@
+{
+  "historyId": "18fe99bc-848f-4eb3-aa5a-06376ea5c023",
+  "council_file": "26-0005-S99",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove 15 cases covering seven properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a rental building has serious code violations, lowers tenants' rent and places the rent payments into a escrow account until the landlord fixes the problems. LAHD says all of the listed properties have met the requirements of Los Angeles Municipal Code Section 162.08 and should now be released from the program. The item is requested for the City Council agenda on June 16, 2026.\n\nThe rationale is that the code violations that triggered each placement in REAP have been cleared. For example, the lead case at 4061 S. Main St. (Case No. 740855, opened February 16, 2022, with 69 initial violations across four units) is listed as cleared due to vacancy and/or owner occupancy. The LAHD Code Enforcement Division independently verified the repairs, and the owners have paid any outstanding Department of Water and Power charges. Under the proposed resolution, rent would return to its original level 30 days after LAHD notifies tenants, the REAP recording on each property would be terminated, and the escrow account would be closed. Remaining escrow funds would first pay any unpaid administrative fees, code enforcement penalties, and rent registration fees, with any leftover balance returned to the owner. The City Controller would also be authorized to cover any remaining escrow liability from the Code Enforcement Trust Fund.\n\nThe properties involved are located across several neighborhoods, including South Los Angeles (such as 4905 S. Ascot Ave. and 2506 S. Bronson Ave.), North Hollywood (12012 W. Hart St. and 13061 W. Vanowen St.), Sylmar, and the Mid-City and Westside areas. The 627 N. Brittania St. property appears four times on the list, and 2506 S. Bronson Ave. appears three times. Each property owner must also prepay LAHD for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of each property. Tenants in these buildings would see their rent restored to prior levels, and owners would regain access to escrowed funds after fees are paid. The action affects both the tenants, who will pay higher rent again, and the owners, who regain control of their rental income and must cover inspection costs going forward.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11740,
+    "output_tokens": 792,
+    "cost_usd": 0.000785
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "55c768aa-1da9-4677-8d5a-bd584c75087c",
+  "council_file": "26-1100-S7",
+  "meeting_id": 18241,
+  "original_filename": "Report from City Attorney dated 5-13-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles City Attorney (Report No. R26-0289, dated May 13, 2026) transmits a revised draft election ordinance and revised ballot resolution to the City Council under Council File 26-1100-S7. The revisions concern a certified citizen initiative petition that seeks to repeal the City of Los Angeles Gross Receipts Tax on all businesses except cannabis businesses. The City Attorney has rewritten the ballot materials so that the official description reflects that, if voters approve the initiative, the City's annual tax revenues would decrease by \"approximately $860 million.\"\n\nThe report does not itself take a position on the initiative. Its purpose is to make sure the ballot language accurately conveys the fiscal impact to voters. Because the initiative has been certified, the Council's role is largely procedural: it must adopt an election ordinance and ballot resolution so the measure can be placed before voters. The revised language on the $860 million revenue loss is the key change, and it signals that the measure would significantly reduce a major source of City funding if adopted.\n\nFor residents, the practical significance is that this measure would eliminate the Gross Receipts Tax for nearly all businesses in the City, with the exception of cannabis businesses, which would remain subject to it. The roughly $860 million annual loss would have to be absorbed through budget cuts, reduced services, or other revenue sources. Businesses would benefit from lower tax obligations, while the City's ability to fund public services would be directly affected. Voters would ultimately decide whether that trade-off is worth making, and the revised ballot language is intended to ensure they understand the scale of the financial impact before casting their votes.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3395,
+    "output_tokens": 541,
+    "cost_usd": 0.000305
+  }
+}

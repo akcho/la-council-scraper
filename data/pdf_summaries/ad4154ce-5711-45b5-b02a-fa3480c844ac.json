@@ -1,0 +1,15 @@
+{
+  "historyId": "ad4154ce-5711-45b5-b02a-fa3480c844ac",
+  "council_file": "26-0005-S100",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove 15 residential property cases from the Rent Escrow Account Program (REAP), with the item proposed for the June 16, 2026 Council agenda. REAP is a city program that, when a landlord is cited for serious code violations, places the building's rent into an escrow account and reduces tenants' rent until the violations are fixed. LAHD says all listed properties have met the requirements under Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected, outstanding utility charges have been paid, and the relevant enforcement agencies have signed off.\n\nThe underlying purpose of REAP is to encourage landlords to maintain and repair housing and to preserve the city's housing stock in safe, sanitary condition. Once a property is cleared, the program's remedy is no longer needed, so the Council is being asked to close each property's escrow account, restore the original rent after tenants receive notice (30 days after mailing, per the code), and record a certificate ending the REAP recording on the property. Escrowed funds are first used to pay any unpaid city fees and penalties, such as administrative fees, outstanding fines, and unpaid rent registration fees where applicable. Any remaining money goes back to the current landlord.\n\nThe cases cover a range of addresses across Los Angeles, including North Hollywood, Sylmar, Mid-City, South Los Angeles, and the Westside. Several cases involve the same building; for example, 627 N Brittania St appears four times, and 2506 S Bronson Ave and 4905 S Ascot Ave also have multiple or repeated entries. The attached example for 11930 W Montana Ave (12 units, Case No. 923655, opened October 8, 2025) lists 32 initial violations related to maintenance and illegal construction, now marked as corrected. For this property, the report also requires the owner to prepay for two additional annual inspections, and LAHD will conduct an expedited systematic inspection and charge associated fees.\n\nFor residents, the main effect is that tenants in these buildings will see their rent return to the original amount, which may be an increase from the reduced escrow-period rent, and that owners regain access to the escrowed funds after fees are paid. Owners of the cleared properties are relieved of the program's restrictions, while the city confirms that the repairs were completed. Tenants in these buildings should expect a formal notice from LAHD before their rent changes.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11674,
+    "output_tokens": 822,
+    "cost_usd": 0.0007892
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "f92d2878-c591-464c-9970-bd44dd7aded8",
+  "council_file": "26-0005-S97",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This Los Angeles Housing Department (LAHD) report asks the City Council to terminate rent reductions and remove 15 properties (covering 14 distinct addresses, since 2506 S Bronson Ave and 627 N Brittania St each appear multiple times) from the Rent Escrow Account Program (REAP), with the item scheduled for the June 16, 2026 City Council agenda. LAHD states that all listed properties have met the requirements of LAMC Section 162.08 for removal.\n\nREAP is a city enforcement tool, created by Ordinance 173810, that places a property's rent in an escrow account and reduces rent for tenants when a landlord has been cited for housing code violations and has not corrected them. The program is designed to push landlords to maintain safe, habitable housing. Once the violations are corrected and other conditions are met, such as paying outstanding utility charges and fees, the property can be removed. The attached sample resolution for one property (15315 W Bledsoe St, Sylmar, Case No. 903569, a two-unit building cited for illegal construction) shows the typical steps: LAHD confirms the violations are fixed, rent is restored to its original level 30 days after tenants receive notice, a termination certificate is recorded with the County, and remaining escrow funds go first to unpaid administrative fees and penalties, then to the current landlord.\n\nFor tenants in these buildings, the main practical effect is that their rent will return to the pre-REAP level, which means the reduction they have been receiving ends. The notice requirement gives tenants advance warning before the change takes effect. For property owners, the removal releases escrow funds, but the owner must also pay outstanding fees and, for the Sylmar property, prepay for two additional annual inspections beyond the standard inspection schedule. Residents and tenants in the listed buildings who have questions about their specific case can contact LAHD's REAP Manager, Liseth Romero, at 213-808-8828.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11659,
+    "output_tokens": 636,
+    "cost_usd": 0.00074195
+  }
+}

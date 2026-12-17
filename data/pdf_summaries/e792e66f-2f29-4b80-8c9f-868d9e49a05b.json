@@ -1,0 +1,15 @@
+{
+  "historyId": "e792e66f-2f29-4b80-8c9f-868d9e49a05b",
+  "council_file": "26-0005-S71",
+  "meeting_id": 18193,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-22-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 16 properties (covering 17 REAP case files, with two cases sharing one address) from the Rent Escrow Account Program (REAP). The request is intended to be placed on the City Council agenda for April 29, 2026. For each property, LAHD states that the requirements of Los Angeles Municipal Code (LAMC) Section 162.08 have been met, meaning the code violations that triggered the program have been addressed and the owners have settled related obligations.\n\nREAP is a tool the City uses when rental housing has serious code violations. When a property enters the program, tenants' rent is reduced and the withheld money is placed in an escrow account, which gives owners a financial incentive to make repairs. Once violations are corrected and verified, the program is closed out: rents return to their original levels (after tenants receive 30 days' notice), the escrow account is closed, and remaining funds go first to unpaid City fees and penalties, then to the current landlord. The attached sample resolution for 512 W 62nd St. (Case No. 891897) shows the standard steps, including confirmation from LAHD's Code Enforcement Division, verification that the Department of Water and Power bills are paid, and an advisory opinion from the Coalition for Economic Survival on the completed work. The same resolution also requires an expedited systematic inspection of that property and prepayment for two additional annual inspections.\n\nThe affected properties are spread across the city, including addresses in Northeast Los Angeles, Hollywood-area and Westside neighborhoods, South Los Angeles, and the Eastside. For tenants, the practical result is that their rent will return to the pre-REAP amount after notice is given, and the property will be subject to continued oversight. For owners, the properties exit the program once their fees and obligations are settled, with some additional inspection costs for certain properties. For the City, this action confirms that repairs were made and closes out financial and administrative obligations tied to each case.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11802,
+    "output_tokens": 657,
+    "cost_usd": 0.00075435
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "4f6f8f1d-8e60-4b7f-9964-c84fce7982ec",
+  "council_file": "26-0005-S98",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove 15 rental properties (across 7 addresses) from the Rent Escrow Account Program (REAP), with the request to be placed on the June 16, 2026 Council agenda. REAP is a program in which landlords whose properties have serious code violations must place rent in an escrow account and face reduced rents for tenants until the violations are fixed. LAHD states that all listed properties have met the requirements of Los Angeles Municipal Code Section 162.08 for removal.\n\nThe underlying rationale is that the City wants to keep housing safe and sanitary and to encourage landlords to maintain their buildings. Once the cited code violations are corrected, verified by LAHD's Code Enforcement Division, and outstanding utility charges are paid to the Department of Water and Power, the program's purpose has been met and the penalties can be lifted. The documents include a sample resolution for one property, 4905 S. Ascot Ave. (Case No. 558069, owner Barnaby Garcia, two units), which was cited with 40 violations in 2016 covering fire warning devices, exits, sanitation, weatherproofing, electrical, plumbing/gas, and heating/ventilation. That case is now listed as \"Violations Corrected,\" and a nonprofit contractor, Inner City Law Center, provided an advisory opinion on the completed work.\n\nUpon approval, rent would be restored to its original level 30 days after tenants receive notice, the REAP recording on each property would be terminated, and the escrow funds would be used first to pay outstanding LAHD administrative fees, penalties, and any unpaid rent registration fees, with any remaining money returned to the current landlord. For the Ascot Avenue property, LAHD would also conduct an expedited inspection, and the owner must prepay for two additional annual inspections. The affected parties are primarily tenants, whose rents return to the full amount, and property owners, who regain control of their escrow funds but pay remaining fees and future inspection costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11735,
+    "output_tokens": 674,
+    "cost_usd": 0.00075525
+  }
+}

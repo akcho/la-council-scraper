@@ -1,0 +1,15 @@
+{
+  "historyId": "6059412c-ea52-4dc6-9055-2c689abbf2fe",
+  "council_file": "26-0005-S61",
+  "meeting_id": 18193,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-22-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 16 properties (covering 17 REAP case numbers, including two cases for the same address) from the Rent Escrow Account Program (REAP). The request is to place these items on the City Council agenda for April 29, 2026. LAHD states that every property has met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, which governs REAP.\n\nREAP is a code enforcement tool. When a landlord fails to correct serious habitability violations, the City places the property in REAP, which reduces tenants' rent and requires the withheld rent to be deposited into an escrow account until repairs are made. The program is meant to push landlords toward maintaining safe, sanitary housing. Once violations are fixed and the owner settles outstanding utility and administrative charges, the property can be removed, rents are restored to their original levels (after 30 days' notice to tenants), and the escrow funds are disbursed. Remaining funds first pay unpaid LAHD administrative fees, code enforcement penalties, and any rent registration fees and penalties, with any balance returned to the current owner.\n\nUsing one example, the report's attached resolution for 3251 W Colony Circle (Case No. 775333, APN 5434-007-004, owned by a trust) shows the typical process. The case was opened December 14, 2023, covered 4 of the property's 5 units, and cited 25 violations involving fire warning devices, weatherproofing, maintenance, electrical, plumbing/gas, and heating/ventilation. LAHD's Code Enforcement Division confirmed the violations were corrected, and the contractor Inner City Law Center provided an advisory opinion on completion. For this property, the City would also conduct an expedited systematic inspection, and the owner must prepay for two additional annual inspections. Other properties on the list include addresses across South Los Angeles, Koreatown-adjacent areas, Boyle Heights, and the San Fernando Valley.\n\nFor tenants in these buildings, the removal means their rent will return to the pre-REAP amount, and the property will no longer be subject to escrow requirements, provided the 30-day notice period is followed. For owners, it means the reduced-rent restriction ends and any leftover escrow funds are returned after fees are paid. For the public, it signals that the listed buildings have been brought into compliance, with ongoing inspections intended to help prevent the same problems from recurring.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11770,
+    "output_tokens": 817,
+    "cost_usd": 0.00079275
+  }
+}

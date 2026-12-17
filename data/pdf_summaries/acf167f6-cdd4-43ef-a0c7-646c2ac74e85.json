@@ -1,0 +1,15 @@
+{
+  "historyId": "acf167f6-cdd4-43ef-a0c7-646c2ac74e85",
+  "council_file": "26-0005-S74",
+  "meeting_id": 17721,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-04-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end the rent reductions and remove nine properties (across several cases and addresses) from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's rental property has code violations, tenants' rent is reduced and the withheld money is held in an escrow account until the problems are fixed. LAHD is now recommending that these properties be released from the program because they have met the requirements under Los Angeles Municipal Code Section 162.08. The item is requested for the City Council agenda on May 13, 2026.\n\nThe rationale is that the violations at each property have been corrected and verified. The document's example, the property at 4207 W. Hazel Kirk Dr. (Case No. 774952, owned by Gerald Tomsic and the Gerald A. Tomsic 1995 Trust), was opened in August 2022 with seven violations cited in electrical and plumbing/gas systems. LAHD's Code Enforcement Division independently confirmed the repairs, and the owner paid any outstanding LADWP water and electric charges. For each property, the council resolution requires that all orders be signed off by the enforcing agency and that no other outstanding orders remain. The other eight cases cover 2219 W. 15th St. (three cases), 1274 W. 37th St., 947 W. 81st St. (two cases), 429 E. 49th St., and 1815 S. Hauser Blvd.\n\nOnce approved, the rent reductions end and tenants' rent returns to its original level 30 days after notice is mailed. The escrow funds are then distributed in a set order: first to unpaid LAHD administrative fees, then to outstanding code enforcement fees and penalties, then to any unpaid rent registration fees and penalties if the property is under rent stabilization, with any remainder returned to the current landlord. The resolution also requires LAHD to conduct an expedited systematic inspection of the Hazel Kirk property and requires the owner to prepay for two additional annual inspections. For residents, the main impact is that tenants at these nine properties will see their full rent restored, while owners regain control of escrowed funds after covering outstanding fees, and the city confirms that the housing is back in compliance with safety standards.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11265,
+    "output_tokens": 735,
+    "cost_usd": 0.000747
+  }
+}

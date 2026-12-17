@@ -1,0 +1,15 @@
+{
+  "historyId": "d666e361-f544-4ca0-bf69-99e8f61c961e",
+  "council_file": "26-0005-S95",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove 15 cases covering 7 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord fails to maintain a rental building, reduces tenants' rent and places the withheld funds into an escrow account until the violations are fixed. LAHD says every listed property has now met the requirements of Los Angeles Municipal Code Section 162.08, so the program's penalties can be lifted. The item is expected to be heard on the City Council agenda on June 16, 2026.\n\nThe rationale is that the code violations that triggered each REAP case have been cleared. For each property, LAHD's Code Enforcement Division independently verified the repairs, and the owner has paid any outstanding water and electric charges to the Department of Water and Power. The report also notes that some cases were cleared because the units were vacant or owner-occupied rather than repaired in the usual sense, as with the North Hollywood property at 12012 W Hart St. The attached resolution for that property explicitly lists \"Violations Cleared due to Vacancy and/or Owner Occupancy\" as its status, with six initial violations (exiting, sanitation, maintenance, and plumbing/gas) and one unit in REAP out of four total units.\n\nKey details include the seven properties, spread across Los Angeles neighborhoods such as Avenue 50 in Highland Park, North Hollywood, Sylmar, Ascot Avenue, South Main Street, South Bronson Avenue, West Montana Avenue, North Hobart Boulevard, and North Brittania Street. Several cases share addresses: 2506 S. Bronson Ave. has three cases and 627 N. Brittania St. has four. Under each resolution, rents for tenants will return to their original levels 30 days after LAHD mails them notice, and any money left in each escrow account goes first to unpaid administrative fees, penalties, and rent registration fees, with the remainder returned to the owner. The owners must also prepay for two extra annual inspections beyond the standard program fee, and LAHD will conduct an expedited systematic inspection of each property.\n\nThe impact falls mainly on tenants and owners. Tenants in these units will see their rent restored to the full amount once the notice period ends, and the escrow process closes. Owners regain full control of their rent and receive any leftover escrow funds, but they must cover outstanding fees and pay for follow-up inspections. Residents of these buildings may want to confirm that the repairs are in place, since the report indicates the properties will be re-inspected.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11674,
+    "output_tokens": 870,
+    "cost_usd": 0.0008012000000000001
+  }
+}

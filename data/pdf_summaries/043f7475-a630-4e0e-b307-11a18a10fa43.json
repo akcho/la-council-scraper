@@ -1,0 +1,15 @@
+{
+  "historyId": "043f7475-a630-4e0e-b307-11a18a10fa43",
+  "council_file": "26-0005-S81",
+  "meeting_id": 18292,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-18-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated May 18, 2026, asks the City Council to terminate rent reductions and remove 15 residential properties from the Rent Escrow Account Program (REAP) at its May 27, 2026 meeting. REAP is a city enforcement tool under which landlords whose buildings have code violations must deposit rent into an escrow account, and tenants receive rent reductions until repairs are made. LAHD states that each of the listed properties has met the requirements of Los Angeles Municipal Code Section 162.08, which governs removal from the program.\n\nThe rationale is that the cited code violations at each property have been corrected. For example, the report's attached resolution for one property (12621 W. Debell St., Pacoima, Case No. 857738) notes that the violations, which included weatherproofing, electrical, and illegal construction issues, were opened in May 2025 and independently verified as corrected by LAHD's Code Enforcement Division. Other requirements include that all orders are signed off by enforcement agencies, that outstanding water and power charges to LADWP are paid, and that a contractor's advisory opinion confirms the work was completed. The program's purpose, as stated in the resolution, is to preserve safe and sanitary housing by encouraging landlord compliance.\n\nThe report covers 15 cases across Los Angeles neighborhoods, including North Hollywood, Pacoima, Westchester, Koreatown, South Los Angeles, and Watts-area addresses. Two cases (Nos. 663042 and 699057) involve the same property at 1273 E. 108th St. Upon removal, rent is restored to its original level 30 days after tenants receive notice. Escrow funds are applied first to unpaid administrative fees, penalties, and rent registration fees, and any remainder goes to the current landlord. Owners must also prepay for two additional annual inspections beyond the standard program fee, and LAHD will conduct an expedited systematic inspection of each property.\n\nFor tenants, the main effect is that rent reductions end and regular rent resumes, which may increase their monthly costs once the 30-day notice period passes. Tenants and the public benefit from confirmed repairs, while property owners recover escrowed funds minus the city's fees and penalties and take on additional inspection costs. Residents who want more detail on a specific address can review the individual case files through LAHD.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11671,
+    "output_tokens": 780,
+    "cost_usd": 0.00077855
+  }
+}

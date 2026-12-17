@@ -1,0 +1,15 @@
+{
+  "historyId": "7a496c2b-acf0-40f8-aee1-bae4e13ee602",
+  "council_file": "13-0641",
+  "meeting_id": 18335,
+  "original_filename": "Report from City Clerk 07_23_2013",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles City Clerk, dated July 23, 2013, documents the official results of a property owner ballot tabulation for the proposed establishment of the Fashion District Business Improvement District (BID), filed under council file 13-0641. Under Proposition 218 and state law, a BID can only be formed if property owners who would pay its assessments do not object in sufficient numbers. The Clerk's job here was to count those ballots and determine whether a majority protest exists. The conclusion is that it does not, so the City Council may move forward with authorizing the district.\n\nThe ballot results show strong support. Of the ballots counted, 181 (85.93%) were in favor and 70 (14.07%) opposed, with seven ballots excluded because they were unsigned. Because Proposition 218 weights votes by each property's assessment rather than counting heads, the Clerk compared dollar values: the supporting ballots carried a weighted value of $1,068,580.18, while the opposing ballots carried $174,968.53. No valid written protests were filed, and no speaker cards were received from the public. The attached spreadsheet lists each parcel, owner, assessment amount, and vote across roughly 1,167 property owners.\n\nThe practical impact falls on owners of commercial and business properties within the Fashion District area of downtown Los Angeles. If the Council approves the BID, these owners will pay an annual assessment that funds district services and improvements, such as cleaning, security, and promotion, which the assessment district is designed to provide. Supporters see this as a way to strengthen the area's retail and business environment. The small minority of opposing owners will still be bound by the district's formation, since the result is determined by weighted majority rather than unanimity.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 179170,
+    "output_tokens": 555,
+    "cost_usd": 0.04548625
+  }
+}

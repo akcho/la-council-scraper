@@ -1,0 +1,15 @@
+{
+  "historyId": "d24abbf7-ac5f-4a53-82e2-b0e89fc194c0",
+  "council_file": "22-0005-S134",
+  "meeting_id": 18292,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-18-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated May 18, 2026, asks the City Council to terminate rent reductions and remove 15 properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a landlord's rental property has serious code violations, requires tenants' rent to be reduced and paid into an escrow account until the violations are fixed. LAHD states that all 15 properties have met the requirements of Los Angeles Municipal Code Section 162.08 and are ready to be released from the program. The item is requested for the City Council agenda on May 27, 2026.\n\nThe underlying rationale is that the city's goal under REAP is to get housing brought into safe and sanitary condition, not to keep properties in the program indefinitely. Once LAHD's Code Enforcement Division confirms the violations are corrected, all outstanding orders are signed off, and any unpaid electric or water charges to the Los Angeles Department of Water and Power are settled, the property can be removed. The report includes a detailed example for one property, 1435 W. 53rd St. in the Los Angeles area (Case No. 907667, three units, 18 initial violations covering maintenance, electrical, plumbing/gas, and illegal construction). That case was opened in November 2025, and its violations have been corrected. The Coalition for Economic Survival also provided an advisory opinion on the completion of the work.\n\nUpon approval, the rent reductions would end, and rent would return to its original level 30 days after tenants receive written notice. The escrow funds would first pay any unpaid LAHD administrative fees, outstanding penalties, and rent registration fees owed, with any remaining balance returned to the current landlord. The affected properties are spread across many neighborhoods, including North Hollywood, Pacoima, Westwood, Los Angeles, and South Los Angeles, and the 15 cases involve owners and tenants at these addresses. For tenants, the practical result is that their rent returns to the pre-REAP amount after notice. For property owners, the result is that the escrow account closes and their properties are cleared of the program's restrictions, though the properties will also face an expedited inspection and must prepay for two additional annual inspections.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11687,
+    "output_tokens": 724,
+    "cost_usd": 0.00076535
+  }
+}

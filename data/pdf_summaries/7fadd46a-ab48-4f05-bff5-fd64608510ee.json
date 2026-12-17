@@ -1,0 +1,15 @@
+{
+  "historyId": "7fadd46a-ab48-4f05-bff5-fd64608510ee",
+  "council_file": "26-0005-S65",
+  "meeting_id": 18193,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-22-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 16 residential properties from the Rent Escrow Account Program (REAP), with the request calendared for the April 29, 2026 City Council agenda. Under REAP, when a property has serious code violations, tenants' rent is reduced and the withheld money is held in an escrow account until the landlord corrects the problems. LAHD reports that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the properties can exit the program.\n\nThe underlying purpose of REAP is to preserve the city's housing stock in safe and sanitary condition and to encourage landlords to maintain their buildings. Once LAHD's Code Enforcement Division has confirmed the repairs, the program's remaining steps are administrative: closing out the escrow accounts, restoring rents to their original levels 30 days after tenants are notified, and recording a certificate that terminates the REAP recording on each property. Before removal, the owner must also have resolved any outstanding Los Angeles Department of Water and Power charges and any open enforcement orders. The resolutions for each property also direct that escrow funds first pay unpaid administrative fees, outstanding code fees and penalties, and any rent registration fees, with any remaining balance returned to the current owner. Several properties face additional costs, including expedited systematic inspections and prepayment for two future annual inspections.\n\nThe listed properties span multiple neighborhoods, including North Hollywood (6742 N Beck Ave, which appears under two case numbers), Colony Circle, Holt Avenue, Leighton Avenue, West 88th Street, South Broadway, East 49th Street, East 43rd Place, East 25th Street, West 62nd Street, South Alsace Avenue, Pomeroy Avenue, East 1st Street, East Marengo Street, and Springvale Drive. For tenants in these buildings, the practical result is that their full rent will be restored after the required notice period, and the building will be subject to ongoing inspection. For owners, the action releases their escrowed funds, minus any fees owed. The item matters most to tenants, who need to know their rent is returning to the full amount, and to owners, who face inspection costs and fee deductions as conditions of exit.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11754,
+    "output_tokens": 769,
+    "cost_usd": 0.0007799500000000001
+  }
+}

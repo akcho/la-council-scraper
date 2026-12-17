@@ -1,0 +1,15 @@
+{
+  "historyId": "385db4ce-8906-43ca-84f2-4a57a74517e4",
+  "council_file": "26-0005-S83",
+  "meeting_id": 18292,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-18-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council, at its May 27, 2026 meeting, to end rent reductions and remove 15 residential cases from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's building has serious code violations, tenants pay reduced rent into an escrow account, which is held until the violations are fixed. LAHD is recommending that the Council terminate these rent reductions and close the associated escrow accounts for the listed properties, because each has met the requirements of Los Angeles Municipal Code Section 162.08 by correcting its violations.\n\nThe rationale is that REAP exists to push landlords to maintain safe, sanitary housing. Once a property's cited violations have been verified as corrected by LAHD's Code Enforcement Division, the program's purpose is fulfilled and the rent reductions and escrow holds can end. Before removal, the owners must also show that all orders affecting the units and common areas have been signed off, and that outstanding electric and water charges have been paid to the Department of Water and Power. The letter includes 15 case numbers and addresses spread across the city, such as North Hollywood, Pacoima, Westwood, South Los Angeles, and Watts. Cases 663042 and 699057 both concern 1273 E 108th St, and the attached resolution for Case 836740 (10706 W Ohio Ave, owned by Gaia Property Management LLC, five units, opened November 2024) lists violations including fire warning and protection equipment, sanitation, weatherproofing, electrical, and plumbing/gas.\n\nFor the affected tenants, the practical result is that rent returns to its original level 30 days after LAHD mails them a restoration notice. For the landlords, the escrowed funds are first applied to unpaid administrative fees, penalties, and rent registration fees, and any remaining balance is returned to the current owner. Each property also faces an expedited systematic inspection and must prepay for two additional annual inspections. Overall, the action closes out cases that have been resolved, restores normal rents for tenants in these buildings, and ensures owners cover the city's enforcement costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11696,
+    "output_tokens": 704,
+    "cost_usd": 0.0007608000000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "e2cb420c-769d-4570-9651-72a1e27e9677",
+  "council_file": "26-0607",
+  "meeting_id": 18322,
+  "original_filename": "Report from City Attorney dated 4-10-26",
+  "category": "staff_report",
+  "summary": "This City Attorney report, filed under council file 26-0607, asks the City Council to hold a closed session to discuss settlement of a pending lawsuit. Specifically, the City Attorney recommends that the Council meet with legal counsel in closed session under California Government Code Section 54956.9(d)(1), which permits closed-door discussions about pending litigation. The Council would discuss a recommendation for action by the Claims Board, the City body that handles claim settlements, but the report itself does not disclose a specific settlement amount or the terms being considered.\n\nThe underlying case is Maria Teresa De La Cruz, et al. v. City of Los Angeles, et al. (LASC Case No. 22STCV15976), which arises from a vehicle-versus-vehicle traffic collision on November 13, 2021, at State Street and the 10 Freeway exit ramp. The matter is tied to three claim numbers (C22-04531, C22-03374, and C22-04530), indicating the plaintiffs filed claims against the City before suing. The Board of Public Works, its General Manager, and several Risk Management and Financial staff are copied on the report, reflecting the departments that would be involved in any payout or policy decision.\n\nFor residents, the practical significance is that the City is evaluating whether to resolve this lawsuit financially rather than continue litigating it. Any eventual settlement would be paid from public funds, so the decision affects city finances and taxpayers. The individuals who were in the collision and their families are the parties most directly affected, since a settlement would end their case. Because the discussion occurs behind closed doors, the public will learn the outcome, including any dollar figure, only after the Council or Claims Board takes final action in an open session.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 555,
+    "cost_usd": 0.00030835000000000004
+  }
+}

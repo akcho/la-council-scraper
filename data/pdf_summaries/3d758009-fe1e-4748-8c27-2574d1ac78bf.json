@@ -1,0 +1,15 @@
+{
+  "historyId": "3d758009-fe1e-4748-8c27-2574d1ac78bf",
+  "council_file": "26-0499",
+  "meeting_id": 18292,
+  "original_filename": "Report from City Administrative Officer dated 4-07-26",
+  "category": "staff_report",
+  "summary": "This City Administrative Officer report recommends that the City Council, subject to the Mayor's approval, allocate $78,000 from the Innovation Fund to the Los Angeles Fire Department (LAFD) for a pilot project called the Medical Records Request Tracking System (MRRTS). The funds would establish a new appropriation account within the Innovation Fund, transfer the money to LAFD's contractual services account, and direct LAFD to track the spending separately, report back to the Innovation and Performance Commission (IPC) on results and lessons learned, and flag any changes in project scope. The Innovation and Performance Commission had already reviewed and approved the proposal.\n\nThe rationale centers on the LAFD Emergency Medical Services Records Unit, which processes more than 10,000 requests a year for patient medical records under HIPAA and California's Confidentiality of Medical Information Act. The unit relies on an outdated system built over a decade ago whose source code is no longer available, limiting repairs and updates, and lacking modern encryption that raises cybersecurity risks. Staff currently spend roughly 10 to 30 minutes per request on manual intake and data entry, and most requests arrive by mail, fax, email, or in person. The proposed portal would let patients, attorneys, law enforcement, and other requesters submit requests, upload documents, pay fees through the City's payment system, and receive records, including 9-1-1 audio, in an encrypted environment.\n\nKey figures include the $78,000 total, with about $48,000 for application development and $30,000 for ongoing maintenance, operations, and software-as-a-service costs. The funds come from the $596,728.96 remaining in the 2025-26 Innovation Fund balance. The IPC has requested a progress update within four months of receiving the money. The project is described as a one-year pilot.\n\nThe main beneficiaries would be requesters seeking medical records, who would gain a single online channel with faster turnaround, and the City, which expects reduced staff workload, fewer complaints, better HIPAA compliance, and possibly higher subpoena fee revenue. Internal stakeholders include the EMS Bureau, Metropolitan Fire Communications, Accounting, Risk Management, and the City Attorney's Office, which would share real-time task tracking through the system. Success will be measured by processing time, staff workload, and customer complaint levels.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9390,
+    "output_tokens": 774,
+    "cost_usd": 0.000663
+  }
+}

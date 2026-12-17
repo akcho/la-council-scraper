@@ -1,0 +1,15 @@
+{
+  "historyId": "60f153a2-19fe-418d-a159-760c3d640539",
+  "council_file": "26-0005-S101",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove 15 rental properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's building has code violations, the tenants' rent is reduced and the withheld money is held in an escrow account until the problems are fixed. LAHD says all 15 properties have now met the requirements in Los Angeles Municipal Code Section 162.08, so the program's protections can end. The matter is expected to be heard at the City Council meeting on June 16, 2026.\n\nThe rationale is that REAP exists to push landlords to maintain and repair housing that is safe and sanitary. Once the cited violations are corrected, verified by LAHD's Code Enforcement Division, and any outstanding utility charges are paid to LADWP, the program's purpose is served and the properties can exit it. The report also notes that a contractor, Inquilinos Unidos, provided an advisory opinion on whether the work was completed. For each property, the council would also release escrow funds in a set order: unpaid administrative fees, outstanding penalties and fees under city code, and any unpaid rent registration fees and penalties for rent-stabilized units. Any remaining money goes back to the current landlord. Tenants' rent would return to its original level 30 days after they receive notice.\n\nThe 15 cases cover 10 addresses across Los Angeles, including Hollywood, North Hollywood, Sylmar, Boyle Heights-area and South Los Angeles neighborhoods, and Westwood-adjacent Montana Avenue. Four cases involve the same building at 627 N Brittania St, and two involve 2506 S Bronson Ave. The attached sample property profile for 963 N Hobart Blvd (Case 914648, 16 units, 17 initial violations including fire warning devices, sanitation, plumbing/gas, and heating/ventilation) shows the typical pattern: violations were cited in 2025 and later corrected. The council would also direct LAHD to conduct expedited systematic inspections of these properties and require owners to prepay for two additional annual inspections beyond the standard fee.\n\nFor tenants, the main effect is that their rent will go back to its original amount after the notice period, and the escrow money they helped set aside will be used to cover owed fees before any remainder returns to the landlord. For landlords, the properties exit REAP but face fee recovery and increased inspection requirements going forward. For the city, the action closes out cases where repairs are complete while keeping ongoing oversight in place.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11729,
+    "output_tokens": 852,
+    "cost_usd": 0.00079945
+  }
+}

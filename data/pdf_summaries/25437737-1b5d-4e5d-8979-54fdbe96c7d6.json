@@ -1,0 +1,15 @@
+{
+  "historyId": "25437737-1b5d-4e5d-8979-54fdbe96c7d6",
+  "council_file": "26-0005-S70",
+  "meeting_id": 18193,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-22-26",
+  "category": "staff_report",
+  "summary": "**What is being proposed?** The Los Angeles Housing Department (LAHD) is asking the City Council to remove 16 properties (across 15 distinct addresses, with two cases at one address) from the Rent Escrow Account Program (REAP). Removal means terminating the rent reductions currently imposed on these properties and closing their escrow accounts. LAHD has requested that the item be calendared for the City Council agenda on April 29, 2026. The letter also includes a template resolution for the properties, one of which (1867 S Alsace Ave) is detailed in a separate recommendation memo to Council Member Heather Hutt's office.\n\n**Why?** REAP, established by Ordinance 173810, is a code enforcement tool. When a landlord fails to correct housing code violations, the City can place the property into the program, requiring rent to be reduced and paid into an escrow account until repairs are made. LAHD states that all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected and verified by LAHD's Code Enforcement Division. The purpose of the program is to preserve the City's housing stock in safe, sanitary condition and to encourage landlord compliance with maintenance obligations.\n\n**Key details:** The properties are located across multiple neighborhoods, including North Hollywood (6742 N Beck Ave), Mid-City and South LA (e.g., 912 S Holt Ave, 10420 S Broadway, 512 W 62nd St), and East LA and Boyle Heights (e.g., 2201 E 1st St, 741 E 25th St). Before removal, each property must have paid any outstanding Department of Water and Power charges, and all orders from enforcement agencies must be signed off. On removal, rents return to their original levels 30 days after tenants are notified, the REAP recording is terminated with the County Recorder, and escrow funds are applied first to unpaid LAHD administrative fees and penalties, then to any unpaid rent registration fees, with the remainder returned to the current owner. For the 1867 S Alsace Ave example, the case was opened November 20, 2025, covered four units, and involved maintenance violations that have since been corrected.\n\n**Impact:** For tenants in these buildings, removal means their rent returns to its pre-REAP level, and the buildings are no longer under the escrow arrangement. For property owners, it means the rent reduction ends and any remaining escrow balance, after fees and penalties, is returned to them. Some removed properties will also undergo expedited systematic inspections, and owners must prepay fees for two additional annual inspections, which ensures continued oversight of properties that had serious code problems.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11705,
+    "output_tokens": 881,
+    "cost_usd": 0.0008055
+  }
+}

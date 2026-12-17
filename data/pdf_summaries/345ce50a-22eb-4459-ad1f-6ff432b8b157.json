@@ -1,0 +1,15 @@
+{
+  "historyId": "345ce50a-22eb-4459-ad1f-6ff432b8b157",
+  "council_file": "26-0005-S94",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove seven properties (covering 15 REAP case numbers) from the Rent Escrow Account Program (REAP). LAHD asks that these items be placed on the City Council agenda for June 16, 2026. The report states that all listed properties have met the requirements of Los Angeles Municipal Code Section 162.08, which governs the program.\n\nREAP is a tool the City uses to enforce habitability standards. When a landlord fails to correct code violations, tenants' rent can be reduced and paid into an escrow account, which encourages landlords to make repairs. Once violations are corrected and the property owner has settled outstanding utility charges with the Los Angeles Department of Water and Power, the property can be removed from the program. Removal restores the original rent (30 days after tenants receive notice), closes the escrow account, and pays administrative fees, penalties, and any outstanding rent registration fees from escrow funds. Any remaining money goes back to the current landlord. The owner must also prepay for two additional annual inspections.\n\nKey details include the specific case numbers and addresses, such as Case No. 883817 at 923 N Avenue 50 in Los Angeles (a four-unit building, with violations in maintenance and plumbing/gas that LAHD's Code Enforcement Division confirmed were corrected). Several cases concern the same addresses: 2506 S Bronson Ave has three cases, and 627 N Brittania St has four. The report also includes a memo to Council Member Eunisses Hernandez's office and a draft resolution for each property.\n\nFor tenants at these properties, the main effect is that their rent will return to the pre-reduction level, and the code violations affecting their units are documented as corrected. For property owners, the action closes out escrow accounts and requires payment of fees and penalties, plus prepaid inspections going forward. For the City, it finalizes cases where repairs have been completed and frees the escrow funds for their designated purposes.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11676,
+    "output_tokens": 673,
+    "cost_usd": 0.0007520500000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "9a08fd5b-870b-4128-9260-8922a246ef90",
+  "council_file": "26-0005-S90",
+  "meeting_id": 18292,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-18-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated May 18, 2026, asks the City Council to terminate rent reductions and remove 15 residential cases from the Rent Escrow Account Program (REAP) at its May 27, 2026 meeting. REAP is a City program in which rent is reduced and paid into an escrow account when a landlord fails to correct serious housing code violations. LAHD states that each of the listed properties has met the requirements of Los Angeles Municipal Code Section 162.08 for release, meaning the violations have been corrected and the owners have settled outstanding obligations. The request is framed as a routine calendaring item, and the report asks the Council to act as soon as possible.\n\nThe underlying rationale is the City's goal of keeping its housing stock safe and sanitary by pressuring landlords to maintain their buildings. REAP is designed to encourage compliance, and once repairs are verified and fees are paid, the program's purpose is fulfilled, so the rent reductions and escrow accounts can be closed. The attached resolutions show the conditions LAHD must confirm before release: all code enforcement orders signed off, no outstanding orders, and any unpaid Department of Water and Power charges settled. The resolutions also direct that escrow funds first pay outstanding administrative fees, code enforcement fees and penalties, and any unpaid rent registration fees, with any remaining balance returned to the current owner.\n\nThe cases span many neighborhoods, including North Hollywood, Pacoima, Westchester-area Los Angeles, Koreatown-adjacent addresses, South Los Angeles, and Watts-area properties. The attachments show the 1554 E 105th Street case as a representative example: a two-unit property opened in May 2025 with 30 initial violations covering fire warning devices, sanitation, weatherproofing, electrical, plumbing and gas, and heating/ventilation, now marked as corrected. Two cases, 663042 and 699057, involve the same address at 1273 E 108th Street. Each release also requires the owner to prepay LAHD for two extra annual inspections, and the Controller may draw on the Code Enforcement Trust Fund to cover REAP escrow liabilities if needed.\n\nFor tenants, the main effect is that rent will return to its original level 30 days after LAHD mails restoration notices, ending the reduced-rent period. For owners, release means the escrow balance is reduced by fees and any remainder is returned, but they will face follow-up inspections and prepayment requirements. For the City, the action closes out cases that have been resolved, while the Council's approval is required before the properties can be formally removed from the program.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11650,
+    "output_tokens": 870,
+    "cost_usd": 0.0008
+  }
+}

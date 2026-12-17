@@ -1,0 +1,15 @@
+{
+  "historyId": "22fbe558-dacd-440c-a7d8-4ad67248c3ae",
+  "council_file": "14-0005-S444",
+  "meeting_id": 18193,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-22-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 16 properties from the Rent Escrow Account Program (REAP), a program that holds tenants' rent in escrow when landlords fail to maintain buildings. LAHD says all 16 properties have met the requirements of Los Angeles Municipal Code Section 162.08 and has requested that these cases be placed on the April 29, 2026 City Council agenda. The attached resolution focuses on one property, 2979 E. Marengo St. in the Atwater Village/Glassell Park area (Case No. 826315, owned by PHEEPS LLP, 71 units), as an example of the standard approval package.\n\nThe rationale is that REAP is meant to push landlords to repair code violations, and once violations are corrected and outstanding utility charges are paid, the program's purpose has been met. For the Marengo property, LAHD's Code Enforcement Division confirmed that 13 cited violations, including structural hazards, fire safety equipment, sanitation, electrical, plumbing/gas, and heating/ventilation problems, were corrected after the case opened in July 2025. The contractor Strategic Actions for a Just Economy also provided an advisory opinion on the completed work, and LADWP charges were settled.\n\nIf approved, the rent reductions end, and tenants' rent is restored to its original level 30 days after notice is mailed. The escrow account is closed, and funds are applied first to unpaid LAHD administrative fees, then to other outstanding fees, penalties, and any unpaid rent registration fees, with any remainder returned to the current landlord. The owner must also pay in advance for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of the building. For tenants, this means their rent returns to the pre-REAP level and the building is expected to be safer and better maintained, while owners regain normal rent collection once their obligations are settled.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11779,
+    "output_tokens": 640,
+    "cost_usd": 0.0007489500000000001
+  }
+}

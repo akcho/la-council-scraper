@@ -1,0 +1,15 @@
+{
+  "historyId": "5a2c971d-8247-4dc8-b825-a0d55b0ebdec",
+  "council_file": "26-0194",
+  "meeting_id": 18322,
+  "original_filename": "Report from Department of Fire and Police Pensions dated 2-13-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Fire and Police Pensions (LAFPP) Board of Commissioners is asking the City Council to approve a set of amendments to the Los Angeles Administrative Code (LAAC) that govern how elections are run for the Board's elected Employee Members and Retired Members. The Board also asks the City Attorney to draft an ordinance implementing these changes. The amendments are largely administrative, standardizing language and formatting, but include several substantive updates to election timing, voting procedures, and roster certification.\n\nThe rationale is practical. The current election rules, last comprehensively revised in 2017, did not anticipate the disruption of the COVID-19 pandemic, which forced rapid shifts to virtual participation. The City's new payroll system also creates an opportunity to simplify the process of certifying eligible voters, which currently requires multiple departments to certify rosters using their own payroll systems. LAFPP developed the changes with its partner agencies, including the City Clerk's Election Division and the Personnel Department.\n\nKey substantive changes include moving the regular election deadline from May 31 to April 30 to leave time for a runoff before the new Board member takes office on July 1; extending or removing certain 30-, 60-, and 90-day procedural windows for special and recall elections; adding a three-day grace period for mail-in ballots postmarked by Election Day; codifying remote options such as virtual ballot-count observation and alternative methods for submitting candidate Notice of Intent forms; and designating LAFPP as the primary certifier of election rosters for both employee and retired elections, with the Personnel Department involved only as needed.\n\nThese changes primarily affect LAFPP staff, the City Clerk's Election Division, and the General Services Department, which handle election logistics. They also affect the roughly two groups of eligible voters: active sworn Fire and Police Department employees and retired members of those departments who vote for their respective Board representatives. For these voters, the changes mainly mean more flexible voting and observation options and a slightly longer window for mail ballots to arrive, while the core election structure remains intact.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 102735,
+    "output_tokens": 681,
+    "cost_usd": 0.026535
+  }
+}

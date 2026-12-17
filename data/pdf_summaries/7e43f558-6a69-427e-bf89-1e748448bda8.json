@@ -1,0 +1,15 @@
+{
+  "historyId": "7e43f558-6a69-427e-bf89-1e748448bda8",
+  "council_file": "26-0005-S93",
+  "meeting_id": 18364,
+  "original_filename": "Report from Los Angeles Housing Department (711223) dated 6-04-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated June 4, 2026, asks the City Council to terminate rent reductions and remove properties from the Rent Escrow Account Program (REAP). The specific item summarized here concerns Case No. 711223 at 2506 S. Bronson Avenue, Los Angeles, CA 90018 (APN 5059-005-027). LAHD's broader letter lists fifteen REAP cases across multiple properties for the June 16, 2026 City Council agenda, but the attached property-specific recommendation focuses on this one building. The property is owned by Amir E. Davidi and contains two units, only one of which was placed in REAP.\n\nThe rationale is that REAP is a tool the City uses to pressure landlords to repair code violations. When a property is placed in REAP, tenants' rent is reduced and the withheld money goes into an escrow account until the problems are fixed. In this case, the case was opened on February 17, 2021, after two violations for illegal construction were cited by LAHD's Code Enforcement Division. LAHD has since independently confirmed the violations are cleared, and the violations were resolved in part through vacancy and/or owner occupancy. The owner has also paid any outstanding Department of Water and Power charges. Because the conditions required by the Los Angeles Municipal Code (Section 162.08) have been met, LAHD is recommending removal.\n\nIf the Council approves, rent for the affected tenants would return to its original level 30 days after LAHD mails them a restoration notice. The escrow account would be closed, with funds first applied to any unpaid administrative fees, code penalties, and rent registration fees. Any remaining money would be returned to the owner. The owner must also prepay for two additional annual inspections beyond the standard initial inspection and re-inspection, and LAHD will conduct an expedited systematic inspection of the property. Tenants of the one REAP-affected unit would see their rent restored, while the owner regains the escrow balance minus fees, and the property remains subject to ongoing city monitoring.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11648,
+    "output_tokens": 675,
+    "cost_usd": 0.00075115
+  }
+}

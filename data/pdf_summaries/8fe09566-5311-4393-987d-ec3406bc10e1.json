@@ -1,0 +1,15 @@
+{
+  "historyId": "8fe09566-5311-4393-987d-ec3406bc10e1",
+  "council_file": "26-0499",
+  "meeting_id": 18099,
+  "original_filename": "Report from City Administrative Officer dated 4-07-26",
+  "category": "staff_report",
+  "summary": "This City Administrative Officer report recommends that the City Council, with the Mayor's approval, allocate $78,000 from the city's Innovation Fund to the Los Angeles Fire Department (LAFD) for a pilot project called the Medical Records Request Tracking System (MRRTS). The funds would establish a new appropriation account within the Innovation Fund, transfer the money to the LAFD's contractual services budget, and direct the LAFD to track spending separately, report back to the Innovation and Performance Commission (IPC) on results and any scope changes, and acknowledge the Commission in public materials.\n\nThe rationale centers on the LAFD Emergency Medical Services Records Unit, which processes more than 10,000 annual requests for protected health information while complying with HIPAA and California's Confidentiality of Medical Information Act. The unit relies on a records system developed over a decade ago, for which source code is no longer available, that lacks modern encryption and is vulnerable to cybersecurity threats. Requests still largely arrive by mail, fax, email, or in person, and staff spend roughly 10 to 30 minutes per request on manual intake and data entry. The MRRTS would be a secure, public-facing digital portal where requestors can submit requests, upload documents, pay fees through a City payment system, and receive records, including medical documents and 9-1-1 audio files. It would also support internal coordination among the EMS Bureau, Metropolitan Fire Communications, Accounting, Risk Management, and the City Attorney's Office.\n\nBudget details show $48,000 for application development and $30,000 for ongoing maintenance, operations, and software-as-a-service costs, funding a one-year investment. The $78,000 comes from the remaining $596,728.96 Innovation Fund balance for fiscal year 2025-26, and the IPC has requested a progress update within four months of receiving funds. Success would be measured by reduced processing times, staff workload, and complaints. The project is expected to benefit patients and other requestors such as attorneys and law enforcement through faster, more transparent access to records, benefit LAFD staff through reduced manual work, and reduce the City's exposure to data breach and HIPAA liability. It may also increase revenue from civil subpoena fees.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9390,
+    "output_tokens": 737,
+    "cost_usd": 0.00065375
+  }
+}

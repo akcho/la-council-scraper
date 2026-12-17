@@ -1,0 +1,15 @@
+{
+  "historyId": "9e8a30b0-fd14-4b20-bdc8-e3545759f0b9",
+  "council_file": "26-0005-S82",
+  "meeting_id": 18292,
+  "original_filename": "Report from Los Angeles Housing Department dated 5-18-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated May 18, 2026, asks the City Council to terminate rent reductions and remove 15 properties from the Rent Escrow Account Program (REAP). REAP is a program in which, when a rental property has serious code violations, tenants' rent is reduced and the withheld money is placed into an escrow account until the violations are fixed. LAHD states that all 15 properties have met the requirements of the Los Angeles Municipal Code Section 162.08 and requests that the items be placed on the City Council agenda for May 27, 2026.\n\nThe underlying rationale is that the code violations at these properties have been corrected, so the program's purpose has been served. The city's goal under REAP is to preserve safe and sanitary housing and encourage landlord compliance with maintenance and repair obligations. Once LAHD's Code Enforcement Division confirms the repairs, the properties can exit the program. Before removal, owners must also settle outstanding Department of Water and Power charges and any administrative fees or penalties owed to the city. The report notes that for at least one property, a contractor, Strategic Actions for a Just Economy, provided an advisory opinion on the completed work.\n\nThe report lists 15 cases with case numbers, addresses, and Assessor Parcel Numbers spread across Council Districts in North Hollywood, Pacoima, Los Angeles, and surrounding neighborhoods. Two entries (cases 663042 and 699057) concern the same address, 1273 E 108th St. An attached sample resolution for Case 883555 (5136 N Willow Crest Ave, owned by Alan L. Eskot, a two-unit property with violations in plumbing and gas) shows the mechanics: rent is restored to its original level 30 days after tenants receive notice, the REAP recording is terminated, and escrow funds are first applied to unpaid fees and penalties, with any remainder returned to the owner. LAHD also requires an expedited systematic inspection of that property and prepayment of fees for two additional annual inspections.\n\nFor tenants in these buildings, the change means their rent will return to the pre-reduction amount, typically after a 30-day notice period. For owners, it means the escrow funds are released minus any city charges, and they take on added inspection costs. For the public, the report signals that the code violations have been addressed at these 15 properties, though the added inspection requirements suggest the city will continue monitoring the properties to prevent repeat problems.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 11645,
+    "output_tokens": 809,
+    "cost_usd": 0.0007845
+  }
+}

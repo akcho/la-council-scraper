@@ -1,0 +1,15 @@
+{
+  "historyId": "b7ec3905-b277-4eae-94d9-54788e827872",
+  "council_file": "24-1222",
+  "meeting_id": 18364,
+  "original_filename": "Report from Department of Transportation dated 2-19-26",
+  "category": "staff_report",
+  "summary": "This LADOT report to the City Council, responding to Council File 24-1222, recommends that the Council simply \"note and file\" it, meaning no new policy is being adopted. The report describes how LADOT is handling traffic signal timing to help Metro light rail (LRT) and bus rapid transit (BRT) vehicles move faster through intersections. It covers three tools: \"dwell recall,\" which automatically gives transit vehicles a green-light \"proceed\" signal whenever the parallel street is green, even without a detector call; transit signal priority (TSP), which lets vehicles communicate with signals to extend greens or shorten reds; and preemption, which interrupts normal signal cycles, either fully (with gates and active devices) or in a limited form that doesn't require gates. The report states that the goal is to reduce transit delay and end-to-end travel times as much as possible.\n\nThe rationale stems from a October 2024 Council directive asking LADOT, with Metro, to establish dwell recall guidelines and a citywide plan for these signal tools. The report stresses that no single solution fits every intersection, since each location's geometry, phasing, and timing must be assessed individually. Dwell recall is generally low-risk but unsuitable where phasing is opposed or where unusual geometry exists. LADOT has already installed dwell recall at nearly all street-running LRT and BRT intersections on the A, E, K, and G lines, excluding sites that are technically infeasible, already fully preempted, or where Metro found it ineffective. A pilot on the A Line along Marmion Way, however, produced negative results: Metro reported that trains there began stopping at signals they previously cleared. Metro's November 2025 letter also notes that dwell recall was useful as a stopgap during wire thefts that disabled track loops, but that it should not be applied uniformly.\n\nKey details include a new GPS-based, cloud TSP system Metro is developing with LADOT, expected to operate at 280 traffic signals by the end of 2026, with possible expansion to more corridors and local bus lines. Metro is also in late-stage design for full preemption and gates on the eastern G Line, and LADOT and Metro are testing limited preemption hardware. The report states there is no General Fund impact. The primary beneficiaries are transit riders on Metro's LRT and BRT lines, who would see faster and more reliable trips, while general traffic, cyclists, and pedestrians could face some added delay, particularly where full preemption is used on busier crossings.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 19674,
+    "output_tokens": 811,
+    "cost_usd": 0.0011864500000000001
+  }
+}
