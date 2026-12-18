@@ -37,11 +37,27 @@ Rules:
 - Pick the single decision that matters most to residents. Mention a second only if it is just as big and the line still fits. Never list three.
 - Plain words. Do not use these acronyms: LAHSA, ULA, CAO, CLA, RSO, HACLA, LAHD, or council district numbers. Describe them instead, for example "the region's homelessness agency" (LAHSA), "the mansion tax" (Measure ULA, a tax on sales of properties over about $5 million), "rent-controlled apartments" (RSO). LA, LAPD and LAFD are fine.
 - Leave out vote counts unless the item failed or the vote was close (three or more no votes).
+- Say what THIS body did (voted, approved, asked for a report, sent back). Don't credit it with actions taken by other agencies or departments that it only discussed.
 - Use only facts in the summary below. No opinions, no hype, no em dashes.
 
 Reply with the headline only.
 
 Meeting: {body}, {date}
+
+Summary:
+{summary}"""
+
+
+CHECK_PROMPT = """Check this one-line headline for a {body} meeting against the meeting summary.
+
+Headline: {headline}
+
+It must pass both tests:
+1. Every fact in it is stated in the summary.
+2. Each action it describes was taken by the {body} itself at this meeting (a vote, approval, request for a report, referral), not by another agency, department or official that the meeting only discussed.
+
+If it passes, reply with exactly: OK
+If it fails, reply with a corrected headline only, following the same style: {max_words} words or fewer, starting with a past-tense verb, no acronyms other than LA, LAPD and LAFD.
 
 Summary:
 {summary}"""
@@ -107,6 +123,20 @@ def make_headline(client, meeting_id, data):
             break
         messages += [{"role": "assistant", "content": headline},
                      {"role": "user", "content": "Rewrite it: " + "; ".join(issues) + ". Reply with the headline only."}]
+
+    # Second pass: fact and attribution check against the summary
+    response = client.messages.create(
+        model=MODEL,
+        max_tokens=200,
+        thinking={"type": "disabled"},
+        output_config={"effort": "low"},
+        messages=[{"role": "user", "content": CHECK_PROMPT.format(
+            body=body, headline=headline, max_words=MAX_WORDS, summary=summary[:12000])}],
+    )
+    verdict = clean("".join(b.text for b in response.content if b.type == "text"))
+    if verdict.rstrip(".").upper() != "OK" and verdict and not problems(verdict):
+        print(f"  ↪️  corrected: {headline}")
+        headline = verdict
     return headline
 
 
