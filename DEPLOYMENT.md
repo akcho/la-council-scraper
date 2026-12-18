@@ -95,6 +95,8 @@ Then regenerate the site with `python generate_site.py`.
    meetings get summaries but no agenda items or council file links
 2. Downloads YouTube captions and writes a summary for each new City Council /
    Housing and Homelessness Committee meeting
+   Each new summary also gets a one-line home page headline from
+   `generate_headlines.py` (Claude Opus, with a fact-check pass)
 3. Summarizes high-value PDF attachments (staff reports, findings, appeals,
    conditions) with Claude Haiku 5.5 through the Message Batches API: it saves the
    summaries from batches submitted on earlier runs, then submits up to 1,000 new

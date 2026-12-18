@@ -496,8 +496,9 @@ def generate_index_page(meetings_data):
             continue
         body = "City Council" if meeting.get('committee_id') == 1 else meeting['committee_name']
         meeting['link_text'] = f"{body}, {d:%B} {d.day}"
+        # One-line headline (generate_headlines.py); first sentence as fallback
         blurb = summary.get('newsletter_blurb') or first_paragraph(summary.get('summary'))
-        meeting['sentence'] = first_sentence(blurb)
+        meeting['sentence'] = (summary.get('headline') or '').strip() or first_sentence(blurb)
         updated = updated or d
         label = f"{d:%B %Y}"
         if not months or months[-1]['label'] != label:

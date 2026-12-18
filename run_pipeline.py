@@ -290,6 +290,10 @@ def main():
             backfill_failed.append(f"backfill step: {e}")
 
     # Step 4: PDF summaries for high-value attachments (needs council file data)
+    # One-line home page headlines for meetings that don't have one yet
+    run_command("python generate_headlines.py", "Step 3/6: Writing home page headlines",
+                allow_fail=True)
+
     run_command("python aggregate_council_files.py", "Step 4/6: Aggregating council files")
     pdf_ok = True
     if args.pdf_limit > 0:
