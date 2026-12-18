@@ -494,16 +494,25 @@ def generate_index_page(meetings_data):
             d = datetime.strptime(meeting['date'], "%B %d, %Y")
         except (ValueError, TypeError):
             continue
-        body = "City Council" if meeting.get('committee_id') == 1 else meeting['committee_name']
-        meeting['link_text'] = f"{body}, {d:%B} {d.day}"
+        # Committee meetings get a label; City Council is the default
+        meeting['label'] = None if meeting.get('committee_id') == 1 else meeting['committee_name']
         # One-line headline (generate_headlines.py); first sentence as fallback
         blurb = summary.get('newsletter_blurb') or first_paragraph(summary.get('summary'))
         meeting['sentence'] = (summary.get('headline') or '').strip() or first_sentence(blurb)
         updated = updated or d
         label = f"{d:%B %Y}"
         if not months or months[-1]['label'] != label:
-            months.append({'label': label, 'meetings': []})
-        months[-1]['meetings'].append(meeting)
+            months.append({'label': label, 'days': []})
+        days = months[-1]['days']
+        day_label = f"{d:%B} {d.day}"
+        if not days or days[-1]['label'] != day_label:
+            days.append({'label': day_label, 'iso': f"{d:%Y-%m-%d}", 'meetings': []})
+        days[-1]['meetings'].append(meeting)
+
+    # Within a day, the full Council comes before committees
+    for month in months:
+        for day in month['days']:
+            day['meetings'].sort(key=lambda m: m['label'] is not None)
 
     return render_page('index.html', Path("site") / "index.html", months=months,
                        updated=f"{updated:%B} {updated.day}, {updated.year}" if updated else None,
