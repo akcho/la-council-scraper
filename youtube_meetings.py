@@ -51,6 +51,15 @@ TITLE_RE = re.compile(
 )
 
 RECENT_MEETINGS_FILE = Path("recent_meetings.json")
+# Problems for run_pipeline.py to report (and fail the run on)
+ALERTS_FILE = Path("pipeline_alerts.txt")
+
+# Videos that look like a target meeting but whose title we can't parse
+WATCH_WORDS = re.compile(r"city council|housing|homeless", re.I)
+# Other-language and sign-language versions are posted separately; ignore them
+OTHER_VERSIONS = re.compile(
+    r"spanish|español|korean|chinese|mandarin|cantonese|armenian|tagalog|vietnamese|"
+    r"japanese|russian|farsi|persian|thai|khmer|\bsap\b|\basl\b|sign language", re.I)
 AGENDAS_DIR = Path("data/agendas")
 
 
@@ -149,6 +158,46 @@ def find_meetings(videos):
     return meetings
 
 
+def title_date(title):
+    """Any meeting date in a title: 'Dec 15, 2026', 'December 15, 2026' or '12/15/26'."""
+    m = re.search(r"([A-Z][a-z]+)\.? (\d{1,2}), (\d{4})", title)
+    if m:
+        for fmt in ("%b %d %Y", "%B %d %Y"):
+            try:
+                return datetime.strptime(f"{m[1].replace('Sept', 'Sep')} {m[2]} {m[3]}", fmt)
+            except ValueError:
+                pass
+    m = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})\b", title)
+    if m:
+        year = int(m[3]) + (2000 if len(m[3]) == 2 and int(m[3]) < 70 else 1900 if len(m[3]) == 2 else 0)
+        try:
+            return datetime(year, int(m[1]), int(m[2]))
+        except ValueError:
+            pass
+    return None
+
+
+def unrecognized(videos):
+    """Recent council/housing/homelessness videos that parse_title doesn't match.
+
+    These mean the Clerk changed its title format or added a meeting type,
+    and the site would silently stop picking up meetings.
+    """
+    missed = []
+    for vid, title in videos:
+        if not WATCH_WORDS.search(title) or OTHER_VERSIONS.search(title) or parse_title(title):
+            continue
+        date = title_date(title)
+        if date and date >= START_DATE:
+            missed.append(f"{title} (https://youtube.com/watch?v={vid})")
+    return missed
+
+
+def add_alert(message):
+    with ALERTS_FILE.open("a") as f:
+        f.write(message.strip() + "\n\n")  # blank line separates alerts
+
+
 def write_agenda(meeting):
     """Agenda file with no items, so the site lists the meeting."""
     path = AGENDAS_DIR / f"agenda_{meeting['id']}.json"
@@ -190,6 +239,16 @@ def main():
 
     videos = list_channel_videos(args.limit)
     print(f"Scanned {len(videos)} channel video(s)")
+    if not videos:
+        add_alert("Couldn't list the City Clerk's YouTube channel, so no new meetings were found.")
+    missed = unrecognized(videos)
+    if missed:
+        print(f"⚠️  {len(missed)} meeting video(s) with a title format the pipeline doesn't recognize:")
+        for t in missed:
+            print(f"  - {t}")
+        add_alert("The City Clerk's YouTube channel has meeting videos the pipeline doesn't recognize "
+                  "(new title format or meeting type), so they aren't on the site:\n"
+                  + "\n".join(f"  - {t}" for t in missed))
     meetings = find_meetings(videos)
     print(f"Found {len(meetings)} target meeting(s) since {START_DATE:%b %d, %Y}:")
     for m in meetings:

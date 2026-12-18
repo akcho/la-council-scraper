@@ -16,9 +16,14 @@ on:
         description: 'Max older meetings from this year to summarize (0 = skip)'
         required: false
         default: '15'
+      test_alert:
+        description: 'Raise a test alert to check that the alert issue and email work'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
+  issues: write   # open/close the "pipeline alert" issue
 
 # Never let two runs push at the same time
 concurrency:
@@ -65,6 +70,7 @@ jobs:
           YT_PROXY: ${{ secrets.YT_PROXY }}
           PDF_LIMIT: ${{ github.event.inputs.pdf_limit || '1000' }}
           BACKFILL_LIMIT: ${{ github.event.inputs.backfill_limit || '15' }}
+          TEST_ALERT: ${{ github.event.inputs.test_alert || 'false' }}
         run: python run_pipeline.py --no-deploy
 
       - name: Commit data
@@ -87,5 +93,37 @@ jobs:
       - name: Fail if pipeline reported failures
         if: steps.pipeline.outcome == 'failure'
         run: |
-          echo "::error::Pipeline reported failures (overdue meetings or PDF step). See the 'Run pipeline' step and the job summary."
+          echo "::error::Pipeline reported failures (overdue meetings, PDF step or alerts). See the job summary."
           exit 1
+
+      # Alerts: a failed run opens (or updates) one GitHub issue, which emails
+      # the repo owner; the next successful run closes it.
+      - name: Open alert issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          {
+            echo "@${{ github.repository_owner }} the daily Council Reader update failed on $(date -u '+%B %-d, %Y')."
+            echo
+            echo "Run: ${RUN_URL}"
+            echo
+            [ -f pipeline_report.md ] && cat pipeline_report.md || echo "The pipeline didn't finish; see the run log."
+          } > alert.md
+          gh label create pipeline-alert --color d73a4a --description "Daily update failed" 2>/dev/null || true
+          ISSUE=$(gh issue list --label pipeline-alert --state open --json number --jq '.[0].number')
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body-file alert.md
+          else
+            gh issue create --title "Daily update failed" --label pipeline-alert --body-file alert.md
+          fi
+
+      - name: Close alert issue after a good run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for ISSUE in $(gh issue list --label pipeline-alert --state open --json number --jq '.[].number'); do
+            gh issue close "$ISSUE" --comment "Fixed: today's run succeeded (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+          done

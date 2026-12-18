@@ -45,6 +45,13 @@ BACKFILL_MAX_ATTEMPTS = 4  # failures other than YouTube rate limits (e.g. summa
 BACKFILL_PAUSE_SECONDS = 20  # spacing between downloads keeps YouTube from returning 429s
 BACKFILL_STATE_FILE = Path('data/backfill_state.json')
 
+# Alerts: problems that fail the run (the workflow then opens a GitHub issue)
+ALERTS_FILE = Path('pipeline_alerts.txt')
+REPORT_FILE = Path('pipeline_report.md')
+# Longer than a normal council recess; a gap this long means meetings aren't
+# being picked up (the YouTube check usually catches that much sooner)
+STALE_DAYS = 35
+
 
 def run_command(cmd, description, allow_fail=False):
     """Run a command and handle errors."""
@@ -208,6 +215,24 @@ def process_meeting(meeting):
     return None
 
 
+def newest_summary_date():
+    """Date of the most recent meeting that has a summary, or None."""
+    newest = None
+    for path in Path('data/video_summaries').glob('meeting_*_summary.json'):
+        meeting_id = path.stem.split('_')[1]
+        try:
+            agenda = json.loads(Path(f"data/agendas/agenda_{meeting_id}.json").read_text())
+        except (OSError, ValueError):
+            continue
+        value = (agenda.get('meeting') or {}).get('dateTime') or agenda.get('meeting_datetime')
+        try:
+            date = datetime.fromisoformat(str(value)[:10])
+        except ValueError:
+            continue
+        newest = max(newest, date) if newest else date
+    return newest
+
+
 def write_step_summary(lines):
     """Append markdown to the GitHub Actions job summary, if running in CI."""
     path = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -231,6 +256,8 @@ def main():
     parser.add_argument('--backfill-max-minutes', type=float, default=DEFAULT_BACKFILL_MAX_MINUTES,
                         help=f"Stop starting backfill meetings after this many minutes. Default {DEFAULT_BACKFILL_MAX_MINUTES}.")
     args = parser.parse_args()
+
+    ALERTS_FILE.unlink(missing_ok=True)
 
     print("=" * 60)
     print("Council Reader - Full Pipeline")
@@ -336,10 +363,24 @@ def main():
         report += [f"  - {x}" for x in backfill_failed]
     if not pdf_ok:
         report.append("- **PDF summarization step failed** (see logs)")
+
+    # Alerts from earlier steps, plus a check that meetings are still arriving
+    alerts = ALERTS_FILE.read_text().strip().split("\n\n") if ALERTS_FILE.exists() else []
+    alerts = [a.strip() for a in alerts if a.strip()]
+    if os.environ.get('TEST_ALERT') == 'true':
+        alerts.append("Test alert (run with test_alert=true). Nothing is wrong; the next normal run closes this issue.")
+    newest = newest_summary_date()
+    if newest and (datetime.now() - newest).days > STALE_DAYS:
+        alerts.append(f"No new meeting has been summarized since {newest:%B %d, %Y} "
+                      f"({(datetime.now() - newest).days} days). That's longer than a council recess.")
+    if alerts:
+        report.append(f"- **Alerts: {len(alerts)}**")
+        report += ["  - " + a.replace("\n", "\n    ") for a in alerts]
     print("\n" + "\n".join(report))
     write_step_summary(report)
+    REPORT_FILE.write_text("\n".join(report) + "\n")
 
-    if overdue or not pdf_ok:
+    if overdue or not pdf_ok or alerts:
         print("\n❌ Pipeline finished with failures")
         return 1
 
