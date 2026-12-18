@@ -113,6 +113,16 @@ Then regenerate the site with `python generate_site.py`.
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
 
+### Alerts
+
+A run fails when a meeting is more than 2 days old without a summary, the PDF
+step crashes, the City Clerk's YouTube channel has council, housing or
+homelessness videos whose titles the pipeline doesn't recognize, the channel
+can't be listed, or no meeting has been summarized in 35 days (longer than a
+recess). A failed run opens a "Daily update failed" issue labeled
+`pipeline-alert` (GitHub emails the repo owner); the next successful run closes
+it. Run the workflow with `test_alert` set to `true` to test this.
+
 ### One-time setup
 
 Add these under **Settings → Secrets and variables → Actions**:
