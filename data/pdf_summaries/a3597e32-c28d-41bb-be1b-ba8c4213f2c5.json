@@ -1,0 +1,15 @@
+{
+  "historyId": "a3597e32-c28d-41bb-be1b-ba8c4213f2c5",
+  "council_file": "24-1043",
+  "meeting_id": 17890,
+  "original_filename": "Report from Information Technology Agency dated 12-09-25",
+  "category": "staff_report",
+  "summary": "This Information Technology Agency (ITA) report, dated December 9, 2025 and addressed to the City Council's Personnel and Hiring Committee, provides an update on the technical changes needed to implement a Voluntary Overtime Bank (VOB) for LAPD officers under Council File 24-1043. The report is informational rather than asking for a new vote. It describes the system work completed so far and the work still underway to make the VOB function properly in the City's Workday-based Human Resources and Payroll (HRP) system.\n\nThe VOB is a new program agreed upon by the City and the Los Angeles Police Protective League (LAPPL), effective August 24, 2025. It is a 10-year program with an option for review and potential cancellation beginning January 2026. Because the program was created through labor negotiations, the City's payroll and timekeeping systems had to be modified to handle new overtime codes, absence types, and earnings calculations. The report explains that the HRP system has been in operation since June 2024 and is still in a stabilization phase, with roughly 1,400 open support tickets and many post-launch departmental requests, so the VOB work competes with other system priorities.\n\nKey details include that the VOB system changes were deployed on November 16, 2025, across three systems: Workday, the Financial Management System (FMS), and the OLOTS timekeeping system. Two items remain in progress. First, LAPD had been collecting VOB elections on paper for requests made between August 24 and November 16, and the Workday code is being updated to accept those retroactive entries, with testing to finish by the end of December and data loaded by early January. Second, new validation rules in OLOTS are being built to flag violations of the \"171-hour rule\" over a 28-day period, reducing reliance on manual exception reports, with completion expected by the end of December 2025. The report also notes the HRP system has processed 38 bi-weekly payrolls for about 45,000 employees, with the support ticket volume falling from roughly 3,000 to 750–1,000 per month.\n\nThe impact falls mainly on LAPD officers who elect to participate in the VOB, as their overtime elections need to be accurately recorded and paid, and on LAPD, Personnel, the Controller's Office, and ITA staff who administer these processes. For residents, the report signals that the City is working to make a labor agreement operational in its new payroll system, with near-term deadlines for retroactive data entry and overtime validation.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 7124,
+    "output_tokens": 786,
+    "cost_usd": 0.0005527
+  }
+}

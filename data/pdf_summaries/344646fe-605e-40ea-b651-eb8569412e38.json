@@ -1,0 +1,15 @@
+{
+  "historyId": "344646fe-605e-40ea-b651-eb8569412e38",
+  "council_file": "26-0005-S25",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "**What is being proposed?** The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 properties (across 10 REAP case numbers, with some properties having multiple cases) from the Rent Escrow Account Program (REAP). LAHD asks that these items be placed on the City Council agenda for March 4, 2026. LAHD states that all listed properties have met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08.\n\n**Why?** REAP is a code enforcement tool created by Ordinance No. 173,810. When a landlord fails to correct serious housing code violations, the property is placed in the program, tenants' rent is reduced, and rent payments are held in an escrow account until repairs are made. The goal is to encourage landlords to maintain safe, sanitary housing. Termination is appropriate once the violations have been cleared and the owner has settled outstanding utility charges with the Los Angeles Department of Water and Power (LADWP). The attached sample resolution (for 2839 E Cincinnati St) shows that, once cleared, the escrow is closed, outstanding fees are paid from the funds, any remainder goes to the owner, and rent is restored to its original level 30 days after tenants are notified.\n\n**Key details:** The listed properties are at 2809 W 8th St (two cases), 1834 W 11th Pl, 1601 W 80th St, 510 E 62nd St, 12620 W Mitchell Ave, 648 N Robinson St, 740 N Ardmore Ave (two cases), 3870 W Clinton St, 807 N Forest Ave, 2839 E Cincinnati St, and 3496 E 4th St. The attached sample for 2839 E Cincinnati St (Case No. 844447, opened January 17, 2025) involved 30 initial violations, including structural hazards, sanitation, weatherproofing, electrical, and plumbing/gas problems. Those violations were cleared, with the property vacant or owner-occupied. The owner must also prepay for two extra annual inspections, and LAHD will conduct an expedited systematic inspection.\n\n**Impact:** For tenants, termination means rent returns to its pre-REAP level after notice, and the property's code problems have been reported as resolved. For property owners, it means the escrow account closes, with unpaid city fees and penalties deducted before any remaining balance is refunded, and additional inspection costs apply. For the City, it frees these cases from active REAP oversight while keeping follow-up inspections in place to help prevent the conditions from recurring.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9974,
+    "output_tokens": 858,
+    "cost_usd": 0.0007132000000000001
+  }
+}

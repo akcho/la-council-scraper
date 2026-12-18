@@ -1,0 +1,15 @@
+{
+  "historyId": "eb60c2ae-dc25-43aa-88db-58fd3bf7a6d5",
+  "council_file": "26-0005-S40",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 rental properties from the Rent Escrow Account Program (REAP) for the March 25, 2026 council agenda. Under REAP, when a landlord fails to correct code violations, tenants' rent is reduced and the withheld money is placed in an escrow account until repairs are made. LAHD states that all 13 properties have met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, meaning the violations have been corrected and the properties can exit the program.\n\nThe request covers 13 cases, each identified by a case number, street address, and Assessor Parcel Number. Locations span several neighborhoods, including Mid-City, Westside, South Los Angeles, and Venice, with properties on streets such as S Greenfield Ave, S Crest Dr, W Leighton Ave, E 105th St, E 51st St, and W Burns Ave. The attached resolution for 863 E 51st St (Case No. 878035) shows the typical process: LAHD's Code Enforcement Division confirmed the nine originally cited violations (involving fire warning devices, maintenance, plumbing/gas, and heating/ventilation) were fixed, the owner paid any outstanding LADWP charges, and the Coalition for Economic Survival provided an advisory opinion on the completed work. Before escrow funds are released, outstanding administrative fees, penalties, and rent registration fees are paid first, with any remainder returned to the current landlord.\n\nFor tenants, the main effect is that rent will return to its original level 30 days after they receive notice from LAHD. For owners, the properties exit REAP, but they must cover administrative costs and prepay for two annual inspections beyond the standard inspection schedule, and LAHD will conduct an expedited systematic inspection of each property. The action confirms that the enforcement process worked as intended, with repairs completed and the housing brought back into compliance, while also using the escrow funds to recover city costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9998,
+    "output_tokens": 670,
+    "cost_usd": 0.0006674000000000001
+  }
+}

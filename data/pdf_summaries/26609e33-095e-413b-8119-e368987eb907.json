@@ -1,0 +1,15 @@
+{
+  "historyId": "26609e33-095e-413b-8119-e368987eb907",
+  "council_file": "09-0969-S4",
+  "meeting_id": 17719,
+  "original_filename": "Report from Department of City Planning dated 3-10-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Department of City Planning, dated March 10, 2026, responds to a October 2025 instruction from the Planning and Land Use Management (PLUM) Committee to find ways to reduce the City's General Fund subsidy for non-applicant appeal fees. The Department recommends that, if the City Council wishes to reduce the subsidy, it amend the Los Angeles Municipal Code to raise the fee that someone other than the project applicant pays to appeal a planning decision. The Council would choose the cost recovery percentage, and the City Attorney would draft the implementing ordinance, subject to the Mayor's approval.\n\nThe rationale is that the City's current non-applicant appeal fee of $229 covers only about 1 percent of the estimated $22,894 full cost of processing such an appeal, so taxpayers absorb roughly $3.35 million per year in subsidy. The Department notes that the fee is far below comparable jurisdictions. Santa Monica charges about $755 to $759, San Francisco $787, Berkeley $800 to $3,000, the County of Los Angeles $1,059 to $1,217, and Burbank and Glendale up to $4,886 and $2,066, respectively. Applicant appeals, by contrast, already recover their full cost, capped at $22,453.\n\nThe report offers two options. Option A raises a single non-applicant fee to a 3, 4, 5, 10, or 20 percent cost recovery rate, producing fees of $687, $916, $1,145, $2,289, or $4,579 and reducing the annual subsidy to between about $2.7 and $3.3 million. Option B sets different rates for appellants living within the noticing radius (typically 500 feet, though not fixed in the report) and those living outside it. The Department estimates that about 30 percent of appeals come from people inside the radius and 70 percent from outside. Berkeley's model, which lowers fees for nearby residents, is cited as a precedent.\n\nFor residents, the main impact is on anyone who files an appeal of a land use decision without being the project applicant, such as neighbors, community groups, or advocacy organizations. Higher fees would make appeals more expensive and could discourage some challengers, while potentially reducing the General Fund burden on the City. Option B would tie fees to proximity, so immediate neighbors could face lower costs than distant appellants. The final choice of option and percentage rests with the City Council and the Mayor.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 8056,
+    "output_tokens": 797,
+    "cost_usd": 0.0006020499999999999
+  }
+}

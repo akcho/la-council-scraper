@@ -1,0 +1,15 @@
+{
+  "historyId": "8152171b-3eb7-4238-9c13-b2df2fbd45a6",
+  "council_file": "23-1177",
+  "meeting_id": 17962,
+  "original_filename": "Report from Los Angeles World Airports dated 2-18-26",
+  "category": "staff_report",
+  "summary": "This document is a February 18, 2026 update from Los Angeles World Airports (LAWA) to the City Council's Trade, Travel & Tourism and Transportation Committees on Council File 23-1177, which concerns autonomous vehicles (AVs) operating on LAWA property. Rather than proposing a new action, the report is a periodic status update requested by the committee in June 2024. It states that LAWA has not granted any AV company permission to pick up or drop off passengers or operate on LAX property, and there is no timeline for doing so. LAWA has talked with Waymo LLC about airport access but has had minimal contact with other AV operators, and it has not decided whether to bring a licensing agreement to the Board of Airport Commissioners.\n\nThe reasoning behind this cautious posture is largely regulatory and operational. California Public Utility Commission rules bar AVs offering passenger services from operating at California airports without direct airport authorization. Before granting access, LAWA would need the Board to approve a Non-Exclusive Licensing Agreement (NELA) that would set reporting obligations, fee structures, and operating rules. Only companies already authorized by both the California Department of Motor Vehicles and the CPUC, and willing to accept the permit's conditions, would be eligible. LAWA has consulted peer airports where Waymo vehicles already operate, including San Francisco International (which has comprehensive data requirements), San Jose Mineta, and Phoenix Sky Harbor. Among the anticipated requirements, LAWA would require real-time vehicle location and event data through an Application Programming Interface, plus written operator reports.\n\nLAWA has also coordinated internally and with outside groups to prepare for a possible future permit. Its Mobility and Landside Operations staff have worked with the LAX Police Department and the Los Angeles Fire Department on permit requirements and first-responder training for AV-related incidents. LAWA has also solicited feedback from current ground transportation operators and met with local Teamsters. For residents, the practical takeaway is that robotaxis are not currently serving LAX, and any future access would come only after a public Board process and would be shaped by safety, data, and labor concerns. Ground transportation drivers, airport users, and first responders are the groups most directly affected by whether and how this access is eventually granted.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 4768,
+    "output_tokens": 754,
+    "cost_usd": 0.00042689999999999997
+  }
+}

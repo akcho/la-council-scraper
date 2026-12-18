@@ -1,0 +1,15 @@
+{
+  "historyId": "90a2e898-c199-400a-b322-4080433a6923",
+  "council_file": "26-0005-S45",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to remove 13 properties from the Rent Escrow Account Program (REAP) and terminate the associated rent reductions and escrow accounts. LAHD states that all 13 properties have met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, so the program's enforcement measures can end. The request is slated for the City Council agenda on March 25, 2026.\n\nREAP is a code enforcement tool. When a landlord's rental property is cited for serious habitability violations, the property can be placed into the program, which typically requires rent to be reduced and paid into an escrow account until the violations are corrected. This gives landlords a financial incentive to make repairs and gives tenants some protection while conditions are fixed. Once LAHD confirms that the violations have been corrected and other obligations are met, the properties can be released from the program. The attached materials show that this is the stage these properties have reached.\n\nThe filing lists each property by case number, address, and Assessor Parcel Number. The properties are spread across Los Angeles, including Venice, Westside, Mid-City, and South LA neighborhoods such as Greenfield Ave, Crest Dr, Poinsettia Pl, and E 51st St. The attached example for 3670 S Greenfield Ave (Case No. 771835, owned by Peninsula Finance Corporation, four units) shows the typical record: seven violations cited in sanitation, maintenance, electrical, and plumbing/gas categories, all now corrected. Before removal, each property must also have its outstanding LADWP water and electric charges paid, and any administrative fees or penalties owed to the city are taken from escrow funds. Any money left over goes back to the current owner.\n\nFor tenants in these buildings, the most immediate effect is that rent will return to its original level 30 days after they receive notice from LAHD. For owners, the properties exit the program and the escrow balances are settled, with remaining funds returned after city fees are paid. LAHD also will carry out an expedited systematic inspection of each property, and owners must prepay for two future annual inspections. Overall, the action signals that the cited conditions have been fixed, while ongoing inspections are meant to help ensure they stay that way.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9936,
+    "output_tokens": 740,
+    "cost_usd": 0.0006818
+  }
+}

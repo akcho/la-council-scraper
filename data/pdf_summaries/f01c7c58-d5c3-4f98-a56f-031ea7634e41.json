@@ -1,0 +1,15 @@
+{
+  "historyId": "f01c7c58-d5c3-4f98-a56f-031ea7634e41",
+  "council_file": "24-1043",
+  "meeting_id": 17797,
+  "original_filename": "Report from Information Technology Agency dated 12-09-25",
+  "category": "staff_report",
+  "summary": "This report from the Information Technology Agency (dated December 9, 2025, ref. EXE-214-25) responds to Council File 24-1043 and updates the Council's Personnel and Hiring Committee on system changes needed to implement a Voluntary Overtime Bank (VOB) for LAPD employees. It is primarily an informational status report rather than a request for a new decision: it describes the technical work already completed and the work still underway to make the VOB function in the City's Workday-based Human Resources and Payroll (HRP) system.\n\nThe VOB is a 10-year program agreed upon by the City and the Los Angeles Police Protective League (LAPPL), effective August 24, 2025, with an option for review and potential cancellation beginning in January 2026. Because the program required new time codes, absence plans, and payroll logic, the HRP support teams modified Workday, the Financial Management System (FMS), and the OLOTS scheduling system. These changes went live on November 16, 2025. The report also notes that LAPD had been collecting VOB elections on paper forms before go-live, so the system is being updated to accept retroactive entries from August 24 to November 16. Testing is expected to finish by the end of December 2025, with those entries loaded in early January 2026. A separate OLOTS validation enhancement, intended to flag violations of the 171-hour rule over a 28-day deployment period, is expected by the end of December 2025 to reduce reliance on manual exception reports.\n\nThe report places the VOB work within the broader stabilization of the HRP system, which went live in June 2024 and now pays about 45,000 employees each bi-weekly period (over $8.2 billion processed across 38 payrolls, roughly $217 million gross per period). Support tickets have fallen from about 3,000 in the early months to 750 to 1,000 per month, but 1,400 remain open, and departments continue to request new reports and configurations. For residents, the practical significance is that the VOB depends on accurate payroll and overtime tracking, and the report signals ongoing system investment and near-term support needs. Police officers who participate in the VOB are the most directly affected, and the retroactive-entry and validation fixes determine whether their elections and overtime hours are recorded correctly.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 7124,
+    "output_tokens": 726,
+    "cost_usd": 0.0005377
+  }
+}

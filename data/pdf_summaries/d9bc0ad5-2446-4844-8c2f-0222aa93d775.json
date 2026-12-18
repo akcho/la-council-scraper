@@ -1,0 +1,15 @@
+{
+  "historyId": "d9bc0ad5-2446-4844-8c2f-0222aa93d775",
+  "council_file": "26-0005-S38",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 properties from the Rent Escrow Account Program (REAP), which is a city program that holds a portion of tenants' rent in escrow when a building has serious code violations. LAHD states that all 13 properties have met the requirements in Los Angeles Municipal Code (LAMC) Section 162.08 and are ready to exit the program. The item is requested to be placed on the City Council agenda for March 25, 2026.\n\nREAP is designed to pressure landlords to fix habitability problems such as plumbing, heating, maintenance, and illegal construction issues. When a property enters the program, tenants' rent is reduced and the withheld funds go into an escrow account until repairs are completed. Once LAHD confirms the violations have been corrected, the program can be closed, rents restored, and escrow funds distributed. The report includes a detailed example for one property, 4233 W. Burns Avenue (Case No. 794624, owned by Gallatin Burns LLC, 28 units), which had 230 initial violations, all now corrected. For that property, LAHD also notes that the owner must pay fees, including prepaid fees for two additional annual inspections.\n\nFor the 13 listed properties, the specific case numbers and addresses span neighborhoods including Mid-City, Westside, South LA, Venice, and Los Angeles's southern and western areas. For each property, the escrowed funds would first cover any unpaid administrative fees, outstanding fines, and rent registration fees, with any remainder returned to the current landlord. Tenants would see their rent restored to its original level 30 days after LAHD mails them notice, and LAHD would record a certificate ending the REAP lien on each property. Tenants in these buildings should expect a rent increase back to prior levels, while the owners regain full rent and escrow balances minus any charges owed. Residents of these buildings, and of other REAP properties, benefit from knowing that the program's conditions are being verified before it is closed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9961,
+    "output_tokens": 669,
+    "cost_usd": 0.0006653
+  }
+}

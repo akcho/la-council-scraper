@@ -1,0 +1,15 @@
+{
+  "historyId": "46118ac8-4ebe-468a-a250-9d197595e4b2",
+  "council_file": "09-0969-S4",
+  "meeting_id": 17719,
+  "original_filename": "Report from City Attorney dated 2-27-26",
+  "category": "staff_report",
+  "summary": "This City Attorney report transmits a draft ordinance that would correct an omission in a recently adopted fee update. The draft amends Section 19.16 of Chapter 1 and Section 15.7.3 of Chapter 1A of the Los Angeles Municipal Code to increase the General Plan Maintenance Surcharge (GPMS) fee calculation from 7% to 10%. The surcharge is applied to case processing fees charged by the Department of City Planning.\n\nThe correction is needed because Ordinance No. 188796, approved by the City Council on December 10, 2025, did not include this increase, even though the Planning and Land Use Management (PLUM) Committee had recommended it in an October 14, 2025 report. City Planning discovered the omission after the Council vote. The report notes that the fix does not change the findings or notice requirements previously discussed in City Attorney Report No. R25-0562.\n\nSeveral procedural requirements apply. Under California Government Code Sections 66016 and 6062a, the Council must hold a public hearing before increasing a fee, and notice must be published in a newspaper on two occasions at least five days apart within a ten-day period. The City Attorney also recommends that the Council find the ordinance is not a CEQA \"project\" because it is a government fiscal activity, and, alternatively, that it is exempt under the general rule that CEQA applies only to activities with a potential for significant environmental effects. The ordinance is not a land use ordinance under City Charter Section 558, so it does not require City Planning Commission approval.\n\nThe change mainly affects applicants who file land use and planning cases with the Department of City Planning, such as developers, property owners, and businesses seeking entitlements, since they would pay a higher surcharge on their case processing fees. The revenue supports the General Plan maintenance work performed by the department. Residents who do not file planning applications would see little direct effect, though the outcome matters to anyone interested in how the city funds long-range planning.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 6887,
+    "output_tokens": 634,
+    "cost_usd": 0.00050285
+  }
+}

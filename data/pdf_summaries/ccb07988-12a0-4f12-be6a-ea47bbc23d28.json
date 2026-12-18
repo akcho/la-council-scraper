@@ -1,0 +1,15 @@
+{
+  "historyId": "ccb07988-12a0-4f12-be6a-ea47bbc23d28",
+  "council_file": "13-0705",
+  "meeting_id": 17719,
+  "original_filename": "Report from City Clerk 07_31_2013",
+  "category": "staff_report",
+  "summary": "**What is being proposed?** This document is a ballot tabulation report from the Los Angeles City Clerk, dated July 31, 2013, regarding the proposed establishment of the Melrose Business Improvement District (BID) under Council File 13-0705. The report determines whether property owners in the proposed district majority-support or majority-oppose the assessment, which determines whether the City Council may authorize the district.\n\n**Why?** A Business Improvement District is a mechanism by which property owners within a defined area agree to pay an additional assessment to fund services and improvements beyond what the city normally provides, such as cleaning, marketing, or safety efforts. Under Proposition 218 (California Constitution Article XIII D) and state law, a new assessment requires a formal ballot process in which owners vote, and the district cannot be created if a majority protest exists. This report certifies the results of that vote.\n\n**Key details:** The ballots were weighted by assessment value rather than by a simple count. Of the 76 valid ballots cast, 48 supported the district (65.28% by count, with a weighted value of $155,578.75), while 28 opposed it (34.72%, weighted at $82,740.46). One ballot was excluded because it was unsigned. Two valid protests were received, and five speaker cards were submitted at the hearing: two in favor, two opposed, and one unmarked. The total assessment base across the 180 parcels/owners in the district was approximately $486,072, and the total weighted value of all votes was about $238,319.\n\n**Impact:** The Clerk concluded that the opposing weighted value does not exceed the supporting weighted value, so no majority protest exists and the City Council may authorize the Melrose BID at this time. If approved, the roughly 180 property owners along the Melrose Avenue corridor would be subject to the new assessment, and the funds would support district-specific improvements and services. Owners who opposed the measure would still be bound by the outcome, since the majority-support threshold was met.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 28994,
+    "output_tokens": 641,
+    "cost_usd": 0.00160995
+  }
+}

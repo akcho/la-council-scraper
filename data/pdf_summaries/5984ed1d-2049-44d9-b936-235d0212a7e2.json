@@ -1,0 +1,15 @@
+{
+  "historyId": "5984ed1d-2049-44d9-b936-235d0212a7e2",
+  "council_file": "21-1240",
+  "meeting_id": 17719,
+  "original_filename": "Report from City Attorney dated 3-02-23.pdf",
+  "category": "staff_report",
+  "summary": "This City Attorney report (Report No. R23-0081, dated March 2, 2023) requests that the City Council hold a closed session to discuss and receive legal advice on pending litigation. Specifically, the City Attorney's Office recommends that the Council meet in closed session under California Government Code Section 54956.9(d)(1), which permits closed meetings to confer with or receive advice from legal counsel regarding pending litigation. The report is not itself a policy proposal or funding request; it is a procedural request to allow confidential legal deliberation. Before the closed session, the Council must publicly state the authorizing subdivision of the Government Code and that the session is for litigation-related legal advice.\n\nThe litigation in question is *City of Los Angeles v. Purdue Pharma L.P., et al.*, U.S. District Court Case No. 2:18-CV-3712. The City is pursuing claims against various opioid manufacturers, distributors, and retailers over the opioid crisis. The report's title references \"National Settlements with Teva, Allergan, Walgreens, Walmart and CVS,\" indicating that the closed session is likely tied to evaluating or discussing recent or proposed settlements with these companies. The report itself does not disclose settlement terms, dollar amounts, or specific legal strategy, as those details are protected from public disclosure during active litigation.\n\nThis matter affects the City, its residents, and the companies involved. For residents, the litigation seeks to recover public costs associated with the opioid epidemic, such as emergency response, healthcare, and addiction services, which may ultimately fund local programs if settlement proceeds are recovered. For the named defendants, the outcome may involve financial payments and injunctive obligations. Because the Council's deliberations are closed, the public will learn the substance of any resulting settlement only when the Council takes action in open session, typically through a vote to approve a settlement agreement.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3396,
+    "output_tokens": 615,
+    "cost_usd": 0.00032355000000000003
+  }
+}

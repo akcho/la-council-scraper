@@ -1,0 +1,15 @@
+{
+  "historyId": "b46c0748-2699-4b22-becb-4f3a9af20b74",
+  "council_file": "26-0005-S23",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to remove 13 rental properties from the Rent Escrow Account Program (REAP), a city program that holds a portion of tenants' rent in escrow when a landlord fails to correct housing code violations. Specifically, LAHD requests that the Council terminate the rent reductions and escrow accounts for these properties, which LAHD says have all met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08. LAHD asks that the item be calendared for the City Council agenda on March 25, 2026.\n\nThe underlying reason is that each property has had its cited code violations corrected. LAHD's Code Enforcement Division independently verified the repairs, and the owners have paid any outstanding water and electric charges to the Los Angeles Department of Water and Power. Under the REAP ordinance, once violations are resolved and the Council approves removal, tenants' rent is restored to its original level and the escrowed funds are disbursed. Outstanding administrative fees, penalties, and rent registration fees are paid from the escrow first, and any remaining balance goes back to the current landlord.\n\nThe letter lists 13 cases with addresses and assessor parcel numbers, spread across Los Angeles neighborhoods including Mid-City, South LA, Westchester, Venice, and Crenshaw-area communities. A companion LAHD memo for one property, 1233 S Westgate Ave (Case No. 843872, owned by Westgate Wonder LLC, 59 units, opened August 30, 2024), cites illegal construction as the original violation and confirms it has been corrected. The resolution for each property also requires LAHD to conduct an expedited systematic inspection and requires owners to prepay for two additional annual inspections.\n\nFor tenants in these buildings, the practical effect is that their rent will return to the pre-REAP amount 30 days after LAHD mails them notice, and the escrow program will no longer apply. For property owners, the action closes out the escrow accounts, settles outstanding fees, and triggers additional inspection requirements. For the City, it confirms that the enforcement process has achieved its goal of getting repairs made, while also recovering administrative costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9890,
+    "output_tokens": 729,
+    "cost_usd": 0.00067675
+  }
+}

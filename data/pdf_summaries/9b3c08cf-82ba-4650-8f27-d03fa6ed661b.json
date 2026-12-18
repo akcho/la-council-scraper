@@ -1,0 +1,15 @@
+{
+  "historyId": "9b3c08cf-82ba-4650-8f27-d03fa6ed661b",
+  "council_file": "26-0005-S31",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 properties (covering 12 REAP cases, with two cases at the same address) from the Rent Escrow Account Program (REAP). REAP is a code enforcement tool: when a landlord fails to maintain a rental property, tenants' rent is reduced and paid into an escrow account instead of to the landlord until repairs are made. LAHD says all 13 properties have now met the requirements of Los Angeles Municipal Code Section 162.08, so the Council should approve their removal at its March 4, 2026 meeting.\n\nThe rationale is that the violations at each property have been corrected. The report's example property, 648 N Robinson St. in Council District 13, was placed in REAP in 2016 after eight code violations for illegal construction. LAHD's Code Enforcement Division independently verified the repairs, the owners have paid any outstanding LADWP water and electric charges, and a contractor (Inner City Law Center) provided an advisory opinion on the completed work. Once the Council terminates the program for a property, rent returns to its original level 30 days after tenants receive notice, a recorded REAP certificate is cancelled, and remaining escrow funds are applied first to unpaid administrative fees, code penalties, and rent registration fees, with any balance returned to the current owner.\n\nKey details include the 13 addresses across South, Central, and West Los Angeles, each with an assessor parcel number, and the specific case numbers, such as 562031 for 648 N Robinson St. The owners must also prepay LAHD for two additional annual inspections beyond the standard inspection fee, and the property will receive an expedited systematic inspection. For tenants, the main impact is that rent will return to its original amount after the restoration notice, and the repairs they were waiting on are reported complete. For owners, the impact is the release of escrowed funds minus fees and penalties, plus the added inspection requirements. Tenants who disagree that the repairs are finished, or who have questions about the restoration timing, can contact LAHD's REAP Manager, Liseth Romero, at 213-808-8828.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9942,
+    "output_tokens": 708,
+    "cost_usd": 0.0006741000000000001
+  }
+}

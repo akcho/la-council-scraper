@@ -1,0 +1,15 @@
+{
+  "historyId": "adb28aa7-2c28-4148-b0cd-e62b2b311e6f",
+  "council_file": "26-0005-S30",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove 13 rental properties (covering 10 addresses, several with multiple REAP cases) from the Rent Escrow Account Program (REAP) at the March 4, 2026 Council meeting. REAP is a city program that lowers tenants' rent and places it into an escrow account when a landlord fails to correct code violations. LAHD says every property has now met the requirements of Los Angeles Municipal Code Section 162.08 because the violations have been corrected, so the program's penalties should end.\n\nThe request is largely administrative. For each property, LAHD asks the Council to terminate the rent reduction, close the escrow account, and direct that remaining funds go first to unpaid administrative fees, code enforcement fees and penalties, and any unpaid rent registration fees, with any leftover money returned to the current landlord. Rents are restored to their original levels 30 days after tenants are notified, and a certificate ending the REAP recording is filed with the County Recorder. Each property must also have all enforcement orders signed off, no other outstanding orders, and any unpaid LADWP water or electric charges settled. The example document, for 2809 W 8th St (owner Zvi Lipman, 24 units, one unit in REAP for plumbing and gas violations), shows the resolution also requires an expedited systematic inspection and prepayment of fees for two future annual inspections.\n\nThe main impact is on tenants in the listed buildings, whose rent reductions will end and whose rent will return to the prior level, and on owners, who regain full rent but must pay outstanding fees and accept added inspection requirements. The properties are spread across Los Angeles neighborhoods, including Koreatown, South LA, Westlake, Silver Lake/Echo Park, Mid-City, and Boyle Heights. Residents who want more detail can contact LAHD's REAP Manager, Liseth Romero, at 213-808-8828.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9908,
+    "output_tokens": 649,
+    "cost_usd": 0.0006576500000000001
+  }
+}

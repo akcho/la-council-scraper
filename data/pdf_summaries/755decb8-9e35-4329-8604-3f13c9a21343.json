@@ -1,0 +1,15 @@
+{
+  "historyId": "755decb8-9e35-4329-8604-3f13c9a21343",
+  "council_file": "26-0005-S28",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated February 24, 2026, asks the City Council to terminate rent reductions and remove 13 residential properties from the Rent Escrow Account Program (REAP). Under REAP, when a landlord's property has serious code violations, rent paid by tenants is reduced and deposited into an escrow account until the violations are fixed. LAHD is now recommending that these 13 properties be released from the program because all of them have met the requirements under Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected. The item is slated for the City Council's March 4, 2026 agenda, and the accompanying attachment includes a draft resolution for one of the cases, a sample for property at 510 E 62nd Street.\n\nThe underlying rationale is that REAP exists to push landlords to maintain safe and sanitary housing. Once repairs are verified, the program's purpose is fulfilled, so the rent reductions end and the escrow account is closed. The 13 cases cover properties across many neighborhoods, including South LA, Koreatown, Hollywood-adjacent areas, Silver Lake/Echo Park, East Hollywood, Boyle Heights, and the Westside. Several properties appear more than once (2809 W 8th St and 740 N Ardmore Ave each have two cases). Before a property is removed, the resolution requires that all relevant enforcement orders be signed off, that no other orders remain outstanding, and that any unpaid LADWP water or electric charges be settled. The owner must also pay LAHD fees and penalties from the escrow funds, including administrative and inspection costs, and prepay for two additional annual inspections. Any leftover escrow money goes back to the current landlord.\n\nFor residents, the main effects fall on tenants and property owners. Tenants at these addresses will have their rent restored to its original amount 30 days after LAHD notifies them, and the REAP recording on each property will be terminated. Owners regain full control of their rental income, though they must cover the program's costs and accept expedited inspections going forward. For the public, the report shows the City's enforcement process working as designed: violations are cited, rent is withheld until repairs are made, and the program closes once compliance is confirmed. The City Council's vote on March 4 will formally finalize these releases.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9974,
+    "output_tokens": 760,
+    "cost_usd": 0.0006887000000000001
+  }
+}

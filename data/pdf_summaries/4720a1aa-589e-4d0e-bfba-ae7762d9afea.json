@@ -1,0 +1,15 @@
+{
+  "historyId": "4720a1aa-589e-4d0e-bfba-ae7762d9afea",
+  "council_file": "21-0643-S1",
+  "meeting_id": 17921,
+  "original_filename": "Report from City Administrative Officer dated 8-11-21",
+  "category": "staff_report",
+  "summary": "This CAO report recommends that the City Council, subject to the Mayor's approval, reallocate $1.2 million in previously appropriated funds within the Development Services Trust Fund (No. 58V/08) to the Los Angeles Department of Building and Safety (LADBS). The money would pay for seven new task orders supporting the BuildLA project, a citywide effort to create a centralized, electronic system for planning and permitting. The Controller would be directed to open a new account for these funds and transfer the money into it from the existing BuildLA account.\n\nThe request stems from the project's restructuring. In 2015, the City appropriated $10.2 million for the original BuildLA vision, but the contract with Accela, Inc. collapsed in 2016, leaving about $6.96 million unspent. In May 2020, LADBS presented a new plan consisting of six projects, including a virtual development services center, electronic plan review (ePlanLA), a universal cashiering system, and a replacement of core development services systems. The seven task orders in this request fall under two of those projects: four enhance ePlanLA (write-once-read-many document storage, Bluebeam software integration, online permit modifications, and time-stamping for plan check activity), and three support the systems replacement (a data warehouse and executive dashboard, data cleansing and conversion, and address validation features). LADBS plans to have the Bureau of Engineering complete the work through an existing consultant contract with Psomas.\n\nThe report notes there is no impact on the General Fund, since the work is fully funded by the Development Services Trust Fund, which is fee-supported by development activity. For residents and permit applicants, the intended benefits include the ability to submit and modify permit applications online rather than through paper forms and phone calls, fewer trips to bring printed plans for stamping, real-time public data on building activity, and fewer address-related rejections of otherwise valid applications. The Chief Administrative Officer concurs with the department's recommendations.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 14801,
+    "output_tokens": 633,
+    "cost_usd": 0.0008983000000000001
+  }
+}

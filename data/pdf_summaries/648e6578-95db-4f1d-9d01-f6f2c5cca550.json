@@ -1,0 +1,15 @@
+{
+  "historyId": "648e6578-95db-4f1d-9d01-f6f2c5cca550",
+  "council_file": "24-1043",
+  "meeting_id": 17663,
+  "original_filename": "Report from Information Technology Agency dated 12-09-25",
+  "category": "staff_report",
+  "summary": "This ITA report to the City Council's Personnel and Hiring Committee (CF 24-1043) is an informational update rather than a request for a new vote. It describes the technical work needed to support the LAPD Voluntary Overtime Bank (VOB), a program negotiated between the City and the Los Angeles Police Protective League (LAPPL) that took effect August 24, 2025. The VOB lets officers voluntarily bank overtime under a 10-year agreement with an option for review and potential cancellation starting January 2026. The report explains what the City's Workday-based Human Resources and Payroll (HRP) system has changed to accommodate it, and what remains unfinished.\n\nThe rationale is that the VOB required new time codes, absence plans, payroll earning codes, general ledger logic, and reporting in the HRP system, along with corresponding changes to the Financial Management System (FMS) and the OLOTS overtime system. These changes were deployed November 16, 2025. The report also notes that the HRP system is still in a post-launch stabilization phase, since going live in June 2024. Since then, the system has processed 38 bi-weekly payrolls for about 45,000 employees, totaling over $8.2 billion in pay, and support tickets have fallen from roughly 3,000 in early months to 750–1,000 per month, with 1,400 still open.\n\nTwo in-progress items remain. First, LAPD has been collecting VOB elections on paper for requests made between August 24 and November 16, which the system was not built to handle; testing is expected to finish by the end of December, with entries loaded in early January. Second, new validation is being added to OLOTS to flag violations of the 171-hour rule over a 28-day deployment period, intended to reduce reliance on manual exception reports, with completion estimated by the end of December 2025. The primary groups affected are LAPD officers and payroll and HR staff across the Controller, Personnel, CAO, LAPD, and ITA, with residents' interest centered on the cost and reliability of City payroll systems.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 7124,
+    "output_tokens": 660,
+    "cost_usd": 0.0005212000000000001
+  }
+}

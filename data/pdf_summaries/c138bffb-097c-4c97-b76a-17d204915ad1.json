@@ -1,0 +1,15 @@
+{
+  "historyId": "c138bffb-097c-4c97-b76a-17d204915ad1",
+  "council_file": "26-0005-S26",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 residential cases from the Rent Escrow Account Program (REAP), with the item expected to be heard on March 4, 2026. REAP is a city program in which a landlord's rent is reduced and rent payments are held in an escrow account while the landlord fails to correct serious housing code violations. LAHD's position is that all 13 properties have now met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the program's conditions are satisfied, so the rent reductions and escrow accounts should end.\n\nThe underlying rationale is that REAP exists to pressure landlords to maintain safe and sanitary housing, and once repairs are verified, the program's purpose has been fulfilled. The report's attached resolutions show the steps required before removal: code enforcement must confirm the violations were fixed, all outstanding orders must be signed off, and the owner must have paid any outstanding water and electric charges to the Los Angeles Department of Water and Power (LADWP). Escrow funds are then distributed in a set order: first to unpaid administrative fees and outstanding code enforcement fees and penalties, then to unpaid rent registration fees and penalties if the property is under the Rent Stabilization Ordinance, with any remainder returned to the current landlord. Where funds are insufficient, the Controller may draw from the Code Enforcement Trust Fund to cover the shortfall.\n\nThe cases span multiple neighborhoods across Los Angeles, including addresses on West 8th Street, West 11th Place, West 80th Street, East 62nd Street, West Mitchell Avenue, North Robinson Street, North Ardmore Avenue, West Clinton Street, North Forest Avenue, East Cincinnati Street, and East 4th Street. Two cases involve the same property at 2809 W 8th Street and two involve 740 N Ardmore Avenue. The attached letter for one example, 807 N Forest Avenue (Case No. 237026, opened in 2009 with 40 initial violations across four units), notes the violations are corrected and that the owner must prepay for two additional annual inspections and cover associated inspection fees. Restored rents take effect 30 days after tenants receive notice. For tenants in these buildings, the practical result is that rent returns to its original level and the building becomes subject to expedited follow-up inspections, while property owners regain full control of rent payments once any fees are settled.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9993,
+    "output_tokens": 829,
+    "cost_usd": 0.0007069000000000001
+  }
+}

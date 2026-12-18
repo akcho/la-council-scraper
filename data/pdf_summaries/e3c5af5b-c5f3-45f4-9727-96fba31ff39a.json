@@ -1,0 +1,15 @@
+{
+  "historyId": "e3c5af5b-c5f3-45f4-9727-96fba31ff39a",
+  "council_file": "26-0005-S42",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 residential properties from the Rent Escrow Account Program (REAP) at its March 25, 2026 meeting. REAP is a city program that, when a landlord's building has serious code violations, reduces the tenants' rent and places the withheld rent into an escrow account until the violations are fixed. LAHD states that all 13 properties have met the requirements of the Los Angeles Municipal Code (LAMC) Section 162.08 and are ready to exit the program.\n\nThe rationale is straightforward: the violations that triggered each case have been corrected and verified. For the example property discussed in the attached resolution, 402 E. Brooks Ave. in Venice (Case No. 887663, owned by Brooks Bungalows LLC, 3 units), the city opened the case in August 2025 after citing nine violations involving fire warning devices, maintenance, and plumbing/gas. LAHD's Code Enforcement Division independently confirmed the repairs, the owner has settled any outstanding LADWP water and electric charges, and a contractor, Inquilinos Unidos, provided an advisory opinion on the completed work. The 13 properties are spread across Los Angeles neighborhoods including Mid-City, Westwood/Palms, Venice, South LA, and Boyle Heights, among others, and are identified by case number and Assessor Parcel Number in the letter.\n\nIf approved, the rent reductions end and tenants' rent returns to its original level 30 days after LAHD mails them a restoration notice. Escrowed funds are paid out in a set order: first any unpaid administrative fees, then outstanding code enforcement fees and penalties, then any unpaid rent registration fees and penalties under the Rent Stabilization Ordinance, with any remainder returned to the current owner. Each property also faces an expedited systematic inspection, and owners must prepay for two additional annual inspections. For tenants, this means their rent goes back to the full amount and their building is confirmed to be in compliance; for owners, it means the escrow funds are released minus city fees and the building returns to normal regulatory oversight, with added inspection requirements going forward.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9904,
+    "output_tokens": 730,
+    "cost_usd": 0.0006777
+  }
+}

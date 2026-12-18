@@ -1,0 +1,15 @@
+{
+  "historyId": "5afd2912-09d3-44ec-bc51-f79fe3262d8e",
+  "council_file": "26-0005-S59",
+  "meeting_id": 18052,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-08-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove 12 properties from the Rent Escrow Account Program (REAP), a city program that holds tenant rent in escrow while a landlord fixes code violations. LAHD says all 12 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the violations have been corrected and the properties can exit the program. The request is slated for the City Council agenda on April 15, 2026.\n\nREAP exists to push landlords to maintain residential buildings in safe, sanitary condition. When a property is cited for serious code violations, rent is reduced and paid into an escrow account rather than to the owner, giving the landlord a financial incentive to make repairs. Once LAHD's Code Enforcement Division confirms the work is done, the program's rules call for rents to be restored and the escrow funds to be released. The attached resolutions, using a property at 2260 S Barrington Ave as the example, show the standard steps: confirming orders are signed off, verifying that outstanding LADWP water and electric charges are paid, recording a termination certificate with the County, and distributing escrow funds first to unpaid city fees and penalties, with any remainder returned to the current landlord. The resolutions also require an expedited systematic inspection and prepayment of two future annual inspections for each property.\n\nThe 12 cases span a range of neighborhoods, including Westmoreland Ave, Edgeware Rd, Santo Tomas Dr, and several addresses in South LA, Northridge, San Pedro, and the Westside. The 2260 S Barrington Ave property, owned by HADSAD LLC, had 40 violations cited in 2024 covering exiting, sanitation, maintenance, electrical, and plumbing/gas problems, and it has 7 of its 8 units in REAP.\n\nFor tenants at these properties, the practical impact is that rents will return to their original level about 30 days after LAHD notifies them, and their building should now meet code. For owners, the removal means escrowed funds are released after fees are paid, and they face follow-up inspections and prepaid fees. Council approval is the final step needed before the properties exit the program.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9867,
+    "output_tokens": 723,
+    "cost_usd": 0.0006741000000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "b3ea87e1-0623-4f96-8a31-f671444c88df",
+  "council_file": "26-0005-S30",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department (Case No. 928194) dated 2-24-26",
+  "category": "staff_report",
+  "summary": "This document is a request from the Los Angeles Housing Department (LAHD) asking the City Council to remove one property from the Rent Escrow Account Program (REAP). Specifically, LAHD recommends ending the rent reductions and closing the escrow account for the property at 2809 W. 8th Street (APN 5077-019-010), which is owned by Zvi Lipman and has 24 total units. Only one unit was placed into REAP under Case No. 928194. The matter is expected to be heard at the City Council meeting on March 4, 2026. The accompanying resolution would formally terminate the REAP status and release the escrow funds.\n\nThe property entered REAP after Code Enforcement Division inspectors cited two violations, both related to plumbing and gas. Under the REAP ordinance (LAMC Section 162.08), when a landlord fails to correct housing code violations, tenants may pay their rent into an escrow account held by the City, and their rent is reduced while violations remain unresolved. LAHD now reports that the violations have been corrected, that the Code Enforcement Division independently verified the repairs, that all orders affecting the unit and common areas have been cleared, and that the owner has paid any outstanding Los Angeles Department of Water and Power charges. The case was opened on July 17, 2025, and the contractor Inner City Law Center provided an advisory opinion confirming the work was completed.\n\nIf the Council approves, the rent reduction ends and the tenant's rent returns to its original level 30 days after LAHD notifies the tenants. Escrow funds are first applied to any unpaid administrative fees, outstanding penalties, and unpaid rent registration fees, with any remaining balance returned to the current landlord. The owner must also prepay for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of the building. For tenants, this means the rent reduction ends and their rent goes back up, while the building gets added oversight to help prevent future code problems. For the owner, it means the property is cleared from the program once repairs are verified, but the owner bears the costs of the follow-up inspections and any outstanding fees.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 10222,
+    "output_tokens": 693,
+    "cost_usd": 0.00068435
+  }
+}

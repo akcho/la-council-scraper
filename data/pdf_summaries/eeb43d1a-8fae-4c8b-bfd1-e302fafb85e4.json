@@ -1,0 +1,15 @@
+{
+  "historyId": "eeb43d1a-8fae-4c8b-bfd1-e302fafb85e4",
+  "council_file": "26-0005-S54",
+  "meeting_id": 18052,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-08-26",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated April 8, 2026, asks the City Council to terminate rent reductions and remove 12 residential properties from the Rent Escrow Account Program (REAP). REAP is a city enforcement tool under which a landlord's rent is reduced and rent payments are held in an escrow account while code violations remain uncorrected. LAHD states that all 12 properties have now met the requirements of Los Angeles Municipal Code Section 162.08 and should be released from the program. The item is requested for the City Council agenda on April 15, 2026.\n\nThe rationale is that the code violations that triggered each REAP case have been corrected. For each property, the report indicates that orders have been signed off by the relevant enforcement agency, no other outstanding orders remain, and any unpaid water or electric charges owed to the Los Angeles Department of Water and Power have been resolved. REAP was designed to pressure landlords to maintain housing safely, so removal signals that the intended compliance has occurred. The attached resolutions also cover the financial side: escrowed funds are to be applied first to unpaid administrative fees, outstanding fees and penalties, and any unpaid rent registration fees, with any remainder returned to the current owner. Where the Code Enforcement Trust Fund must cover shortfalls, the Controller is authorized to do so upon demand from LAHD's General Manager.\n\nThe report lists each case by case number, address, and Assessor Parcel Number, spanning neighborhoods including Westlake, Koreatown, Hollywood, South Los Angeles, Westwood, Northridge, and San Pedro. An accompanying letter to Councilmember Tim McOsker's office details one example, 661 W 33rd St. in San Pedro (Case No. 741257), where the owner is the Winters Family Trust, the case was opened in November 2021, seven violations were initially cited, and two of the three units were in REAP. Under the attached resolution for that property, the owner must also prepay for two additional annual inspections beyond the standard fee, and LAHD must conduct an expedited systematic inspection.\n\nFor tenants, the most direct effect is that rent will be restored to its original level 30 days after LAHD mails a restoration notice, so tenants in these buildings may see their rent increase. For owners, removal ends the rent reduction and escrow arrangement, though it may come with fee recovery and, in some cases, additional inspection obligations. For the city, the action closes out enforcement cases and returns the properties to standard oversight, while reflecting that the underlying housing conditions have been addressed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9839,
+    "output_tokens": 853,
+    "cost_usd": 0.0007052
+  }
+}

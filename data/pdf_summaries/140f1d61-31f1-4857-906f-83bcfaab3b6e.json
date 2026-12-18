@@ -1,0 +1,15 @@
+{
+  "historyId": "140f1d61-31f1-4857-906f-83bcfaab3b6e",
+  "council_file": "26-0005-S51",
+  "meeting_id": 18052,
+  "original_filename": "Report from Los Angeles Housing Department dated 4-08-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove 12 properties from the Rent Escrow Account Program (REAP) at the April 15, 2026 Council meeting. REAP is a city program that, when a rental property has serious code violations, lets tenants pay reduced rent into a city-held escrow account until the owner fixes the problems. LAHD says all 12 properties have met the requirements of the Los Angeles Municipal Code (LAMC) Section 162.08, meaning the violations have been corrected, so the Council is being asked to release them from the program.\n\nThe report's rationale is that the purpose of REAP is to pressure landlords into maintaining safe, sanitary housing, and that goal has been met at these properties. For each property, the resolutions state that the code enforcement division independently confirmed the violations were corrected, that all outstanding orders were signed off, and that any unpaid water and electric charges owed to the Department of Water and Power were settled. The resolutions also note that the Coalition for Economic Survival provided an advisory opinion on the completed work. Once removed, rents return to their original level 30 days after tenants receive notice, and any escrow funds go first to unpaid city fees and penalties, then to unpaid rent registration fees, with any remainder returned to the current owner.\n\nThe 12 properties are spread across Los Angeles, including Westmoreland Ave, Edgeware Rd, Santo Tomas Dr, and E 75th St in South LA, along with addresses in Northridge and San Pedro. As one example, the 4216 W Santo Tomas Dr property (owned by Avanath Baldwin Village LP, 21 total units, 12 in REAP) had electrical violations that were cited in August 2025 and are now corrected. Each owner must also prepay the city for two additional annual inspections, and LAHD will conduct an expedited systematic inspection of each property. For tenants, the practical effect is that their rent goes back to the full amount after the notice period, while owners regain control of their rent and escrowed funds, minus any fees owed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9896,
+    "output_tokens": 686,
+    "cost_usd": 0.0006663
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "053525cd-b525-4bc1-ae87-091a557233d8",
+  "council_file": "18-0916-S1",
+  "meeting_id": 17718,
+  "original_filename": "Report from City Attorney dated 8-05-25",
+  "category": "staff_report",
+  "summary": "This City Attorney report (R25-0374, dated August 5, 2025) asks the City Council to approve payment of $212,025.15, plus applicable interest, in attorneys' fees awarded against the City. The fees stem from *Friends of Westwanda Drive v. City of Los Angeles*, a lawsuit challenging building permits issued for a single-family home at 10034 Westwanda Drive in Council District 5. The report recommends paying the fees from the Liability Claims Fund (Account No. 009798, Miscellaneous Liability Payouts), with checks payable to Channel Law Group LLP, the attorneys for the petitioner.\n\nThe underlying dispute concerned whether Westwanda Drive meets the 20-foot minimum roadway width required by Los Angeles Municipal Code Section 12.21.C.10(i)(3) for hillside construction. In 2018, the Los Angeles Department of Building and Safety issued permits to the property owners, Karla Shahin and Armen Melkonians, after the Bureau of Engineering cleared the street. A neighborhood group, Friends of Westwanda Drive, commissioned a survey showing multiple sections of the road measured less than 20 feet wide. The Superior Court granted the writ of mandate in 2022, finding no substantial evidence supported the City's determination, and the Court of Appeal affirmed in 2024. The court then awarded attorneys' fees under Code of Civil Procedure Section 1021.5, the private attorney general statute, reducing the original request of $629,813.50 by roughly two-thirds. Neither the City, the real parties, nor the petitioner appealed the fee award.\n\nThe fee award affects the City's general liability funds and reflects the cost of the City's permitting error in this case. The court held the property owners jointly and severally liable for the award, with the owners solely responsible for an additional $46,347.60. For residents, the case highlights the importance of accurate street-width determinations in hillside zones, where road width affects emergency access and evacuation during fires. The ruling also signals that residents who successfully challenge permits may recover legal costs when their suit enforces zoning requirements that benefit the broader public.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 64141,
+    "output_tokens": 715,
+    "cost_usd": 0.0033858
+  }
+}

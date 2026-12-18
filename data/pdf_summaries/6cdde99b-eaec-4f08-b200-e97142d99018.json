@@ -1,0 +1,15 @@
+{
+  "historyId": "6cdde99b-eaec-4f08-b200-e97142d99018",
+  "council_file": "26-0005-S32",
+  "meeting_id": 17916,
+  "original_filename": "Report from Los Angeles Housing Department dated 2-24-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to end rent reductions and remove 13 residential properties (covering 12 REAP cases) from the Rent Escrow Account Program (REAP) when the item is heard on March 4, 2026. REAP is a program where landlords whose buildings have serious code violations have their tenants' rent reduced and paid into a city-held escrow account until repairs are completed. LAHD's recommendation is to release these properties because all cited violations have been corrected and the properties meet the requirements of Los Angeles Municipal Code Section 162.08.\n\nThe rationale is that REAP exists to pressure landlords into maintaining safe and sanitary housing, and once repairs are verified, the reduced rents and escrow holds are no longer needed. For each property, LAHD's Code Enforcement Division independently confirmed the violations were fixed, the owner paid any outstanding Department of Water and Power charges, and a contractor (Strategic Actions for a Just Economy) provided an advisory opinion on the completed work. The sample resolution attached to the letter (for 1601 W 80th St, Case No. 790424) shows the typical terms: rents are restored to their original level 30 days after tenants are notified, a termination certificate is recorded with the County Recorder, and remaining escrow funds go first to unpaid administrative fees, outstanding code and rent registration penalties, and then to the current landlord.\n\nThe properties span multiple council districts across Los Angeles, including addresses on W 8th St, W 11th Pl, W 80th St, E 62nd St, W Mitchell Ave, N Robinson St, N Ardmore Ave, W Clinton St, N Forest Ave, E Cincinnati St, and E 4th St. The 1601 W 80th St case, for example, involved 3 units and 36 initial violations, including fire warning devices, exiting, sanitation, electrical, plumbing/gas, and heating issues. Because these owners have had code problems, LAHD will also conduct an expedited systematic inspection of the 1601 W 80th St property and require the owner to prepay for two additional annual inspections.\n\nFor tenants, the main effect is that their rent returns to the original amount 30 days after they receive notice, ending the reduced-rent arrangement. For property owners, the action releases escrowed funds, though only after administrative costs and penalties are paid. For the city, it closes out the enforcement cases and recovers costs, while keeping follow-up inspections in place to help ensure the housing stays in compliance.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9974,
+    "output_tokens": 836,
+    "cost_usd": 0.0007077
+  }
+}

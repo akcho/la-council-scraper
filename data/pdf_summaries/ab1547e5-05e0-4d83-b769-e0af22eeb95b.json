@@ -1,0 +1,15 @@
+{
+  "historyId": "ab1547e5-05e0-4d83-b769-e0af22eeb95b",
+  "council_file": "13-0586",
+  "meeting_id": 17751,
+  "original_filename": "Report from Los Angeles Department of Transportation dated 12-15-25",
+  "category": "staff_report",
+  "summary": "This December 15, 2025 report from the Los Angeles Department of Transportation (LADOT), filed in response to Council File 13-0586, asks the City Council to simply note and file it. It is informational: it describes the privacy safeguards LADOT uses for motorists who receive parking citations and the protections planned for future technology contracts. The Council had requested this report when it approved an amendment to LADOT's parking citation processing agreement with Modaxo Traffic Management USA, Inc. in June 2025, asking for a review of existing privacy protocols, data retention rules, and how privacy measures will carry into new vendor contracts.\n\nThe report explains that LADOT collects personally identifiable information (PII) from drivers only to process citations under the California Vehicle Code. Its safeguards include a five-year minimum retention period for parking citation data, quarterly archiving of citations after five years, daily and weekend backups stored in both a contractor data center and an offsite vault, two-factor authentication, role-based access limited to authorized personnel, encryption, and auditable user IDs. The report also covers related programs: the Bus Lane Enforcement System, run jointly with Metro under state law AB 917, which requires destruction of non-violation video within 15 days and retention of violation evidence for no more than six months or 60 days after final disposition, whichever is later; and the planned automated speed enforcement pilot under AB 645, which allows up to 125 speed cameras, bans facial recognition, and requires destruction of non-violation photos within five business days. The report notes that LADOT is still developing the required use policy and impact report for that pilot.\n\nFor future contracts, LADOT has adopted a Master Data License and Protection Agreement requiring encryption to federal FIPS 140-2 standards, least-privilege access, continuous monitoring, annual security assessments and penetration tests, breach notification within 48 hours, and certified data destruction within 45 days of contract end. The new Modaxo contract expressly forbids selling or sharing customer personal information and gives the City ownership of all citation data, with delivery to the City at termination. The report also states that law enforcement requests for PII require a subpoena and City Attorney consultation. For residents, the practical effect is that the City describes these as enforceable, layered protections for anyone who receives a parking or traffic camera citation, with no General Fund impact.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 12310,
+    "output_tokens": 765,
+    "cost_usd": 0.00080675
+  }
+}

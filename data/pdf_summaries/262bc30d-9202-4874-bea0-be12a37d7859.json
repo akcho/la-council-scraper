@@ -1,0 +1,15 @@
+{
+  "historyId": "262bc30d-9202-4874-bea0-be12a37d7859",
+  "council_file": "26-0005-S47",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 3-17-26",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 13 properties from the Rent Escrow Account Program (REAP), a city enforcement tool that reduces landlords' rent collections and holds the money in escrow until serious housing code violations are fixed. LAHD asks that the item be calendared for the March 25, 2026 City Council agenda. LAHD says each property has met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, meaning the cited code violations have been corrected and the owners have settled their outstanding utility charges with the Los Angeles Department of Water and Power.\n\nThe background is that REAP was created by Ordinance 173810 to preserve safe and sanitary housing by giving landlords a financial incentive to maintain their buildings. When a property is placed in REAP, tenants' rent is reduced and the difference goes into an escrow account until the violations are resolved. Once LAHD's Code Enforcement Division confirms the repairs are complete, the Council can end the rent reduction and release the escrow funds. Under the resolution attached to the report, remaining escrow money first pays any unpaid LAHD administrative fees, penalties, and rent registration fees, and whatever is left goes back to the current landlord. Owners also must prepay for two extra annual inspections beyond the standard Systematic Code Enforcement Program fee, and LAHD will conduct an expedited inspection of each property.\n\nThe report includes a detailed attachment for one property, 1417 S. Crest Dr. (Case No. 877197, APN 4305-007-005), owned by FN Property Investments LLC. It has seven units, was opened August 13, 2025, and originally had 16 cited violations covering fire protection equipment, sanitation, weatherproofing, maintenance, and electrical systems. The other 12 properties, listed by case number and address, are spread across Los Angeles neighborhoods including Mid-City, Westwood, Venice, South Los Angeles, and Watts-area ZIP codes. For tenants in these buildings, the practical impact is that their rent will return to its original level 30 days after LAHD mails them notice. For owners, the outcome means their escrowed funds are released, minus any fees owed, and their buildings are no longer subject to REAP restrictions, though they will face additional inspection requirements.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9943,
+    "output_tokens": 781,
+    "cost_usd": 0.0006924000000000001
+  }
+}

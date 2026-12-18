@@ -1,0 +1,15 @@
+{
+  "historyId": "c19e7087-ccbe-4c8b-9550-02a666f0d5a3",
+  "council_file": "25-1350",
+  "meeting_id": 17962,
+  "original_filename": "Report from Board of Public Works dated 2-20-26",
+  "category": "staff_report",
+  "summary": "This report from the Bureau of Street Lighting (Council File 25-1350, dated February 20, 2026) is informational only and makes no formal recommendation or request for funding. It assesses whether the City can repurpose underground electrical conduit that becomes unused when street lights are converted from grid power to solar-battery fixtures, and it explores leasing that conduit for fiber-optic cable and other uses. The motivation is rising copper prices, which have driven a surge in wire theft from the city's street lighting network, leaving many neighborhoods in the dark for long periods. Solar-battery lights are immune to this theft because they are disconnected from the grid, and the Bureau has already installed 1,402 of them since FY23/24.\n\nThe report's key figures are substantial. The city's network includes more than 200,000 street lights and over 7,000 miles of underground conduit, which would cost over $1.8 billion to rebuild. Converting suitable street lights citywide could free roughly 1,700 miles of conduit, and conservative lease estimates at about $13,200 per leased mile suggest potential annual revenue of around $19 million at full uptake, with about $5.2 million in theft hot spots and $3 million in areas with low fiber availability. The report identifies the Canoga Park–Chatsworth corridor and the 110 Freeway in South LA as priority areas, and it describes a possible partnership with the State's Middle-Mile Broadband Initiative, which would need approval from Metro and would have to be completed by the end of 2026. The report also mentions Destination Crenshaw's fiber-to-the-home project and the potential use of conduit for seismic sensing.\n\nFor residents, the proposal could mean fewer blackouts from wire theft, expanded broadband in underserved West Valley and other neighborhoods, and possible revenue to help maintain the street lighting system. Some trade-offs remain. Solar-battery lights are costly, need good sun exposure, and do not yet meet standards for major streets, and the lease revenue depends on a managed service provider and seed funding the Bureau has not yet secured. Conduit locations are withheld from the public to deter theft.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 38557,
+    "output_tokens": 700,
+    "cost_usd": 0.0021028500000000003
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "c8130cf9-c9ac-4cc0-9deb-669d8131c603",
+  "council_file": "24-0544",
+  "meeting_id": 17719,
+  "original_filename": "Report from Los Angeles Housing Department dated 10-20-25",
+  "category": "staff_report",
+  "summary": "This LAHD report responds to City Council File 24-0544, which asked the Los Angeles Housing Department to study whether the City could create a Middle-Income Pilot Program. The program would use government bonds, issued through a partner \"conduit issuer\" such as a Joint Powers Authority (JPA), to finance new rental housing for households earning 30% to 120% of Los Angeles County's Area Median Income (AMI). The report's recommendations ask the Council to authorize LAHD to amend its bond policies, release a Request for Proposals to find a partner agency, and fund one staff position (a Financial Development Officer II) at a cost of about $178,539 from a housing finance fund rather than the General Fund. The motion behind the study (Hutt and Harris-Dawson, January 2025) set guidelines including a 55-year affordability covenant, new construction only (no acquisition of existing units), normal City permitting, and a $2.5 million cap on developer fees.\n\nThe rationale is the city's ongoing housing shortage and the \"missing middle\": households priced out of market-rate housing but not eligible for traditional low-income programs. LAHD's earlier 2021 analysis had recommended against joining such a program because of limited resources, accessibility requirements, lost property tax revenue, and uncertain community benefits. This report reconsiders the idea under tighter guidelines, but it also raises substantial cautions. Projects financed this way are exempt from property taxes, which lowers rents but costs the City, the County, school districts, and the State revenue. Federal tax rules limit how commercial components can be financed, which complicates the most obvious way to subsidize deeper affordability. LAHD also cites a U.S. Securities and Exchange Commission warning about JPA-structured deals and a California example (Larkspur) where a project defaulted, the city withdrew, and taxpayers forwent an estimated $14 million.\n\nThe impact would fall on prospective middle-income renters, who could gain lower-cost units, and on taxing agencies, which would forgo property tax revenue (property tax made up about 34.6% of General Fund revenue in 2024). It would also affect the City as a potential financial backstop if a project failed. The report leaves open questions about the \"possessory interest\" tax issue, which could pass tax bills to higher-income tenants, and recommends that any project include a bond counsel opinion showing no City liability before the City proceeds.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 23457,
+    "output_tokens": 783,
+    "cost_usd": 0.0013686000000000002
+  }
+}
