@@ -4,7 +4,7 @@ Write a one-line headline for each meeting summary, for the home page.
 
 The home page lists every meeting as a link plus one line. The newsletter
 blurb's first sentence is too long and dense for that, so this asks Claude
-Haiku for a short headline and stores it as "headline" in
+Opus (the model that writes the summaries) for a short headline and stores it as "headline" in
 data/video_summaries/meeting_<id>_summary.json.
 
 Usage:
@@ -21,13 +21,13 @@ from pathlib import Path
 
 from anthropic import Anthropic
 
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-opus-5-5"
 SUMMARIES_DIR = Path("data/video_summaries")
 AGENDAS_DIR = Path("data/agendas")
 MAX_WORDS = 16
 
 # Acronyms most readers won't know; headlines must describe these instead
-BANNED = re.compile(r"\b(LAHSA|ULA|CAO|CLA|RSO|HACLA|LAHD|ILWU|SEIU|HUD|ITA|CD ?\d+)\b")
+BANNED = re.compile(r"\b(LAHSA|ULA|CAO|CLA|RSO|HACLA|LAHD|ILWU|SEIU|HUD|ITA|TPS|LADOT|CD ?\d+)\b")
 
 PROMPT = """You write the one-line headline for a Los Angeles City Council meeting. The site lists every meeting as a link ("City Council, December 15") followed by this line, and people scan the list to decide which meeting to open.
 
@@ -38,6 +38,7 @@ Rules:
 - Plain words. Do not use these acronyms: LAHSA, ULA, CAO, CLA, RSO, HACLA, LAHD, or council district numbers. Describe them instead, for example "the region's homelessness agency" (LAHSA), "the mansion tax" (Measure ULA, a tax on sales of properties over about $5 million), "rent-controlled apartments" (RSO). LA, LAPD and LAFD are fine.
 - Leave out vote counts unless the item failed or the vote was close (three or more no votes).
 - Say what THIS body did (voted, approved, asked for a report, sent back). Don't credit it with actions taken by other agencies or departments that it only discussed.
+- State what was decided, not its consequences ("leaving residents without...") or commentary.
 - Use only facts in the summary below. No opinions, no hype, no em dashes.
 
 Reply with the headline only.
@@ -56,8 +57,10 @@ It must pass both tests:
 1. Every fact in it is stated in the summary.
 2. Each action it describes was taken by the {body} itself at this meeting (a vote, approval, request for a report, referral), not by another agency, department or official that the meeting only discussed.
 
+Read the summary carefully for who actually did each thing: committees often discuss or ask for reports on decisions made elsewhere.
+
 If it passes, reply with exactly: OK
-If it fails, reply with a corrected headline only, following the same style: {max_words} words or fewer, starting with a past-tense verb, no acronyms other than LA, LAPD and LAFD.
+If it fails, reply with a corrected headline only, following the same style: {max_words} words or fewer, starting with a past-tense verb, no acronyms other than LA, LAPD and LAFD, no consequences or commentary.
 
 Summary:
 {summary}"""
@@ -112,9 +115,8 @@ def make_headline(client, meeting_id, data):
     for _ in range(3):
         response = client.messages.create(
             model=MODEL,
-            max_tokens=200,
-            thinking={"type": "disabled"},
-            output_config={"effort": "low"},
+            max_tokens=4000,
+            output_config={"effort": "medium"},
             messages=messages,
         )
         headline = clean("".join(b.text for b in response.content if b.type == "text"))
@@ -127,9 +129,8 @@ def make_headline(client, meeting_id, data):
     # Second pass: fact and attribution check against the summary
     response = client.messages.create(
         model=MODEL,
-        max_tokens=200,
-        thinking={"type": "disabled"},
-        output_config={"effort": "low"},
+        max_tokens=8000,
+        output_config={"effort": "high"},
         messages=[{"role": "user", "content": CHECK_PROMPT.format(
             body=body, headline=headline, max_words=MAX_WORDS, summary=summary[:12000])}],
     )
