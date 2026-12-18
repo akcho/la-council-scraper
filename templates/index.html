@@ -4,69 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Council Reader - Los Angeles City Council Meetings</title>
-    <meta name="description" content="Making Los Angeles City Council meetings readable and accessible with AI summaries">
+    <meta name="description" content="Plain-English summaries of every Los Angeles City Council meeting: what passed, how members voted, and what got sent back.">
     <meta property="og:title" content="Council Reader - LA City Council Meetings">
-    <meta property="og:description" content="Making Los Angeles City Council meetings readable and accessible with AI summaries">
+    <meta property="og:description" content="Plain-English summaries of every Los Angeles City Council meeting: what passed, how members voted, and what got sent back.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://councilreader.com/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://councilreader.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Council Reader - LA City Council Meetings">
-    <meta name="twitter:description" content="Making Los Angeles City Council meetings readable and accessible with AI summaries">
+    <meta name="twitter:description" content="Plain-English summaries of every Los Angeles City Council meeting: what passed, how members voted, and what got sent back.">
+    <meta name="twitter:image" content="https://councilreader.com/og-image.png">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <header class="index-header">
         <div class="container">
-            <h1>Council Reader</h1>
-            <p class="tagline">Making Los Angeles City Council meetings readable and accessible</p>
-            <form
-                action="https://buttondown.com/api/emails/embed-subscribe/councilreader"
-                method="post"
-                class="newsletter-form"
-            >
-                <input type="email" name="email" placeholder="you@example.com" required />
+            <div class="header-row">
+                <h1><a href="/" class="site-title">Council Reader</a></h1>
+                {% include "_site_nav.html" %}
+            </div>
+            <p class="tagline">What happened at LA City Council, in plain English.</p>
+            <p class="how-it-works">AI summaries of every City Council meeting, written from the official video. Each one links to the source.</p>
+            {% if newsletter_enabled %}
+            <form action="https://buttondown.com/api/emails/embed-subscribe/councilreader" method="post" class="newsletter-form">
+                <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required />
                 <input type="hidden" value="1" name="embed" />
                 <input type="submit" value="Subscribe" />
             </form>
             <p class="newsletter-note">Get weekly summaries in your inbox</p>
+            {% endif %}
         </div>
     </header>
 
     <main class="container">
-        {% if upcoming_meetings %}
         <section class="meetings-section">
-            <h2>Upcoming</h2>
-
+            <h2>Latest meetings</h2>
             <div class="meetings-list">
-                {% for meeting in upcoming_meetings %}
-                <a href="meetings/{{ meeting.meeting_id }}.html" class="meeting-card meeting-card-upcoming">
-                    <div class="meeting-title">{{ meeting.committee_name }}</div>
-                    <div class="meeting-date">{{ meeting.date }}</div>
-                </a>
+                {% set link_prefix = "meetings/" %}
+                {% for meeting in meetings %}
+                {% include "_meeting_card.html" %}
                 {% endfor %}
             </div>
+            {% if has_more %}
+            <p class="see-all"><a href="/meetings/">See all {{ total_meetings }} meetings →</a></p>
+            {% endif %}
         </section>
-        {% endif %}
-
-        {% if past_meetings %}
-        <section class="meetings-section">
-            <h2>Summarized</h2>
-
-            <div class="meetings-list">
-                {% for meeting in past_meetings %}
-                <a href="meetings/{{ meeting.meeting_id }}.html" class="meeting-card meeting-card-summarized">
-                    <div class="meeting-title">{{ meeting.committee_name }}</div>
-                    <div class="meeting-date">{{ meeting.date }}</div>
-                </a>
-                {% endfor %}
-            </div>
-        </section>
-        {% endif %}
     </main>
 
     <footer class="index-footer">
         <div class="container">
-            <p><a href="/about.html">About</a></p>
+            {% include "_site_nav.html" %}
         </div>
     </footer>
 

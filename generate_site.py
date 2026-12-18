@@ -227,6 +227,15 @@ def improve_section_title(title):
     # Return improved title if available, otherwise return original
     return title_improvements.get(title, title)
 
+def meeting_template_hash():
+    """Hash of the meeting page templates, stamped into each generated page."""
+    import hashlib
+    h = hashlib.sha256()
+    for name in ("meeting.html",):
+        h.update((TEMPLATES_DIR / name).read_bytes())
+    return h.hexdigest()[:12]
+
+
 def needs_regeneration(meeting_id):
     """Check if a meeting page needs to be regenerated based on source file timestamps."""
     output_file = OUTPUT_DIR / f"{meeting_id}.html"
@@ -252,8 +261,11 @@ def needs_regeneration(meeting_id):
     if template_file.exists() and template_file.stat().st_mtime > output_mtime:
         return True
 
-    # Rebuild pages that don't carry the current analytics snippet (file
-    # timestamps can't be trusted after a fresh git checkout)
+    # Rebuild pages made from an older template or without the current
+    # analytics snippet (file timestamps can't be trusted after a fresh
+    # git checkout)
+    if f"<!-- template {meeting_template_hash()} -->" not in output_file.read_text(encoding='utf-8'):
+        return True
     analytics = load_site_config().get('analytics_script', '')
     src = re.search(r'src="([^"]+)"', analytics)
     if src and src.group(1) not in output_file.read_text(encoding='utf-8'):
@@ -305,6 +317,7 @@ def generate_meeting_page(meeting_id, force=False):
         'portal_url': agenda.get('portal_url', ''),
         'sections': sections,
         'generated_at': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        'template_hash': meeting_template_hash(),
     }
 
     # Add analytics if configured
@@ -365,6 +378,7 @@ def generate_meeting_page(meeting_id, force=False):
             raw_summary = '\n'.join(filtered_lines)
 
         context['video_summary'] = markdown_to_html(raw_summary)
+        context['blurb'] = (video_summary_data.get('newsletter_blurb') or '').strip()
 
     # Set up Jinja2 environment
     env = Environment(
@@ -425,75 +439,71 @@ def generate_about_page():
     return output_file
 
 
-def generate_index_page(meetings_data):
-    """Generate the index page with list of all meetings."""
-    config = load_site_config()
+def short_date(date_str):
+    """'December 09, 2026' -> 'Dec 9, 2026' (unchanged if it doesn't parse)."""
+    try:
+        d = datetime.strptime(date_str, "%B %d, %Y")
+    except (ValueError, TypeError):
+        return date_str
+    return f"{d:%b} {d.day}, {d.year}"
 
-    # Filter to only City Council (1) and Housing Committee (104)
+
+def month_label(date_str):
+    try:
+        return datetime.strptime(date_str, "%B %d, %Y").strftime("%B %Y")
+    except (ValueError, TypeError):
+        return "Other"
+
+
+def render_page(template_name, output_path, **context):
+    config = load_site_config()
+    if config.get('analytics_script'):
+        context['analytics_script'] = config['analytics_script']
+    context.setdefault('newsletter_enabled', config.get('newsletter_enabled', False))
+    env = Environment(loader=FileSystemLoader(TEMPLATES_DIR),
+                      autoescape=select_autoescape(['html', 'xml']))
+    html = env.get_template(template_name).render(**context)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(html, encoding='utf-8')
+    print(f"✓ Generated: {output_path}")
+    return output_path
+
+
+# Meetings shown on the home page; the rest are on the archive page
+HOME_MEETINGS = 12
+
+
+def generate_index_page(meetings_data):
+    """Generate the home page (latest meetings) and the full meeting archive."""
+    # City Council (1) and the housing/homelessness committees (104)
     ALLOWED_COMMITTEES = {1, 104}
     meetings_data = [m for m in meetings_data if m.get('committee_id') in ALLOWED_COMMITTEES]
 
-    # Check which meetings have summaries
+    summarized = []
     for meeting in meetings_data:
-        summary_file = VIDEO_SUMMARIES_DIR / f"meeting_{meeting['meeting_id']}_summary.json"
-        meeting['has_summary'] = summary_file.exists()
+        summary = load_video_summary(meeting['meeting_id'])
+        if not summary:
+            continue  # past meetings without a summary would just clutter the list
+        meeting['blurb'] = (summary.get('newsletter_blurb') or '').strip()
+        meeting['short_date'] = short_date(meeting['date'])
+        meeting['is_committee'] = meeting.get('committee_id') != 1
+        summarized.append(meeting)
 
-    # Separate by date and summary status
-    today = datetime.now().date()
-    upcoming_meetings = []
-    summarized_meetings = []
+    # Group the archive by month, newest first (meetings_data is already sorted)
+    months = []
+    for meeting in summarized:
+        label = month_label(meeting['date'])
+        if not months or months[-1]['label'] != label:
+            months.append({'label': label, 'meetings': []})
+        months[-1]['meetings'].append(meeting)
 
-    for meeting in meetings_data:
-        # Parse the meeting date
-        try:
-            meeting_date = datetime.strptime(meeting['date'], "%B %d, %Y").date()
-        except:
-            meeting_date = today  # Fallback
+    render_page('index.html', Path("site") / "index.html",
+                meetings=summarized[:HOME_MEETINGS],
+                total_meetings=len(summarized),
+                has_more=len(summarized) > HOME_MEETINGS)
+    return render_page('archive.html', OUTPUT_DIR / "index.html",
+                       months=months, total_meetings=len(summarized))
 
-        # Summarized = has a summary (regardless of date)
-        if meeting.get('has_summary'):
-            summarized_meetings.append(meeting)
-        # Upcoming = today or future, no summary yet
-        elif meeting_date >= today:
-            upcoming_meetings.append(meeting)
-        # Past without summary = skip (don't clutter the index)
-
-    # Limit to 10 total meetings
-    MAX_TOTAL_MEETINGS = 10
-    remaining_slots = max(0, MAX_TOTAL_MEETINGS - len(upcoming_meetings))
-
-    context = {
-        'upcoming_meetings': upcoming_meetings,
-        'past_meetings': summarized_meetings[:remaining_slots],
-        'generated_at': datetime.now().strftime("%Y-%m-%d"),
-    }
-
-    # Add analytics if configured
-    if config.get('analytics_script'):
-        context['analytics_script'] = config['analytics_script']
-
-    # Set up Jinja2 environment
-    env = Environment(
-        loader=FileSystemLoader(TEMPLATES_DIR),
-        autoescape=select_autoescape(['html', 'xml'])
-    )
-
-    # Load template
-    template = env.get_template('index.html')
-
-    # Render HTML
-    html = template.render(**context)
-
-    # Write output file
-    output_dir = Path("site")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "index.html"
-
-    with open(output_file, 'w', encoding='utf-8') as f:
-        f.write(html)
-
-    print(f"✓ Generated: {output_file}")
-    return output_file
 
 def generate_all_meetings():
     """Generate HTML pages for all parsed agendas."""
