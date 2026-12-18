@@ -1,0 +1,7 @@
+<a href="{{ link_prefix }}{{ meeting.meeting_id }}.html" class="meeting-card meeting-card-summarized{% if meeting.is_committee %} meeting-card-committee{% endif %}">
+    <div class="meeting-card-head">
+        <span class="meeting-title">{{ meeting.committee_name }}</span>
+        <span class="meeting-date">{{ meeting.short_date }}</span>
+    </div>
+    {% if meeting.blurb %}<p class="meeting-blurb">{{ meeting.blurb }}</p>{% endif %}
+</a>
