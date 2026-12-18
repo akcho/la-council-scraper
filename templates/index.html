@@ -33,14 +33,17 @@
 
         {% for month in months %}
         <h2>{{ month.label }}</h2>
+        {% for day in month.days %}
+        <h3><time datetime="{{ day.iso }}">{{ day.label }}</time></h3>
         <ul class="meeting-list">
-            {% for meeting in month.meetings %}
+            {% for meeting in day.meetings %}
             <li>
-                <a href="meetings/{{ meeting.meeting_id }}.html">{{ meeting.link_text }}</a>
-                <p>{{ meeting.sentence }}</p>
+                <a href="meetings/{{ meeting.meeting_id }}.html">{{ meeting.sentence }}</a>
+                {% if meeting.label %}<span class="meeting-label">{{ meeting.label }}</span>{% endif %}
             </li>
             {% endfor %}
         </ul>
+        {% endfor %}
         {% endfor %}
     </main>
 
