@@ -1,0 +1,31 @@
+name: Headline preview
+
+# Prints sample home-page headlines to the job summary. Commits nothing and
+# deploys nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many of the newest meetings to preview'
+        required: false
+        default: '15'
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install anthropic python-dotenv
+      - name: Generate sample headlines
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python generate_headlines.py --dry-run --redo -n "${{ github.event.inputs.count || '15' }}" | tee headlines.txt
+          { echo '## Headline preview'; echo; cat headlines.txt; } >> "$GITHUB_STEP_SUMMARY"
