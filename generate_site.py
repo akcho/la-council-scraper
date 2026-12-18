@@ -439,22 +439,6 @@ def generate_about_page():
     return output_file
 
 
-def short_date(date_str):
-    """'December 09, 2026' -> 'Dec 9, 2026' (unchanged if it doesn't parse)."""
-    try:
-        d = datetime.strptime(date_str, "%B %d, %Y")
-    except (ValueError, TypeError):
-        return date_str
-    return f"{d:%b} {d.day}, {d.year}"
-
-
-def month_label(date_str):
-    try:
-        return datetime.strptime(date_str, "%B %d, %Y").strftime("%B %Y")
-    except (ValueError, TypeError):
-        return "Other"
-
-
 def render_page(template_name, output_path, **context):
     config = load_site_config()
     if config.get('analytics_script'):
@@ -469,40 +453,60 @@ def render_page(template_name, output_path, **context):
     return output_path
 
 
-# Meetings shown on the home page; the rest are on the archive page
-HOME_MEETINGS = 12
+def first_paragraph(markdown):
+    """First prose paragraph of a markdown summary (skips headings and lists)."""
+    for para in (markdown or '').split('\n\n'):
+        para = para.strip()
+        if para and not para.startswith(('#', '-', '*', '|', '>')):
+            return re.sub(r'[*_`]', '', para)
+    # Older summaries are bullet lists: use the first item
+    for line in (markdown or '').splitlines():
+        if line.lstrip().startswith(('- ', '* ')):
+            item = re.sub(r'[*_`]', '', line.lstrip()[2:]).strip()
+            return item if item.endswith('.') else item + '.'
+    return ''
+
+
+def first_sentence(text):
+    """First sentence of a summary blurb, for the one-line home page entries."""
+    text = (text or '').strip()
+    # Split at ". " followed by a capital, but not after common abbreviations
+    for m in re.finditer(r'[.!?]["\u201d]?\s+(?=[A-Z"\u201c])', text):
+        before = text[:m.start()].split()[-1] if text[:m.start()].split() else ''
+        if before in ('Mr', 'Ms', 'Mrs', 'Dr', 'St', 'No', 'Jr', 'Sr', 'vs', 'U.S', 'L.A'):
+            continue
+        return text[:m.end()].strip()
+    return text
 
 
 def generate_index_page(meetings_data):
-    """Generate the home page (latest meetings) and the full meeting archive."""
+    """Home page: every summarized meeting, newest first, grouped by month."""
     # City Council (1) and the housing/homelessness committees (104)
     ALLOWED_COMMITTEES = {1, 104}
-    meetings_data = [m for m in meetings_data if m.get('committee_id') in ALLOWED_COMMITTEES]
-
-    summarized = []
-    for meeting in meetings_data:
+    months, updated = [], None
+    for meeting in meetings_data:  # already sorted newest first
+        if meeting.get('committee_id') not in ALLOWED_COMMITTEES:
+            continue
         summary = load_video_summary(meeting['meeting_id'])
         if not summary:
-            continue  # past meetings without a summary would just clutter the list
-        meeting['blurb'] = (summary.get('newsletter_blurb') or '').strip()
-        meeting['short_date'] = short_date(meeting['date'])
-        meeting['is_committee'] = meeting.get('committee_id') != 1
-        summarized.append(meeting)
-
-    # Group the archive by month, newest first (meetings_data is already sorted)
-    months = []
-    for meeting in summarized:
-        label = month_label(meeting['date'])
+            continue
+        try:
+            d = datetime.strptime(meeting['date'], "%B %d, %Y")
+        except (ValueError, TypeError):
+            continue
+        body = "City Council" if meeting.get('committee_id') == 1 else meeting['committee_name']
+        meeting['link_text'] = f"{body}, {d:%B} {d.day}"
+        blurb = summary.get('newsletter_blurb') or first_paragraph(summary.get('summary'))
+        meeting['sentence'] = first_sentence(blurb)
+        updated = updated or d
+        label = f"{d:%B %Y}"
         if not months or months[-1]['label'] != label:
             months.append({'label': label, 'meetings': []})
         months[-1]['meetings'].append(meeting)
 
-    render_page('index.html', Path("site") / "index.html",
-                meetings=summarized[:HOME_MEETINGS],
-                total_meetings=len(summarized),
-                has_more=len(summarized) > HOME_MEETINGS)
-    return render_page('archive.html', OUTPUT_DIR / "index.html",
-                       months=months, total_meetings=len(summarized))
+    return render_page('index.html', Path("site") / "index.html", months=months,
+                       updated=f"{updated:%B} {updated.day}, {updated.year}" if updated else None,
+                       updated_iso=f"{updated:%Y-%m-%d}" if updated else None)
 
 
 def generate_all_meetings():
