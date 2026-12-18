@@ -24,16 +24,19 @@ from anthropic import Anthropic
 MODEL = "claude-haiku-5-5"
 SUMMARIES_DIR = Path("data/video_summaries")
 AGENDAS_DIR = Path("data/agendas")
-MAX_WORDS = 20
+MAX_WORDS = 16
 
-PROMPT = """You write the one-line headline for a Los Angeles City Council meeting on a site that lists every meeting as a link ("City Council, December 15") followed by this one line. People scan the list to decide which meeting to open.
+# Acronyms most readers won't know; headlines must describe these instead
+BANNED = re.compile(r"\b(LAHSA|ULA|CAO|CLA|RSO|HACLA|LAHD|ILWU|SEIU|HUD|ITA|CD ?\d+)\b")
+
+PROMPT = """You write the one-line headline for a Los Angeles City Council meeting. The site lists every meeting as a link ("City Council, December 15") followed by this line, and people scan the list to decide which meeting to open.
 
 Rules:
 - One sentence, {max_words} words or fewer, ending with a period.
-- Start with a past-tense verb ("Rejected...", "Voted to...", "Approved..."). Never start with "The City Council", "The council" or the committee's name: the link already says who met.
-- Lead with the decision that matters most to residents. If the meeting has two big items, you may join them with "and"; don't list three.
-- Plain words a busy resident understands. Spell out or avoid acronyms other than LA, LAPD and LAFD (say "the county's homeless services agency" or "the homelessness agency" rather than LAHSA; "the housing sales tax" or "Measure ULA's transfer tax" rather than ULA alone).
-- Include a vote count only when it's notable (close, or a rejection).
+- Start with a past-tense verb ("Rejected...", "Banned...", "Approved..."). Never start with "The City Council", "The council" or the committee's name.
+- Pick the single decision that matters most to residents. Mention a second only if it is just as big and the line still fits. Never list three.
+- Plain words. Do not use these acronyms: LAHSA, ULA, CAO, CLA, RSO, HACLA, LAHD, or council district numbers. Describe them instead, for example "the region's homelessness agency" (LAHSA), "the mansion tax" (Measure ULA, a tax on sales of properties over about $5 million), "rent-controlled apartments" (RSO). LA, LAPD and LAFD are fine.
+- Leave out vote counts unless the item failed or the vote was close (three or more no votes).
 - Use only facts in the summary below. No opinions, no hype, no em dashes.
 
 Reply with the headline only.
@@ -42,6 +45,19 @@ Meeting: {body}, {date}
 
 Summary:
 {summary}"""
+
+
+def problems(headline):
+    """Rule violations to send back for one retry (empty if none)."""
+    issues = []
+    if len(headline.split()) > MAX_WORDS:
+        issues.append(f"it has {len(headline.split())} words; the limit is {MAX_WORDS}")
+    found = sorted(set(BANNED.findall(headline)))
+    if found:
+        issues.append("it uses " + ", ".join(found) + "; describe instead")
+    if re.match(r"(?i)(the )?(la )?(city )?(council|committee)\b", headline):
+        issues.append("it starts with the council or committee; start with a verb")
+    return issues
 
 
 def meeting_info(meeting_id):
@@ -74,16 +90,24 @@ def clean(text):
 def make_headline(client, meeting_id, data):
     body, date = meeting_info(meeting_id)
     summary = (data.get("newsletter_blurb") or "") + "\n\n" + (data.get("summary") or "")
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=200,
-        thinking={"type": "disabled"},
-        output_config={"effort": "low"},
-        messages=[{"role": "user", "content": PROMPT.format(
-            max_words=MAX_WORDS, body=body, date=date, summary=summary[:12000])}],
-    )
-    text = "".join(b.text for b in response.content if b.type == "text")
-    return clean(text)
+    messages = [{"role": "user", "content": PROMPT.format(
+        max_words=MAX_WORDS, body=body, date=date, summary=summary[:12000])}]
+    headline = ""
+    for _ in range(3):
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=200,
+            thinking={"type": "disabled"},
+            output_config={"effort": "low"},
+            messages=messages,
+        )
+        headline = clean("".join(b.text for b in response.content if b.type == "text"))
+        issues = problems(headline)
+        if not issues:
+            break
+        messages += [{"role": "assistant", "content": headline},
+                     {"role": "user", "content": "Rewrite it: " + "; ".join(issues) + ". Reply with the headline only."}]
+    return headline
 
 
 def main():
@@ -118,7 +142,7 @@ def main():
             continue
         body, date = meeting_info(meeting_id)
         words = len(headline.split())
-        flag = "  (long)" if words > MAX_WORDS + 3 else ""
+        flag = f"  (still breaks rules: {'; '.join(problems(headline))})" if problems(headline) else ""
         print(f"- {body}, {date}: {headline}{flag}")
         if not args.dry_run:
             data["headline"] = headline
