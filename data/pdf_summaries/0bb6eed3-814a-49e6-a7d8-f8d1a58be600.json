@@ -1,0 +1,15 @@
+{
+  "historyId": "0bb6eed3-814a-49e6-a7d8-f8d1a58be600",
+  "council_file": "25-0005-S149",
+  "meeting_id": 17594,
+  "original_filename": "Report from Los Angeles Housing Department dated 11-20-25",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to terminate rent reductions and remove 12 residential properties from the Rent Escrow Account Program (REAP), a city enforcement tool that holds a portion of tenants' rent in escrow when a landlord fails to maintain a building. LAHD states that all 12 properties have met the requirements of Los Angeles Municipal Code Section 162.08, meaning the code violations that triggered REAP have been corrected. LAHD asks that the item be placed on the December 3, 2025 City Council agenda.\n\nREAP exists to encourage landlords to repair and maintain rental housing. When a property is placed into the program, tenants' rent is reduced and the withheld amount goes into an escrow account until repairs are completed. Once LAHD's Code Enforcement Division confirms the violations are fixed, the program is closed out. For each property, the resolutions require that all orders be signed off by the enforcing agency, that no other outstanding orders remain, and that any unpaid Department of Water and Power charges be settled. Escrow funds are then applied to outstanding administrative fees, code enforcement penalties, and any unpaid rent registration fees, with any remaining balance returned to the current owner. The owners must also prepay for two extra annual systematic inspections.\n\nThe report includes detailed information for one example, 7932 W 4th St in the Fifth District (Councilmember Katy Yaroslavsky's district), owned by the Sterling Family Trust. That two-unit property was opened into REAP on August 14, 2025, with six initial violations involving fire warning devices, weatherproofing, and maintenance, and those violations have now been corrected. The 12 cases cover properties across Los Angeles, including Venice Boulevard, Patton Street, Magnolia Avenue, Adams Boulevard, Catalina Street, and San Pedro, as well as Marina del Rey.\n\nFor tenants in these buildings, the removal means their rent will return to the original amount 30 days after LAHD mails them notice, ending the rent reduction. For owners, it means regaining control of the rent and any remaining escrow balance after fees are paid, though they will face additional required inspections. The action is primarily a formal closeout that signals the repairs are complete, and it confirms that the city's enforcement process has achieved its goal of getting these properties brought up to code.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9867,
+    "output_tokens": 780,
+    "cost_usd": 0.00068835
+  }
+}

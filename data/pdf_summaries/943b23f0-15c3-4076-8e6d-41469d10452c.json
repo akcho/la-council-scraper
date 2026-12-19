@@ -1,0 +1,15 @@
+{
+  "historyId": "943b23f0-15c3-4076-8e6d-41469d10452c",
+  "council_file": "25-0005-S164",
+  "meeting_id": 17619,
+  "original_filename": "Report from Los Angeles Housing Department dated 12-23-25",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to remove eleven residential properties from the Rent Escrow Account Program (REAP), terminate the associated rent reductions, and close the escrow accounts. The request is for the matter to be calendared for the January 14, 2026 City Council agenda. LAHD states that each property has met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, meaning the code violations that triggered REAP have been corrected and outstanding utility charges have been resolved.\n\nREAP is a tool that lets tenants pay rent into an escrow account, and reduces rent, when a landlord fails to correct serious housing code violations. Once the violations are fixed and the properties are verified as compliant, LAHD recommends releasing the properties from the program. The properties involved are: 2983 W Leeward Ave; 434 N Ogden Dr; 8851 S Orchard Ave; 8886 S Vermont Ave; 4164 S Normandie Ave (three separate REAP cases, Nos. 613422, 749170, and 820490, all tied to the same parcel); 1618 S Highland Ave; 615 E Olive Ave in Venice; 1452 N Angelus Ave; and 825 N Forest Ave. The attached resolutions detail the case-specific findings. For 4164 S Normandie Ave, for example, 58 initial violations were cited (covering fire warning devices, sanitation, weatherproofing, electrical, plumbing and illegal construction), and LAHD's Code Enforcement Division independently confirmed the corrections.\n\nFor tenants, the practical effect is that rent would return to its original level, typically 30 days after LAHD notifies them, and any remaining escrowed funds would go first toward unpaid city fees and penalties, with the balance returned to the landlord. For property owners, removal ends the escrow requirement but comes with a required expedited inspection and prepayment of fees for two additional annual inspections. Council approval is needed because the removal and fund disbursement must be authorized by the City Council under the REAP ordinance.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 10581,
+    "output_tokens": 696,
+    "cost_usd": 0.0007030500000000001
+  }
+}

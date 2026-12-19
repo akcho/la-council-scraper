@@ -1,0 +1,15 @@
+{
+  "historyId": "56dc7d05-0f83-496d-af83-4e9d89fde0cc",
+  "council_file": "25-0005-S153",
+  "meeting_id": 17594,
+  "original_filename": "Report from Los Angeles Housing Department dated 11-20-25",
+  "category": "staff_report",
+  "summary": "This LAHD report recommends that the City Council terminate rent reductions and remove twelve properties from the Rent Escrow Account Program (REAP) for the December 3, 2025 council agenda. For each property, LAHD has determined that the landlord has met the requirements of LAMC Section 162.08. Under REAP, when a property has serious habitability violations, tenant rent is paid into a city-held escrow account rather than to the landlord until repairs are completed. Removing a property from REAP means the repairs have been verified, the escrow account closes, and rents return to their original levels.\n\nThe report lists twelve cases across Los Angeles and Marina del Rey, San Pedro, and other neighborhoods, including addresses on W Venice Blvd, S Magnolia Ave, E Adams Blvd, and W 12th St in San Pedro. The attached resolutions describe the process for a sample property (1241 E Adams Blvd, Case No. 862922, with two units and one unit in REAP). Violations there, related to heating and ventilation, were cited by LAHD's Code Enforcement Division on July 15, 2025, and have since been independently verified as corrected. The owner must also have paid any outstanding LADWP water and electric charges, and a contractor, Coalition for Economic Survival, provided an advisory opinion on the completed work. Before the funds are released, outstanding administrative fees, penalties, and rent registration fees are paid from the escrow account, and any remaining balance goes back to the landlord.\n\nFor tenants, the most direct impact is that rent will return to its original amount 30 days after LAHD mails a restoration notice. Tenants whose rent was reduced or paid into escrow during the violations will see their payments normalize. For owners, the process ends the escrow arrangement, but they must cover certain fees and prepay for two additional annual inspections under the Systematic Code Enforcement Program. Residents of these buildings may also see the city record a certificate ending the REAP recording with the County Recorder.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9938,
+    "output_tokens": 652,
+    "cost_usd": 0.0006599
+  }
+}

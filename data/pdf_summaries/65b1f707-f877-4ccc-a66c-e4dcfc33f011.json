@@ -1,0 +1,15 @@
+{
+  "historyId": "65b1f707-f877-4ccc-a66c-e4dcfc33f011",
+  "council_file": "21-1015-S15",
+  "meeting_id": 17692,
+  "original_filename": "Report from Mayor dated 12-23-25",
+  "category": "staff_report",
+  "summary": "The Mayor is asking the City Council to authorize the City to accept a $250,000 federal cybersecurity grant, the Fiscal Year 2024 State and Local Cybersecurity Grant Program (SLCGP), passed through the California Governor's Office of Emergency Services (Cal OES). The Mayor's Office of Public Safety (MOPS) is also seeking authority to contract with a vendor for up to $237,500 to implement a new External Vulnerability Identification Program (EVIP) using Attack Surface and Exposure Management (ASEM) software. The request includes approving the grant budget, creating a new special fund, and making related appropriation and reimbursement transfers, with MOPS administering the grant and the Information Technology Agency (ITA) carrying out the technical work.\n\nThe rationale is that the City has a significant cybersecurity gap from \"shadow IT,\" meaning departments launch internet-accessible servers, applications, and databases that are not supported or monitored by the central cybersecurity team. Each unmanaged asset is a potential entry point for attackers. The EVIP would continuously scan City on-site and cloud systems, covering over 100,000 endpoints, and flag unauthorized systems so the ITA Information Security Office can work with the responsible department to secure them. The City also cites rising risk from hybrid telework, mobile devices, IoT sensors, and the large volume of new digital assets expected for the 2026 World Cup, 2027 Super Bowl, and 2028 Olympics. The grant's performance period runs from December 1, 2024 through December 31, 2026, and no local match is required.\n\nKey details include the grant amount ($250,000), the vendor contract cap ($237,500), management and administration costs capped at 5% ($12,500, covering staff salaries and fringe benefits), and a two-phase timeline: planning and procurement in FY 2025, followed by pilot testing, citywide rollout, staff training, and evaluation in FY 2026. Success would be measured by reductions in the City's average Cyber Risk Score and increases in malware identified and threat attempts blocked. The impact is primarily on City departments, which would need to cooperate in securing unauthorized systems, and on residents, since the City's 911, public safety, sanitation, transportation, and utility services all depend on its networks. The program also aims to share lessons learned with state, local, and federal cybersecurity partners.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 57600,
+    "output_tokens": 786,
+    "cost_usd": 0.0030765
+  }
+}

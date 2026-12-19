@@ -1,0 +1,15 @@
+{
+  "historyId": "4001cb94-ff49-44ca-92de-dc8c67c83421",
+  "council_file": "25-0005-S161",
+  "meeting_id": 17711,
+  "original_filename": "Report from Los Angeles Housing Department dated 12-01-25",
+  "category": "staff_report",
+  "summary": "This report from the Los Angeles Housing Department (LAHD), dated December 1, 2025, recommends that the City Council terminate rent reductions and remove six residential properties from the Rent Escrow Account Program (REAP). REAP is a city program that, when a property has serious code violations, requires the landlord's rent payments to be held in an escrow account and can reduce tenants' rent until the violations are fixed. LAHD asks that the item be placed on the City Council agenda for December 9, 2025, so the properties can be formally removed. LAHD says all six properties have met the requirements of Los Angeles Municipal Code Section 162.08.\n\nThe rationale is that the violations at these properties have been corrected. LAHD's Code Enforcement Division independently verified the repairs, and the owners have paid any outstanding Department of Water and Power charges. The report includes a sample resolution and a property profile for 3034 E. Chaucer St. in Eagle Rock/Mount Washington (Council District 1), which had 22 initial violations, including fire warning devices, exiting, sanitation, maintenance, and plumbing/gas issues, across two units. The other properties listed are at 6405 S. 11th Ave., 1477 W. 37th Dr., 4420 S. Hoover St., and 1307 S. Rimpau Blvd., along with a second case at Chaucer St.\n\nFor tenants, the practical effect is that rent will return to its original level 30 days after LAHD mails a restoration notice. For owners, the escrow funds will first pay any unpaid administrative fees, code enforcement penalties, and rent registration fees, with any remainder returned to the current owner. The resolution also requires LAHD to conduct an expedited systematic inspection of each property, and owners must prepay for two additional annual inspections. Tenants and neighbors benefit when repairs are verified and the properties stay under ongoing inspection, while owners bear the added fees and inspection costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9485,
+    "output_tokens": 639,
+    "cost_usd": 0.000634
+  }
+}

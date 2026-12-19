@@ -1,0 +1,15 @@
+{
+  "historyId": "02e9a6c9-b63d-422d-a9b8-02f96c643337",
+  "council_file": "25-0005-S157",
+  "meeting_id": 17594,
+  "original_filename": "Report from Los Angeles Housing Department dated 11-20-25",
+  "category": "staff_report",
+  "summary": "**What is being proposed?** The Los Angeles Housing Department (LAHD) is asking the City Council to approve the removal of twelve residential properties from the Rent Escrow Account Program (REAP). For each property, this means terminating the rent reductions currently in effect, closing the associated escrow account, and restoring rents to their original levels. LAHD has requested that these items be placed on the City Council agenda for December 3, 2025.\n\n**Why?** REAP is a city enforcement tool, created under Ordinance 173810, that places rent into an escrow account and reduces rent when landlords fail to correct housing code violations. The program is designed to encourage landlords to maintain safe and sanitary housing. LAHD reports that all twelve properties have now met the requirements of Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected, outstanding utility charges have been paid to LADWP, and the relevant enforcement agencies have signed off on the required orders. The attached resolutions also note that a contractor, Inquilinos Unidos, provided an advisory opinion on the completion of the work.\n\n**Key details:** The twelve cases and their addresses are: 756357 (1035 W Venice Blvd), 826884 (370 N Patton St), 881916 (7932 W 4th St), 820067 (2666 S Magnolia Ave), 845358 (806 E 40th Pl), 862922 (1241 E Adams Blvd), 888291 (8522 W Beverlywood St), 860005 (674 S Catalina St), 640592 (20 E Privateer St, Marina del Rey), 804561 (1638 N Edgecliffe Dr), 850484 (1789 E 110th St), and 858650 (275 W 12th St, San Pedro). The attached resolution for 8522 W Beverlywood St (Case 888291, owner Bella Assets LLC, 4 units) illustrates the details: 14 initial violations related to fire warning devices, sanitation, maintenance, and plumbing/gas, all now corrected. Under the resolution, rents are restored 30 days after tenants receive notice, any leftover escrow funds go first to unpaid administrative fees and penalties, and the remainder returns to the landlord. The owner must also prepay for two additional annual inspections.\n\n**Impact:** Tenants in these buildings will see their rent return to the original amount 30 days after notification, ending the reduction they had been receiving. Property owners regain full control of their escrow funds, minus any city fees and penalties, and must cover follow-up inspection costs. For the city, the action closes these cases and confirms that the housing code violations that triggered REAP have been addressed, with an expedited inspection planned for the Beverlywood property to verify ongoing compliance.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9874,
+    "output_tokens": 913,
+    "cost_usd": 0.0007219500000000001
+  }
+}

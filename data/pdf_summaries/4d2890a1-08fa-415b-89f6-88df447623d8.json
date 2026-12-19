@@ -1,0 +1,15 @@
+{
+  "historyId": "4d2890a1-08fa-415b-89f6-88df447623d8",
+  "council_file": "25-0005-S167",
+  "meeting_id": 17619,
+  "original_filename": "Report from Los Angeles Housing Department dated 12-23-25",
+  "category": "staff_report",
+  "summary": "This LAHD report recommends that the City Council terminate rent reductions and remove 11 properties (identified by 11 REAP case numbers) from the Rent Escrow Account Program (REAP). REAP is a city enforcement tool under which rent is reduced and paid into an escrow account while a building has unresolved housing code violations. The Los Angeles Housing Department says all listed properties have met the requirements of LAMC 162.08, meaning the violations have been corrected, so the rent reductions and escrow arrangements can end. The item is requested for the City Council agenda on January 14, 2026.\n\nThe rationale is that REAP exists to push landlords to maintain safe, sanitary housing, and once the code violations are fixed and outstanding utility charges are paid, the program's purpose is fulfilled. For each property, the department's conditions include sign-off from the enforcing agency, no other outstanding orders, and payment of any LADWP electric or water charges. The resolution also directs that remaining escrow funds first cover unpaid administrative fees, outstanding penalties, and any unpaid rent registration fees, with the balance returned to the current landlord. Tenants' rent is restored to its original level 30 days after they receive written notice, and LAHD will record a certificate ending the REAP recording on each property.\n\nThe memo's attached materials give details for one example: 434 N Ogden Dr (Case No. 834789), a four-unit building owned by 434 N Ogden LLC. That case was opened September 21, 2023, cited three initial violations for illegal construction, and is now listed as \"Violations Corrected.\" The resolution also requires LAHD to conduct an expedited systematic inspection of the property, with the owner prepaying for two annual inspections and paying associated fees. Other listed properties include addresses in Leeward Ave, Orchard Ave, Vermont Ave, Normandie Ave (three cases at one address), Highland Ave, Olive Ave, Angelus Ave, and Forest Ave.\n\nFor tenants in these buildings, the main effect is that their rent will return to the pre-REAP level after notice, and the building will be subject to closer future inspections. For property owners, the change ends the escrow arrangement and releases any leftover funds, minus fees and penalties owed to the city. For the city, it closes out cases where repairs are complete and clears the way for LAHD to recover administrative costs.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9780,
+    "output_tokens": 779,
+    "cost_usd": 0.00068375
+  }
+}

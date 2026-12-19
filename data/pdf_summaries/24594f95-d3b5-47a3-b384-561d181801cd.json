@@ -1,0 +1,15 @@
+{
+  "historyId": "24594f95-d3b5-47a3-b384-561d181801cd",
+  "council_file": "25-0830",
+  "meeting_id": 17619,
+  "original_filename": "Report from City Attorney dated 11-19-25",
+  "category": "staff_report",
+  "summary": "This City Attorney report transmits a draft ordinance that would amend Section 4.307 of the Los Angeles Administrative Code by deleting Subsection (d), titled \"Non-Kaiser Full-Network HMO Option,\" and reordering the remaining Subsection (e) accordingly. The report was issued November 19, 2025, under Report No. R25-0563, and relates to Council File 25-0830. The ordinance has been approved as to form and legality by the City Attorney's Office.\n\nThe rationale centers on the City's healthcare benefit structure for employees. Subsection (d) was added in 2012 during a period of fiscal pressure, to clarify how the shared premium cost between the City and employees would be calculated for employees enrolled in Anthem Blue Cross HMO, measured against what the City paid for employees in Kaiser plans. In 2014, the provision was broadened to cover any City-identified non-Kaiser Narrow-Network HMO and the non-Kaiser Full-Network premium plan. However, for calendar year 2026 the City adopted a three-carrier insurance model through its Healthcare Request for Proposal process. Under that new model, the relational premium metric in Subsection (d) no longer produces the cost savings it was designed to achieve, and it instead limits the subsidies the City can provide to employees.\n\nKey details include the reference to Joint Labor-Management Benefits Committee Report CF 25-31, which the Personnel Department cited, and the fact that a copy of the draft was sent to the Personnel Department's Benefits Division under Council Rule 38, with its comments incorporated. The remaining portions of Section 4.307 concerning City contributions to employee healthcare costs are preserved.\n\nThe primary impact falls on City employees and their families who are enrolled in non-Kaiser HMO plans, as the repeal removes the subsidy cap so the City can offer the subsidies needed under the new three-carrier model. The change is largely administrative in its effect on the code itself, but it has practical implications for employee premium contributions and for the City's healthcare spending in 2026 and beyond.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3392,
+    "output_tokens": 687,
+    "cost_usd": 0.00034135000000000003
+  }
+}

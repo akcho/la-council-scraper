@@ -1,0 +1,15 @@
+{
+  "historyId": "1d5e50a1-095d-4931-b7b8-5a005f2efc94",
+  "council_file": "25-0412",
+  "meeting_id": 17737,
+  "original_filename": "Attachment to Report dated 3-27-25 - Findings",
+  "category": "findings",
+  "summary": "This attachment is the Collections Board of Review's Report No. 012925, dated January 29, 2025, which reviewed uncollectible delinquent accounts from two City departments and recommended or approved their removal from active accounts receivable (write-off). The Board, made up of representatives from the City Controller, the Office of Finance, and the City Administrative Officer, unanimously approved or recommended every request. The Board can approve write-offs under $5,000 per account on its own, under authority granted by City Council (CF 09-1735), but must refer accounts of $5,000 or more to the City Council for approval.\n\nThe Bureau of Sanitation (LASAN) requested the write-off of 1,525 invoices owed by 283 Industrial Users with inactive industrial wastewater permits, totaling about $271,617 to $271,671 (the report cites both figures). These fees date from the first and second billing quarters of 2020, and the three-year statute of limitations for collection has expired. The Los Angeles Housing Department (LAHD) submitted two requests. The first covers 10,095 invoices owed by 5,845 owners of 6,095 properties, totaling $4,106,441.60, with each owner owing less than $5,000. These are for services billed in 2021 through 2023, such as administrative investigations, inspections, and rent-stabilization (RSO) and SCEP-related work. The second covers 178 invoices owed by 39 owners of 83 properties, totaling $290,363.94, with each owner owing $5,000 or more. Because those amounts exceed the Board's authority, the Board recommends City Council approval.\n\nThe Board's rationale in every case is that the City has already made reasonable collection efforts, and further pursuit would cost more than it could recover. For residents, the impact is mostly on the City's books rather than on individual account holders: the debts are removed from the City's receivables, but the write-off does not necessarily erase the underlying obligation in every context, and the City Council's approval is needed for the larger LAHD block. The write-offs affect the City's financial reporting and, indirectly, the owners of the nearly 6,000 LAHD properties and the 283 industrial permit holders who were billed.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 5160,
+    "output_tokens": 709,
+    "cost_usd": 0.00043525
+  }
+}

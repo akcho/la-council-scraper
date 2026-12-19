@@ -1,0 +1,15 @@
+{
+  "historyId": "0a7c1d1d-9a39-40d8-84a8-f8359d4aa4da",
+  "council_file": "25-0005-S164",
+  "meeting_id": 17619,
+  "original_filename": "Report from Los Angeles Housing Department dated 12-23-25",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to remove 11 properties from the Rent Escrow Account Program (REAP) and to terminate the associated rent reductions and escrow accounts. LAHD has determined that each property has met the requirements of Los Angeles Municipal Code (LAMC) Section 162.08, meaning the code violations that triggered REAP enrollment have been corrected and related obligations have been resolved. The request is to calendar these cases for the City Council agenda on January 14, 2026.\n\nREAP is a program that places rent into an escrow account, and can reduce rents, when a landlord fails to correct habitability violations in a residential building. Once the violations are fixed, properties are removed from the program, rents are restored, and escrowed funds are released. The 11 properties listed include addresses in Leeward Ave, Ogden Dr, Orchard Ave, Vermont Ave, Normandie Ave (three separate cases for one address), Highland Ave, Olive Ave in Venice, Angelus Ave, and Forest Ave, spread across several Los Angeles neighborhoods. The attached resolutions for each case, using the 4164 S. Normandie Ave property as the example, show the required findings: all orders signed off by the enforcement agency, no outstanding orders, utility charges paid to LADWP, and a contractor's advisory opinion confirming the work was completed.\n\nFor residents, the impact is that tenants in these buildings will see their rents restored to the original level 30 days after notice is mailed, and the properties will have their REAP recording terminated. Any remaining escrow funds go first toward outstanding administrative fees, penalties, and registration fees owed to the City, with leftover funds returned to the current landlord. The owners must also prepay for two annual follow-up inspections, and LAHD will conduct an expedited systematic inspection of each property. Tenants and owners can contact LAHD's REAP Manager for questions about individual cases.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 10581,
+    "output_tokens": 649,
+    "cost_usd": 0.0006913
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "676cd099-405d-469a-948c-8607252f7325",
+  "council_file": "25-0412",
+  "meeting_id": 17737,
+  "original_filename": "Report from Collections Board of Review dated 3-27-25",
+  "category": "staff_report",
+  "summary": "This report, from the Collections Board of Review and dated March 27, 2025, asks the Los Angeles City Council to approve the write-off of delinquent accounts receivable owed to the Los Angeles Housing Department (LAHD). Specifically, the Board recommends that LAHD remove 178 uncollectible invoices, totaling $290,363.94, from its active receivables books. These invoices relate to 83 property accounts (identified by Assessor Parcel Numbers) owned by 39 property owners, with each account owing $5,000 or more. Under the City's Administrative Code (Sections 5.182 to 5.184), accounts of $5,000 or more cannot be removed by the Board alone and require City Council approval.\n\nThe rationale is that LAHD has exhausted reasonable collection efforts without success, and pursuing further collection would likely cost more than the amount that could realistically be recovered. The Board reached this conclusion unanimously at its January 29, 2025 meeting. The Board, which consists of the City Controller, the City Administrative Officer, and the Office of Finance, reviewed LAHD's December 24, 2024 request and found that continued efforts would be disproportionately expensive relative to the likely outcome.\n\nThe main impact is accounting. Approving the write-off decreases the City's receivable base by $290,363.94, reflecting that these debts are unlikely to be collected. It does not necessarily forgive the underlying obligations in a legal sense, but it removes them from the City's active books. For residents, this matters mainly as a matter of public fiscal accountability: it shows that certain housing-related fees owed by property owners went uncollected and that the City has decided to stop actively pursuing them. Property owners whose accounts are on the list are the most directly affected.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 4308,
+    "output_tokens": 574,
+    "cost_usd": 0.0003589
+  }
+}
