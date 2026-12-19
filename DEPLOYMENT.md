@@ -113,6 +113,17 @@ Then regenerate the site with `python generate_site.py`.
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
 
+### Weekly email
+
+`.github/workflows/weekly-newsletter.yml` runs Mondays at 15:00 UTC (7am PST)
+and emails every meeting summarized since the last email (from the last two
+weeks), through Buttondown. Recess weeks with no new meetings send nothing.
+It needs a `BUTTONDOWN_API_KEY` secret. The `NEWSLETTER_MODE` repository
+variable controls scheduled runs: `draft` (default, saves a draft in Buttondown
+for review) or `send`. Run it manually with mode `preview` to see the email
+without saving anything. Emailed meetings are recorded in
+`data/newsletter_state.json`.
+
 ### Alerts
 
 A run fails when a meeting is more than 2 days old without a summary, the PDF

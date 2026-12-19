@@ -1,0 +1,52 @@
+name: Weekly Newsletter
+
+on:
+  schedule:
+    # Mondays 15:00 UTC = 7am PST / 8am PDT, after the 14:00 daily update
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview (print only), draft (save in Buttondown) or send'
+        required: false
+        default: 'preview'
+
+permissions:
+  contents: write
+
+# Shares the daily update's group so the two never push at the same time
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install requests
+
+      - name: Compose and send
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          # Scheduled runs use the NEWSLETTER_MODE repository variable
+          # (Settings > Secrets and variables > Actions > Variables): draft or send.
+          MODE: ${{ github.event.inputs.mode || vars.NEWSLETTER_MODE || 'draft' }}
+        run: python send_newsletter.py "--${MODE}"
+
+      - name: Record meetings that were emailed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/newsletter_state.json 2>/dev/null)" ]; then
+            git add data/newsletter_state.json
+            git commit -m "Weekly email sent $(date -u '+%Y-%m-%d')"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Nothing to record"
+          fi
