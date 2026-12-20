@@ -15,6 +15,7 @@ Usage:
 
 import argparse
 import json
+from datetime import datetime, timedelta
 import os
 import re
 from pathlib import Path
@@ -66,17 +67,57 @@ Summary:
 {summary}"""
 
 
-def problems(headline):
+def problems(headline, max_words=MAX_WORDS):
     """Rule violations to send back for one retry (empty if none)."""
     issues = []
-    if len(headline.split()) > MAX_WORDS:
-        issues.append(f"it has {len(headline.split())} words; the limit is {MAX_WORDS}")
+    if len(headline.split()) > max_words:
+        issues.append(f"it has {len(headline.split())} words; the limit is {max_words}")
     found = sorted(set(BANNED.findall(headline)))
     if found:
         issues.append("it uses " + ", ".join(found) + "; describe instead")
     if re.match(r"(?i)(the )?(la )?(city )?(council|committee)\b", headline):
         issues.append("it starts with the council or committee; start with a verb")
     return issues
+
+
+# Email highlights: 2-3 bullets per meeting for the weekly email
+HIGHLIGHT_WORDS = 18
+HIGHLIGHT_DAYS = 30  # only recent meetings go into emails
+
+HIGHLIGHTS_PROMPT = """You write the bullet points for one Los Angeles City Council meeting in a weekly email. Readers skim; each bullet should tell them one thing that was decided.
+
+Rules:
+- 2 or 3 bullets, most important to residents first. Use 2 when the meeting had only two real decisions.
+- Each bullet is one sentence, {max_words} words or fewer, ending with a period.
+- Start each with a past-tense verb ("Rejected...", "Approved...", "Sent back..."). Never start with "The City Council", "The council" or the committee's name.
+- Plain words. Do not use these acronyms: LAHSA, ULA, CAO, CLA, RSO, HACLA, LAHD, TPS, LADOT, or council district numbers. Describe them instead, for example "the region's homelessness agency" (LAHSA), "the mansion tax" (Measure ULA, a tax on sales of properties over about $5 million), "rent-controlled apartments" (RSO), "the 4th District" for CD4. LA, LAPD and LAFD are fine.
+- Leave out vote counts unless the item failed or the vote was close (three or more no votes).
+- Say what THIS body did. Don't credit it with actions by other agencies or departments that it only discussed.
+- State what was decided, not its consequences or commentary. Only facts in the summary. No hype, no em dashes.
+
+Reply with a JSON array of strings only, like ["Approved ...", "Rejected ..."].
+
+Meeting: {body}, {date}
+
+Summary:
+{summary}"""
+
+CHECK_HIGHLIGHTS_PROMPT = """Check these email bullet points for a {body} meeting against the meeting summary.
+
+Bullets:
+{bullets}
+
+Each bullet must pass both tests:
+1. Every fact in it is stated in the summary.
+2. The action it describes was taken by the {body} itself at this meeting (a vote, approval, request for a report, referral), not by another agency, department or official that the meeting only discussed.
+
+Read the summary carefully for who actually did each thing.
+
+If all pass, reply with exactly: OK
+If any fail, reply with the corrected full list as a JSON array of strings only, same style: {max_words} words or fewer each, starting with a past-tense verb, no acronyms other than LA, LAPD and LAFD, no commentary.
+
+Summary:
+{summary}"""
 
 
 def meeting_info(meeting_id):
@@ -141,11 +182,75 @@ def make_headline(client, meeting_id, data):
     return headline
 
 
+def parse_list(text):
+    """JSON array of strings from a model reply, or None."""
+    m = re.search(r"\[.*\]", text, re.S)
+    if not m:
+        return None
+    try:
+        items = json.loads(m.group(0))
+    except ValueError:
+        return None
+    if not isinstance(items, list) or not all(isinstance(i, str) for i in items):
+        return None
+    return [clean(i) for i in items if i.strip()]
+
+
+def list_problems(items):
+    if not items or not 2 <= len(items) <= 3:
+        return ["give 2 or 3 bullets"]
+    return [f"bullet {n}: {p}" for n, item in enumerate(items, 1)
+            for p in problems(item, HIGHLIGHT_WORDS)]
+
+
+def make_highlights(client, meeting_id, data):
+    """2-3 fact-checked bullets of what the meeting decided, for the email."""
+    body, date = meeting_info(meeting_id)
+    summary = (data.get("newsletter_blurb") or "") + "\n\n" + (data.get("summary") or "")
+    messages = [{"role": "user", "content": HIGHLIGHTS_PROMPT.format(
+        max_words=HIGHLIGHT_WORDS, body=body, date=date, summary=summary[:12000])}]
+    items = None
+    for _ in range(3):
+        response = client.messages.create(model=MODEL, max_tokens=4000,
+                                          output_config={"effort": "medium"}, messages=messages)
+        text = "".join(b.text for b in response.content if b.type == "text")
+        items = parse_list(text)
+        issues = list_problems(items) if items is not None else ["reply with a JSON array of strings"]
+        if not issues:
+            break
+        messages += [{"role": "assistant", "content": text},
+                     {"role": "user", "content": "Rewrite them: " + "; ".join(issues) + ". Reply with the JSON array only."}]
+    if not items:
+        return None
+
+    response = client.messages.create(
+        model=MODEL, max_tokens=8000, output_config={"effort": "high"},
+        messages=[{"role": "user", "content": CHECK_HIGHLIGHTS_PROMPT.format(
+            body=body, bullets="\n".join(f"- {i}" for i in items),
+            max_words=HIGHLIGHT_WORDS, summary=summary[:12000])}])
+    verdict = "".join(b.text for b in response.content if b.type == "text").strip()
+    if verdict.rstrip(".").upper() != "OK":
+        fixed = parse_list(verdict)
+        if fixed and not list_problems(fixed):
+            print(f"  ↪️  corrected: {items}")
+            items = fixed
+    return items
+
+
+def is_recent(meeting_id, days):
+    try:
+        return datetime.fromisoformat(sort_key(meeting_id)[:10]) >= datetime.now() - timedelta(days=days)
+    except ValueError:
+        return False
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Write one-line meeting headlines")
+    parser = argparse.ArgumentParser(description="Write one-line meeting headlines and email highlights")
     parser.add_argument("--dry-run", action="store_true", help="print, don't save")
     parser.add_argument("-n", "--limit", type=int, default=0, help="newest N only (0 = all)")
     parser.add_argument("--redo", action="store_true", help="regenerate existing headlines")
+    parser.add_argument("--highlights-only", action="store_true",
+                        help="only write email highlights (meetings from the last 30 days)")
     args = parser.parse_args()
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -154,6 +259,29 @@ def main():
 
     files = sorted(SUMMARIES_DIR.glob("meeting_*_summary.json"),
                    key=lambda p: sort_key(p.stem.split("_")[1]), reverse=True)
+
+    # Email highlights for recent meetings that don't have them yet
+    for path in files:
+        meeting_id = path.stem.split("_")[1]
+        data = json.loads(path.read_text())
+        if (data.get("highlights") and not args.redo) or not is_recent(meeting_id, HIGHLIGHT_DAYS):
+            continue
+        try:
+            items = make_highlights(client, meeting_id, data)
+        except Exception as e:
+            print(f"  ⚠️  highlights {meeting_id}: {e}")
+            continue
+        if not items:
+            continue
+        body, date = meeting_info(meeting_id)
+        print(f"- {body}, {date} highlights:")
+        for item in items:
+            print(f"    • {item}")
+        data["highlights"] = items
+        path.write_text(json.dumps(data, indent=2))  # CI previews don't commit, so this is safe
+    if args.highlights_only:
+        return
+
     todo = []
     for path in files:
         data = json.loads(path.read_text())

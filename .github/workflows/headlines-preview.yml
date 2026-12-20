@@ -9,6 +9,10 @@ on:
         description: 'How many of the newest meetings to preview'
         required: false
         default: '15'
+      what:
+        description: 'headlines, or email (writes highlights, then previews the weekly email)'
+        required: false
+        default: 'headlines'
 
 permissions:
   contents: read
@@ -22,8 +26,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: pip install anthropic python-dotenv
+      - run: pip install anthropic python-dotenv requests
+      - name: Preview the weekly email
+        if: github.event.inputs.what == 'email'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python generate_headlines.py --highlights-only --redo
+          python send_newsletter.py --preview
       - name: Generate sample headlines
+        if: github.event.inputs.what != 'email'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
