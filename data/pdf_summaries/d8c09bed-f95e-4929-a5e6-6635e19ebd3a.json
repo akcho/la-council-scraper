@@ -1,0 +1,15 @@
+{
+  "historyId": "d8c09bed-f95e-4929-a5e6-6635e19ebd3a",
+  "council_file": "23-0439",
+  "meeting_id": 17559,
+  "original_filename": "Report from Police Department dated 9-05-23",
+  "category": "staff_report",
+  "summary": "This document is a September 5, 2023 letter from LAPD Chief Michel R. Moore to the Los Angeles City Council, responding to Council File 23-0439. It does not propose a new policy or ask for funding. Instead, it reports back on a request for information: the Council asked the LAPD's Office of Operations to document the volume of police calls for boarded-up, abandoned, or vacant properties in Council District 15, along with how long it took to resolve each nuisance complaint.\n\nThe reason for the request, as implied by the report, is neighborhood nuisance and public safety concerns tied to vacant buildings. Such properties often generate repeated calls for trespassing, loitering, suspicious activity, and other disturbances. The Council wanted data on how frequently police are called to these sites and how long problems persist before they are resolved, so it could consider next steps.\n\nThe report covers 23 properties across several LAPD areas, including Harbor and Southeast, for the period January 1, 2022 through June 30, 2023. Call volumes ranged from zero to ten per property. The highest-volume site was 1330 W. Pacific Coast Highway in Harbor City, with ten calls involving incidents such as shots fired, a deadly weapons suspect, a burglary, and group disturbances. Several Southeast-area properties also had multiple calls, including reports of assault, a prowler, and a traffic collision. Many properties had few or no calls, and most complaints show \"None filed\" for resolution time, indicating no formal complaint resolution was recorded.\n\nFor residents, the main impact is on those living near these vacant buildings, who face higher risks of crime, disturbances, and neighborhood blight. The letter also notes that the Area Senior Lead Officers are working with the City Attorney and the Department of Building and Safety on possible abatement proceedings, which could force owners to secure or remediate the properties. Several of the sites also coincide with LAPD problem-solving projects (SARA), which are intended to reduce future calls for service. Overall, the report gives the Council the data it needs to decide whether stronger enforcement, abatement, or property-owner accountability measures are warranted.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3391,
+    "output_tokens": 698,
+    "cost_usd": 0.00034405
+  }
+}

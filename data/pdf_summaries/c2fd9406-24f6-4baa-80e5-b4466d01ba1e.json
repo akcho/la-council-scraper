@@ -1,0 +1,15 @@
+{
+  "historyId": "c2fd9406-24f6-4baa-80e5-b4466d01ba1e",
+  "council_file": "25-0005-S143",
+  "meeting_id": 17506,
+  "original_filename": "Report from Los Angeles Housing Department dated 11-03-25",
+  "category": "staff_report",
+  "summary": "This LAHD report recommends that the City Council terminate rent reductions and remove seven properties from the Rent Escrow Account Program (REAP) at its November 12, 2025 meeting. REAP is a City program that, when a landlord fails to maintain a building in code compliance, requires tenants' rent to be paid into an escrow account and reduces rent until the violations are fixed. The LAHD recommends ending these measures for all seven properties because each has met the requirements under Los Angeles Municipal Code Section 162.08, meaning the cited violations have been corrected and the required conditions have been satisfied.\n\nThe seven REAP cases cover properties at 1029 S Union Ave (Case 860556, 31 units, violations in fire protection equipment and maintenance, status \"Violations Corrected\"), three separate cases at 815 S Bonnie Brae St (Cases 864023, 869143, and 877520), 325 W 53rd St (Case 745034), 327 N Welcome St (Case 831859), and 846 N Neptune Ave in Wilmington (Case 842587). For each property, the Code Enforcement Division independently verified the repairs, and the owner has paid any outstanding Department of Water and Power charges. Upon approval, rents will be restored to their original levels 30 days after tenants receive written notice, the REAP recording will be cleared from county records, and remaining escrow funds will first cover unpaid City administrative fees, penalties, and rent registration fees, with any leftover balance returned to the landlord. The properties will also undergo an expedited systematic inspection, and owners must prepay for two additional annual inspections.\n\nThe impact falls mainly on tenants, who regain full rent obligations after living under reduced rents and escrow arrangements while conditions were substandard, and on property owners, who regain control of escrowed funds but must pay outstanding City fees and accept added inspection requirements. For residents, the key takeaway is that these buildings have been repaired to the City's satisfaction and are being released from enforcement, while the follow-up inspections are intended to help confirm that conditions remain safe.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 9553,
+    "output_tokens": 685,
+    "cost_usd": 0.0006489000000000001
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "historyId": "f68dc1a4-9473-4459-9719-cc409d5a5060",
+  "council_file": "23-1134",
+  "meeting_id": 17594,
+  "original_filename": "Report from Housing Department dated 11-01-24",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to change how the annual allowable rent increase is calculated for apartments covered by the Rent Stabilization Ordinance (RSO). Specifically, LAHD recommends switching the inflation measure from the CPI All-Items index to the CPI All-Items Less Shelter index, setting a 2% floor and a 5% ceiling on annual increases, allowing unused increases above 5% to roll over to future years, and eliminating the extra 1% to 2% increase that landlords who pay for gas and/or electricity currently receive. The report also directs LAHD to work with the Rent Adjustment Commission to update guidelines for the \"Just and Reasonable\" rent increase program and to run outreach so landlords know about cost-recovery options.\n\nThe recommendations follow an economic study by the Economic Roundtable, commissioned under a 2023 motion, that reviewed RSO rent formulas, the effects of the COVID-era rent freeze, rising city-mandated fees and operating costs, and the link between rent increases and homelessness. Under current rules, the allowable increase is 4% for February 2024 through June 2025, and it is projected to be 3% for July 2025 through June 2026. The current formula has a 3% floor and an 8% ceiling, which can reach 10% when a landlord covers both gas and electricity. The study noted that Los Angeles' formula has been more generous than most other California rent-stabilization jurisdictions, and that the 1% to 2% utility add-on appears to exceed actual utility cost increases. LAHD argues the changes would give tenants more predictable, lower increases while still protecting landlords' ability to cover rising costs and maintain aging buildings.\n\nThe RSO covers roughly 651,000 units, about 74% of the City's multifamily housing, and most of the city's renters are rent-burdened (half pay more than 30% of income on rent). Under the proposed formula, the projected increase for July 2025 through June 2026 would be 2% rather than 3%. Tenants in RSO units would see slower rent growth in most years, which the report says could reduce displacement risk. Landlords, particularly small owners of two to four units who make up about 30% of RSO units, would receive lower allowable increases and lose the utility add-on, though LAHD proposes expanded education on existing cost-recovery programs to offset this. The report notes there is no General Fund fiscal impact from these recommendations.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 220364,
+    "output_tokens": 806,
+    "cost_usd": 0.0560985
+  }
+}

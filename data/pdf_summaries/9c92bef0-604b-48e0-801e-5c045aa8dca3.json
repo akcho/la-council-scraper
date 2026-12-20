@@ -1,0 +1,15 @@
+{
+  "historyId": "9c92bef0-604b-48e0-801e-5c045aa8dca3",
+  "council_file": "23-0439",
+  "meeting_id": 17467,
+  "original_filename": "Report from Police Department dated 9-05-23",
+  "category": "staff_report",
+  "summary": "This is a September 5, 2023 letter from LAPD Chief Michel R. Moore to the Los Angeles City Council, responding to Council File 23-0439. The Council had asked the department to report on abandoned, boarded-up, or vacant properties in Council District 15, specifically the volume of police calls for these properties and the average time from the initial complaint to resolution of the nuisance. Rather than proposing a policy action, the report is an informational response that documents police activity at these sites.\n\nThe data covers calls for service from January 1, 2022 through June 30, 2023. The enclosed table lists properties grouped by LAPD area, including Harbor and Southeast. Harbor-area properties include addresses in Wilmington, Harbor City, San Pedro, and Los Angeles, and generated 23 reported calls across several locations; one Harbor City address alone accounted for 10 calls, including reports of shots fired, a possible robbery, and an assault with a deadly weapon. Southeast-area properties in Los Angeles, San Pedro, and Gardena generated 19 calls total, with several locations reporting assault, prowler, and unknown-trouble calls. Many properties had few or no calls, while a handful drove most of the activity. Most entries show \"None filed\" for time to resolution, meaning the table does not provide a meaningful average resolution time.\n\nThe letter also says that Area Senior Lead Officers have identified the abandoned locations and are working with the City Attorney and the Department of Building and Safety on possible abatement proceedings. Several existing Scanning, Analysis, Response and Assessment (SARA) problem-solving projects overlap with these properties, though none has its own dedicated SARA project, and officers plan to discuss strategies to reduce quality-of-life problems to prevent future calls. For residents, this means the City is aware of these vacant properties, that some are associated with serious incidents, and that enforcement or cleanup actions may follow, though the report itself does not set a timeline or commit to specific outcomes.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 3391,
+    "output_tokens": 655,
+    "cost_usd": 0.0003333
+  }
+}

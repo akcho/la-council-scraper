@@ -1,0 +1,15 @@
+{
+  "historyId": "6f545fb5-1af3-428e-8ca8-449c7bba4072",
+  "council_file": "23-1177-S1",
+  "meeting_id": 17588,
+  "original_filename": "Report from Department of Transportation dated 9-22-25",
+  "category": "staff_report",
+  "summary": "This LADOT report, dated September 22, 2025 and filed under Council File 23-1177-S1, updates the City Council on autonomous vehicle (AV) operations in Los Angeles. The main recommendation is that the Council adopt a resolution supporting state and federal legislative positions for the 2025-2026 sessions that would give local governments more control over whether and how AV services are deployed. The resolution would also support legislation on local access to AV data (collisions, immobilizations, and unplanned disengagements), standardized plans for first responders and police, uniform signage, equitable regulation of shared vehicles, licensing requirements for people with varying mobility and disability needs, and local retention of assets such as parking and pricing revenue.\n\nThe rationale is that under current California law, cities have no permitting authority over AV companies and cannot set operating requirements. The California Public Utilities Commission and the Department of Motor Vehicles hold that authority, and the report says current state rules do not give the City enough insight into public safety impacts or the ability to make sure deployment supports local goals. The City is also preparing for major events, including the 2026 FIFA World Cup, the 2026 NBA All-Star Weekend, the 2027 Super Bowl, and the 2028 Olympic and Paralympic Games, which will require street closures, security perimeters, and geofencing that AV companies may not voluntarily honor.\n\nKey details include Waymo's growth in Los Angeles to over 500 vehicles covering about 120 square miles, including Santa Monica, Beverly Hills, Culver City, and Inglewood. Waymo opened service to the public in November 2024 and began freeway testing with safety drivers in January 2025. Statewide, 30 companies hold DMV testing permits, six are authorized for driverless testing, and three can offer passenger service without a safety driver. Zoox and Volkswagen/Uber have announced upcoming testing or deployment in Los Angeles. Three earlier state bills (SB 915, AB 2286, and AB 3061) failed or were vetoed, while AB 1777 was signed.\n\nThe impact falls on residents, visitors, and the public right-of-way. Local officials say better data would help them evaluate service equity, accessibility for older adults and people with disabilities, traffic and parking management, emergency response, and congestion. Transportation providers already share data with the City through the Mobility Data Specification, but AV companies are not currently required to do so. Passing state legislation that expands local authority would therefore be the main way the City could require that data sharing and coordinated event management.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 19249,
+    "output_tokens": 834,
+    "cost_usd": 0.00117095
+  }
+}

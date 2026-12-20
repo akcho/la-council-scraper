@@ -1,0 +1,15 @@
+{
+  "historyId": "c69828c5-196a-4a16-8099-1fabdfa115e9",
+  "council_file": "23-1177-S1",
+  "meeting_id": 17579,
+  "original_filename": "Report from Department of Transportation dated 9-22-25",
+  "category": "staff_report",
+  "summary": "This September 22, 2025 memo from the Los Angeles Department of Transportation (LADOT), filed under Council File 23-1177-S1, updates the City Council on autonomous vehicle (AV) operations in Los Angeles. The core recommendation asks the Council to adopt a resolution supporting state and federal legislative positions that give the City local control over whether and how AV services are deployed, with the Mayor's concurrence. The report follows earlier Council directives to explore legislation expanding the City's regulatory authority over AVs and to receive quarterly deployment updates.\n\nThe rationale is that California currently gives cities almost no power over AV companies. The California Department of Motor Vehicles (DMV) and the California Public Utilities Commission (CPUC) hold permitting authority, and local jurisdictions cannot require data sharing, set operating rules, or enforce local policy goals. LADOT says this leaves the City without adequate insight into public safety impacts. Waymo, owned by Alphabet, has expanded rapidly: as of the report it operates over 500 vehicles across roughly 120 square miles spanning much of Los Angeles, Santa Monica, Beverly Hills, Culver City, and Inglewood, and began freeway testing with employee passengers in January 2025. Zoox and Volkswagen/Uber have also announced upcoming Los Angeles mapping or testing. The City is also preparing for the 2026 FIFA World Cup, 2026 NBA All-Star Weekend, 2027 Super Bowl, and the 2028 Olympic and Paralympic Games, all of which will require street closures and security perimeters that AVs would need to respect.\n\nLADOT has sought trip-level data from AV operators, including vehicle location, trip origins and destinations, speed compliance, idle time, and vehicle status. It also wants AVs to share information through the City's Mobility Data Specification (MDS), which other City mobility programs already use. Coordination so far runs through an interdepartmental working group convened by Mayor Bass, but LADOT cannot confirm Waymo's full compliance with requests for geofencing during events and emergencies. The report notes that three prior state bills on AV regulation were vetoed or withdrawn, and that the 2025–2026 state legislative session remains open for new efforts. The resolution would also support policies on law enforcement and first-responder operating plans, uniform signage, licensing for people with varying mobility or disabilities, and retention of local assets such as parking and curb revenue. The report states there is no General Fund impact. Residents would be most affected by how AVs interact with street safety, emergency access, traffic, accessibility, and event management in their neighborhoods.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 19249,
+    "output_tokens": 881,
+    "cost_usd": 0.0011827
+  }
+}

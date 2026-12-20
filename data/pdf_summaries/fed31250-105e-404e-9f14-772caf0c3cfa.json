@@ -1,0 +1,15 @@
+{
+  "historyId": "fed31250-105e-404e-9f14-772caf0c3cfa",
+  "council_file": "23-1134",
+  "meeting_id": 17283,
+  "original_filename": "Report from Housing Department dated 11-01-24",
+  "category": "staff_report",
+  "summary": "The Los Angeles Housing Department (LAHD) is asking the City Council to change how the annual allowable rent increase is calculated for apartments covered by the Rent Stabilization Ordinance (RSO). Specifically, LAHD recommends switching the inflation index from the All-Items CPI to the All-Items Less Shelter index, setting a 2% floor and a 5% ceiling on annual increases, allowing unused increases above 5% to roll over to future years, and eliminating the extra 1–2% increase landlords can take for paying gas or electricity. LAHD also recommends updating Rent Adjustment Commission guidelines for \"Just and Reasonable\" rent increases and conducting outreach to landlords about cost-recovery programs.\n\nThe report explains that the current formula, which uses a 3% floor and an 8% ceiling (up to 10% with utility add-ons), produced increases that outpaced inflation in some years and that the 2020–2024 COVID-era rent freeze left landlords unable to pass on about 16% in cumulative increases. The recommendations draw on an economic study by the Economic Roundtable, \"Equitable Rent,\" which found that the CPI-based formula has compounded market-rate rent increases, that LA's allowable increases exceeded those in most other California cities, and that the utility add-on is disproportionate to actual utility cost increases. The study also found that rising housing costs are a primary driver of evictions and homelessness, and it noted that RSO tenants pay on average about 19% less than renters of comparable units in non-RSO housing.\n\nThe change would affect roughly 650,000 RSO rental units, about 42% of city residents, and would take effect for the period beginning July 1, 2025, when the projected increase would fall from 3% to 2%. Tenants would see smaller allowable increases, which the report frames as protection against displacement, while landlords, particularly owners of older buildings, would have less revenue growth to cover rising insurance, taxes, utilities, and maintenance costs. The report states there is no General Fund fiscal impact.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 220364,
+    "output_tokens": 671,
+    "cost_usd": 0.05592975
+  }
+}

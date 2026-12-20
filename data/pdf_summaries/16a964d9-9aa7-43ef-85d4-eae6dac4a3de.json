@@ -1,0 +1,15 @@
+{
+  "historyId": "16a964d9-9aa7-43ef-85d4-eae6dac4a3de",
+  "council_file": "25-0937",
+  "meeting_id": 17579,
+  "original_filename": "Report from City Clerk dated 8-14-25",
+  "category": "staff_report",
+  "summary": "The City Clerk, working with the City Attorney's office, is recommending a set of amendments to the Los Angeles City Election Code and asking the City Council to direct the City Attorney to draft an ordinance making those changes. The amendments fall into two groups: updates that conform the Code to recent Charter changes and state law, and clarifications that put existing practice into writing. The recommendation is not a final policy decision but a request to begin drafting the ordinance.\n\nThe main reasons for the changes are alignment and timing. Charter Amendment HH, approved by voters on November 5, 2024, changed several Charter provisions that the Election Code currently references, so Section 104 (election dates) and Section 716 (withdrawal of referendum petitions) need updating. Assembly Bill 1170, signed September 6, 2024, requires Statements of Economic Interests to be filed electronically with the Fair Political Practices Commission, which requires a change to Section 303. The petition-related amendments bring City rules in line with California Elections Code sections 9000–9005 and 9030. Because Charter Section 412 delays the effect of Election Code amendments until six months after publication, the Clerk recommends the ordinance be approved and published by September 3, 2025, so the changes take effect before the City's next election.\n\nSeveral petition-related changes stand out for residents interested in initiatives, referendums, and recall efforts. For initiative, referendum, and recall petitions, the Circulator Affidavit text would be removed from the Code and instead posted on the City Clerk's website, so it can be updated whenever state law changes without a new ordinance. An alternative approach would let the Clerk add requirements to the affidavit to match state rules. The petition title and summary preparation period would be set at 15 business days, and the signature examination period for initiative, referendum, and recall petitions would be set at 30 business days. The Clerk states there is no General Fund impact. These changes would affect petition circulators, petitioners, and the Clerk's Office staff who process petitions, and would give voters and campaigns clearer and more consistent timelines that match state standards.",
+  "processing": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 5512,
+    "output_tokens": 678,
+    "cost_usd": 0.00044510000000000003
+  }
+}
