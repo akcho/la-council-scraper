@@ -4,7 +4,7 @@ Weekly Council Reader email, sent through Buttondown.
 
 Includes every summarized meeting that hasn't been in an email yet (newest
 meetings from the last two weeks only, so a first run doesn't send the whole
-archive): its short summary and a link to the full page. Weeks with
+archive): 2-3 fact-checked bullets of what it decided and a link to the full page. Weeks with
 no new meetings (recess) send nothing.
 
 Usage:
@@ -72,6 +72,7 @@ def new_meetings(state):
             "body": body,
             "headline": (data.get("headline") or "").strip(),
             "blurb": (data.get("newsletter_blurb") or "").strip(),
+            "highlights": data.get("highlights") or [],
         })
     # Oldest first reads like the week happened; Council before committees on a day
     meetings.sort(key=lambda m: (m["date"].date(), m["body"] != "City Council"))
@@ -81,23 +82,27 @@ def new_meetings(state):
 def compose(meetings):
     """(subject, markdown body) for the email."""
     first, last = meetings[0]["date"], meetings[-1]["date"]
-    if first.month == last.month:
-        span = f"{first:%b} {first.day}" + (f" to {last.day}" if first.date() != last.date() else "")
+    if first.date() == last.date():
+        span = f"{first:%B} {first.day}"
+    elif first.month == last.month:
+        span = f"{first:%B} {first.day} to {last.day}"
     else:
-        span = f"{first:%b} {first.day} to {last:%b} {last.day}"
+        span = f"{first:%B} {first.day} to {last:%B} {last.day}"
     subject = f"LA City Council, {span}"
 
-    parts = ["What the LA City Council did this week.", ""]
+    parts = [f"What the LA City Council did, {span}.", ""]
     for m in meetings:
         d = m["date"]
         parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
         parts.append("")
-        # The blurb was written for email; the one-line headline would repeat it
-        text = m["blurb"] or m["headline"]
-        if text:
-            parts.append(text)
-            parts.append("")
-        parts.append(f"[Read the full summary]({SITE_URL}/meetings/{m['id']}.html)")
+        # Fact-checked bullets (generate_headlines.py); the headline if there are none
+        bullets = m["highlights"] or ([m["headline"]] if m["headline"] else [])
+        if bullets:
+            parts += [f"- {b}" for b in bullets]
+        elif m["blurb"]:
+            parts.append(m["blurb"])
+        parts.append("")
+        parts.append(f"[Full summary]({SITE_URL}/meetings/{m['id']}.html)")
         parts.append("")
     parts.append(f"Summaries are written by AI from the City Clerk's meeting videos. "
                  f"Every meeting is at [councilreader.com]({SITE_URL}).")
