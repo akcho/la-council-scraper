@@ -13,7 +13,9 @@ Usage:
     python send_newsletter.py --send      # send it to subscribers
 
 Needs BUTTONDOWN_API_KEY (Buttondown: Settings > API) for --draft and --send.
-Meetings already emailed are recorded in data/newsletter_state.json.
+data/newsletter_state.json records meetings already emailed (a saved draft
+counts), and holds "start_date" (no emails before it) and "relaunch" (a
+one-time first issue with its own subject, intro and start date).
 """
 
 import argparse
@@ -50,10 +52,11 @@ def meeting_details(meeting_id):
     return date, body, committee_id
 
 
-def new_meetings(state):
-    """Summarized meetings from the last LOOKBACK_DAYS not yet emailed, oldest first."""
+def new_meetings(state, since=None):
+    """Summarized meetings not yet emailed, oldest first: from `since` if given,
+    otherwise from the last LOOKBACK_DAYS."""
     sent = set(state.get("sent", []))
-    cutoff = datetime.now() - timedelta(days=LOOKBACK_DAYS)
+    cutoff = since or datetime.now() - timedelta(days=LOOKBACK_DAYS)
     meetings = []
     for path in SUMMARIES_DIR.glob("meeting_*_summary.json"):
         meeting_id = path.stem.split("_")[1]
@@ -79,8 +82,9 @@ def new_meetings(state):
     return meetings
 
 
-def compose(meetings):
-    """(subject, markdown body) for the email."""
+def compose(meetings, intro=None, subject=None):
+    """(subject, markdown body) for the email. `intro` replaces the usual
+    opening line (used once, for the relaunch issue)."""
     first, last = meetings[0]["date"], meetings[-1]["date"]
     if first.date() == last.date():
         span = f"{first:%B} {first.day}"
@@ -88,9 +92,9 @@ def compose(meetings):
         span = f"{first:%B} {first.day} to {last.day}"
     else:
         span = f"{first:%B} {first.day} to {last:%B} {last.day}"
-    subject = f"LA City Council, {span}"
+    subject = subject or f"LA City Council, {span}"
 
-    parts = [f"What the LA City Council did, {span}.", ""]
+    parts = [intro.strip(), ""] if intro else [f"What the LA City Council did, {span}.", ""]
     for m in meetings:
         d = m["date"]
         parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
@@ -133,12 +137,24 @@ def main():
     args = parser.parse_args()
 
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {"sent": []}
-    meetings = new_meetings(state)
+
+    # No emails before the launch date (previews still work)
+    start = state.get("start_date")
+    if start and datetime.now().date() < datetime.fromisoformat(start).date() and not args.preview:
+        print(f"The weekly email starts {start}; nothing sent.")
+        return
+
+    # The first issue is a one-time relaunch issue: its own intro and subject,
+    # covering meetings back to relaunch["since"]
+    relaunch = state.get("relaunch") if not state.get("relaunch_done") else None
+    since = datetime.fromisoformat(relaunch["since"]) if relaunch else None
+    meetings = new_meetings(state, since)
     if not meetings:
         print("No new meetings since the last email; nothing to send.")
         return
 
-    subject, body = compose(meetings)
+    subject, body = compose(meetings, intro=relaunch and relaunch.get("intro"),
+                            subject=relaunch and relaunch.get("subject"))
     print(f"Subject: {subject}\n\n{body}")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -155,11 +171,13 @@ def main():
     result = post_to_buttondown(subject, body, send=args.send)
     print(f"\n{'Sent' if args.send else 'Saved as a draft'} in Buttondown (email {result.get('id', '?')})")
 
-    # Only record meetings as emailed once they actually go out
-    if args.send:
-        state["sent"] = sorted(set(state.get("sent", [])) | {m["id"] for m in meetings})
-        state["last_sent"] = datetime.now().strftime("%Y-%m-%d")
-        STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
+    # Record what went out. A draft counts: it's handed to Buttondown for review
+    # and sending, and next week's email shouldn't repeat it.
+    state["sent"] = sorted(set(state.get("sent", [])) | {m["id"] for m in meetings})
+    state["last_sent"] = datetime.now().strftime("%Y-%m-%d")
+    if relaunch:
+        state["relaunch_done"] = True
+    STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
 
 
 if __name__ == "__main__":
