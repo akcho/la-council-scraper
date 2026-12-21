@@ -148,6 +148,9 @@ def main():
 
     if args.preview:
         return
+    if not os.environ.get("BUTTONDOWN_API_KEY"):
+        print("::warning::BUTTONDOWN_API_KEY isn't set yet, so the email wasn't saved or sent.")
+        return
 
     result = post_to_buttondown(subject, body, send=args.send)
     print(f"\n{'Sent' if args.send else 'Saved as a draft'} in Buttondown (email {result.get('id', '?')})")
