@@ -122,7 +122,11 @@ It needs a `BUTTONDOWN_API_KEY` secret. The `NEWSLETTER_MODE` repository
 variable controls scheduled runs: `draft` (default, saves a draft in Buttondown
 for review) or `send`. Run it manually with mode `preview` to see the email
 without saving anything. Emailed meetings are recorded in
-`data/newsletter_state.json`.
+`data/newsletter_state.json` (a saved draft counts as emailed). That file also
+holds `start_date` (no emails before it; set to 2027-01-04) and `relaunch`, a
+one-time first issue with its own subject and intro that covers meetings back
+to its `since` date. The homepage signup shows when `newsletter_enabled` is
+true in `site_config.json`.
 
 ### Alerts
 
