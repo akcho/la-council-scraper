@@ -4,18 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ meeting_title }}, {{ meeting_date }} - Council Reader</title>
+    <title>{{ page_title }}</title>
     <meta name="description" content="{{ blurb or ('Summary of the ' ~ meeting_title ~ ' on ' ~ meeting_date) }}">
-    <meta property="og:title" content="{{ meeting_title }}, {{ meeting_date }} - Council Reader">
+    <meta property="og:title" content="{{ page_title }}">
     <meta property="og:description" content="{{ blurb or ('Summary of the ' ~ meeting_title ~ ' on ' ~ meeting_date) }}">
     <meta property="og:image" content="https://councilreader.com/og-image.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://councilreader.com/meetings/{{ meeting_id }}.html">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ meeting_title }}, {{ meeting_date }} - Council Reader">
+    <meta name="twitter:title" content="{{ page_title }}">
     <meta name="twitter:description" content="{{ blurb or ('Summary of the ' ~ meeting_title ~ ' on ' ~ meeting_date) }}">
     <meta name="twitter:image" content="https://councilreader.com/og-image.png">
+    <link rel="canonical" href="https://councilreader.com/meetings/{{ meeting_id }}.html">
     <link rel="stylesheet" href="/css/style.css">
+    {% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
 </head>
 <body>
     <header>

@@ -113,6 +113,13 @@ Then regenerate the site with `python generate_site.py`.
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
 
+### Search engines
+
+`generate_seo.py` writes `site/sitemap.xml` (only pages with a summary),
+`site/robots.txt` and the IndexNow key file on every build. After a deploy the
+workflow sends the pages that changed to IndexNow, which notifies Bing and
+others; a failure there doesn't fail the run.
+
 ### Weekly email
 
 `.github/workflows/weekly-newsletter.yml` runs Mondays at 15:00 UTC (7am PST)

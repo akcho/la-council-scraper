@@ -338,6 +338,7 @@ def main():
     # Step 5: site
     run_command("python generate_site.py", "Step 5/6: Generating site HTML")
     run_command("python generate_councilfile_pages.py", "Step 5/6: Generating council file pages")
+    run_command("python generate_seo.py", "Step 5/6: Writing sitemap and robots.txt")
 
     # Step 6: deploy
     if args.no_deploy:

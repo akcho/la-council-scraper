@@ -274,6 +274,30 @@ def needs_regeneration(meeting_id):
     return False
 
 
+def article_json_ld(meeting_id, headline, context, metadata, agenda, body, date):
+    """schema.org Article for a summarized meeting, safe to put in a <script>."""
+    url = f"https://councilreader.com/meetings/{meeting_id}.html"
+    start = str((metadata or {}).get('dateTime') or agenda.get('meeting_datetime') or '')[:10]
+    event = {"@type": "Event", "name": f"Los Angeles {body} meeting, {date}"}
+    if start:
+        event["startDate"] = start
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": headline,
+        "description": context.get('blurb') or headline,
+        "url": url,
+        "mainEntityOfPage": url,
+        "image": "https://councilreader.com/og-image.png",
+        "publisher": {"@type": "Organization", "name": "Council Reader",
+                      "url": "https://councilreader.com/"},
+        "about": event,
+    }
+    if context.get('video_url'):
+        data["isBasedOn"] = context['video_url']
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def generate_meeting_page(meeting_id, force=False):
     """Generate HTML page for a single meeting.
 
@@ -379,6 +403,16 @@ def generate_meeting_page(meeting_id, force=False):
 
         context['video_summary'] = markdown_to_html(raw_summary)
         context['blurb'] = (video_summary_data.get('newsletter_blurb') or '').strip()
+        context['headline'] = (video_summary_data.get('headline') or '').strip()
+
+    # Page title: what happened, then which meeting ("Rejected a ... | City Council, December 8, 2026")
+    body = context['meeting_title'].removesuffix(' Meeting')
+    date = re.sub(r' 0(\d),', r' \1,', context['meeting_date'])
+    headline = context.get('headline', '').rstrip('.')
+    context['page_title'] = (f"{headline} | {body}, {date}" if headline
+                             else f"{context['meeting_title']}, {date} - Council Reader")
+    if headline:
+        context['json_ld'] = article_json_ld(meeting_id, headline, context, metadata, agenda, body, date)
 
     # Set up Jinja2 environment
     env = Environment(
