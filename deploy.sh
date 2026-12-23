@@ -25,6 +25,7 @@ fi
 python generate_site.py
 python aggregate_council_files.py
 python generate_councilfile_pages.py
+python generate_seo.py
 
 echo ""
 echo "Deploying to gh-pages branch..."
@@ -63,7 +64,10 @@ cd "$WORKTREE_DIR"
 git add -A
 git commit -m "Deploy site $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
 git push -f origin gh-pages
+# Pages this deploy added or changed, for IndexNow (generate_seo.py --submit)
+git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' > "$TEMP_DIR.changed" 2>/dev/null || true
 cd - > /dev/null
+mv "$TEMP_DIR.changed" indexnow_changed.txt 2>/dev/null || true
 
 # Clean up
 rm -rf "$TEMP_DIR"

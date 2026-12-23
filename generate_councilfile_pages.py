@@ -4,6 +4,8 @@ Generate HTML pages for council files showing timeline and AI summaries.
 """
 
 import json
+import textwrap
+from html import escape
 import os
 import re
 from pathlib import Path
@@ -155,13 +157,24 @@ def generate_council_file_page(file_data: Dict[str, Any], output_dir: Path, meet
     attachments = file_data.get('attachments', [])
     stats = file_data.get('stats', {})
 
+    # Agenda titles are long and unescaped; the page title takes the first words
+    plain_title = ' '.join(str(title).split())
+    # "MOTION (A - B) relative to funding for ..." -> "Funding for ..."
+    subject = re.split(r'\brelative to\s+', plain_title, maxsplit=1, flags=re.I)[-1]
+    if len(subject) >= 20:
+        plain_title = subject[0].upper() + subject[1:]
+    short_title = textwrap.shorten(plain_title, width=90, placeholder='...')
+    page_title = escape(f"{short_title} | Council File {council_file}")
+    page_description = escape(textwrap.shorten(plain_title, width=155, placeholder='...'))
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Council File {council_file} - LA Council Tracker</title>
-    <meta name="description" content="Timeline and details for Council File {council_file}: {title[:150]}">
+    <title>{page_title}</title>
+    <meta name="description" content="{page_description}">
+    <link rel="canonical" href="https://councilreader.com/councilfiles/{council_file}.html">
     <style>
         * {{
             margin: 0;
@@ -764,7 +777,8 @@ def generate_index_page(all_files: List[Dict[str, Any]], output_dir: Path, analy
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Council Files - LA Council Tracker</title>
+    <title>Council Files - Council Reader</title>
+    <link rel="canonical" href="https://councilreader.com/councilfiles/">
     <meta name="description" content="Browse all LA City Council files with timelines and AI summaries">
     <style>
         * {

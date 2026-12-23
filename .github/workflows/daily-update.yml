@@ -90,6 +90,10 @@ jobs:
       - name: Deploy to GitHub Pages
         run: ./deploy.sh
 
+      - name: Tell search engines about changed pages (IndexNow)
+        continue-on-error: true   # a search engine hiccup shouldn't fail the update
+        run: '[ -s indexnow_changed.txt ] && python generate_seo.py --submit indexnow_changed.txt || echo "Nothing submitted"'
+
       - name: Fail if pipeline reported failures
         if: steps.pipeline.outcome == 'failure'
         run: |
