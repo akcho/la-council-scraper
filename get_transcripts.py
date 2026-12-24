@@ -4,6 +4,7 @@ Get transcripts from YouTube videos using yt-dlp.
 """
 
 import json
+from html import unescape
 import subprocess
 import re
 import time
@@ -40,25 +41,32 @@ def proxy_for_attempt(proxy: str, attempt: int) -> str:
 
 
 def parse_vtt(vtt_content: str) -> str:
-    """Parse VTT subtitle file and extract text only."""
+    """Text of a VTT caption file, with each spoken line once.
 
-    lines = []
-    for line in vtt_content.split('\n'):
-        # Skip WEBVTT header, timestamps, and blank lines
-        line = line.strip()
-        if (not line or
-            line.startswith('WEBVTT') or
-            '-->' in line or
-            line.isdigit() or
-            re.match(r'^\d{2}:', line)):  # Skip timestamp lines
-            continue
+    YouTube's auto-captions scroll: every caption repeats the line above it, and
+    another holds the finished line on screen, so each line appears about three
+    times. Lines a caption carries over from the one before are dropped; a line
+    that was really said twice is kept.
+    """
+    captions = []
+    lines = vtt_content.replace('\r', '').split('\n')
+    for i, line in enumerate(lines):
+        if '-->' in line:
+            captions.append([])
+        elif captions and not (i + 1 < len(lines) and '-->' in lines[i + 1]):
+            # (a line touching the next timestamp is that caption's ID, not speech)
+            text = unescape(re.sub(r'<[^>]+>', '', line)).strip()
+            if text:
+                captions[-1].append(text)
 
-        # Remove HTML tags if any
-        line = re.sub(r'<[^>]+>', '', line)
-        if line:
-            lines.append(line)
+    kept, previous = [], []
+    for current in captions:
+        carried = next((n for n in range(min(len(previous), len(current)), 0, -1)
+                        if previous[-n:] == current[:n]), 0)
+        kept += current[carried:]
+        previous = current  # empty when the screen clears, so nothing carries over
+    return ' '.join(kept)
 
-    return ' '.join(lines)
 
 def _redact(text: str) -> str:
     """Hide proxy credentials if yt-dlp echoes a proxy URL."""
