@@ -78,6 +78,7 @@ jobs:
           git add data/processed_meetings.txt data/agendas data/video_summaries data/pdf_summaries
           [ -f data/pdf_batches.json ] && git add data/pdf_batches.json
           [ -f data/backfill_state.json ] && git add data/backfill_state.json
+          [ -f data/vote_checks.json ] && git add data/vote_checks.json
           [ -d data/transcripts ] && git add data/transcripts
           if git diff --cached --quiet; then
             echo "No data changes to commit"
@@ -93,6 +94,17 @@ jobs:
       - name: Tell search engines about changed pages (IndexNow)
         continue-on-error: true   # a search engine hiccup shouldn't fail the update
         run: '[ -s indexnow_changed.txt ] && python generate_seo.py --submit indexnow_changed.txt || echo "Nothing submitted"'
+
+      # A vote count that disagrees with the city's records gets its own issue,
+      # which stays open until someone has looked at it.
+      - name: Open vote mismatch issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s vote_check_alert.md ] || { echo "No new vote mismatches"; exit 0; }
+          { echo "@${{ github.repository_owner }}"; echo; cat vote_check_alert.md; } > vote_issue.md
+          gh label create vote-check --color fbca04 --description "Vote count differs from city records" 2>/dev/null || true
+          gh issue create --title "Check vote counts ($(date -u '+%B %-d, %Y'))" --label vote-check --body-file vote_issue.md
 
       - name: Fail if pipeline reported failures
         if: steps.pipeline.outcome == 'failure'
