@@ -40,25 +40,28 @@ def proxy_for_attempt(proxy: str, attempt: int) -> str:
 
 
 def parse_vtt(vtt_content: str) -> str:
-    """Parse VTT subtitle file and extract text only."""
+    """Text of a VTT caption file, with each spoken line once.
 
-    lines = []
-    for line in vtt_content.split('\n'):
-        # Skip WEBVTT header, timestamps, and blank lines
-        line = line.strip()
-        if (not line or
-            line.startswith('WEBVTT') or
-            '-->' in line or
-            line.isdigit() or
-            re.match(r'^\d{2}:', line)):  # Skip timestamp lines
+    YouTube's auto-captions scroll: every caption repeats the line above it, and
+    another holds the finished line on screen, so each line appears about three
+    times. Lines a caption carries over from the one before are dropped; a line
+    that was really said twice is kept.
+    """
+    kept, previous = [], []
+    for block in re.split(r'\n[ \t]*\n', vtt_content.replace('\r', '')):
+        lines = block.split('\n')
+        start = next((i for i, line in enumerate(lines) if '-->' in line), None)
+        if start is None:
+            # Header, notes, or the blank half of a scrolling caption
             continue
+        current = [re.sub(r'<[^>]+>', '', line).strip() for line in lines[start + 1:]]
+        current = [line for line in current if line]
+        carried = next((n for n in range(min(len(previous), len(current)), 0, -1)
+                        if previous[-n:] == current[:n]), 0)
+        kept += current[carried:]
+        previous = current or previous
+    return ' '.join(kept)
 
-        # Remove HTML tags if any
-        line = re.sub(r'<[^>]+>', '', line)
-        if line:
-            lines.append(line)
-
-    return ' '.join(lines)
 
 def _redact(text: str) -> str:
     """Hide proxy credentials if yt-dlp echoes a proxy URL."""
