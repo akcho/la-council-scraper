@@ -48,6 +48,7 @@ BACKFILL_STATE_FILE = Path('data/backfill_state.json')
 # Alerts: problems that fail the run (the workflow then opens a GitHub issue)
 ALERTS_FILE = Path('pipeline_alerts.txt')
 REPORT_FILE = Path('pipeline_report.md')
+VOTE_REPORT_FILE = Path('vote_check_report.txt')
 # Longer than a normal council recess; a gap this long means meetings aren't
 # being picked up (the YouTube check usually catches that much sooner)
 STALE_DAYS = 35
@@ -321,6 +322,12 @@ def main():
     run_command("python generate_headlines.py", "Step 3/6: Writing home page headlines",
                 allow_fail=True)
 
+    # Compare our vote counts with the City Clerk's records. A mismatch doesn't
+    # fail the run; the workflow opens a separate issue from vote_check_alert.md.
+    VOTE_REPORT_FILE.unlink(missing_ok=True)
+    run_command("python vote_check.py", "Step 3/6: Checking vote counts against city records",
+                allow_fail=True)
+
     run_command("python aggregate_council_files.py", "Step 4/6: Aggregating council files")
     pdf_ok = True
     if args.pdf_limit > 0:
@@ -362,6 +369,10 @@ def main():
     if backfill_failed:
         report.append(f"- Backfill failures (rate limits retried every run; missing videos skipped): {len(backfill_failed)}")
         report += [f"  - {x}" for x in backfill_failed]
+    if VOTE_REPORT_FILE.exists():
+        report.append(f"- {VOTE_REPORT_FILE.read_text().strip()}")
+    else:
+        report.append("- **Vote check didn't finish** (see logs)")
     if not pdf_ok:
         report.append("- **PDF summarization step failed** (see logs)")
 
