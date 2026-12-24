@@ -62,10 +62,12 @@ cp -r "$TEMP_DIR"/* "$WORKTREE_DIR/"
 # Commit and push from worktree
 cd "$WORKTREE_DIR"
 git add -A
+BEFORE=$(git rev-parse HEAD 2>/dev/null || true)
 git commit -m "Deploy site $(date '+%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
 git push -f origin gh-pages
-# Pages this deploy added or changed, for IndexNow (generate_seo.py --submit)
-git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' > "$TEMP_DIR.changed" 2>/dev/null || true
+# Pages this deploy added or changed, for IndexNow (generate_seo.py --submit).
+# Compare with the commit before this deploy: if nothing changed, the list is empty.
+git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' > "$TEMP_DIR.changed" 2>/dev/null || true
 cd - > /dev/null
 mv "$TEMP_DIR.changed" indexnow_changed.txt 2>/dev/null || true
 
