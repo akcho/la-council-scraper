@@ -53,6 +53,8 @@ TALLY_RE = re.compile(
     r"(?!\s*(?:percent|years?|months?|weeks?|days?|hours?|minutes?|feet|foot|miles?|"
     r"stor(?:y|ies)|units?|[ap]\.?m\b))", re.I)
 ITEM_RE = re.compile(r"\bItems?\s+(?:No\.\s*)?(\d{1,3})\b(?!\s*(?:,|and|through|to|[-–&])\s*(?:and\s*)?\d)", re.I)
+# "items 1–3 (11-0) and 6–8 (14-0)": ranges before a count in parentheses, or right after "items"
+ITEM_RANGE_RE = re.compile(r"\b\d{1,3}[-–]\d{1,3}(?=\s*\(\d{1,2}[-–]\d)|(?<=\bitems )\d{1,3}[-–]\d{1,3}", re.I)
 ANY_ITEM_RE = re.compile(r"\bItems?\s+(?:No\.\s*)?\d", re.I)
 
 
@@ -156,7 +158,7 @@ def find_tallies(texts):
     for text in texts:
         # "No. 5" and initials would split badly, but only the quoted text suffers
         for sentence in re.split(r"\n+|(?<=[.!?][\"”])\s+|(?<=[.!?])\s+(?=[A-Z\"“*-])", text):
-            tallies = [(int(m[1]), int(m[2])) for m in TALLY_RE.finditer(sentence)]
+            tallies = [(int(m[1]), int(m[2])) for m in TALLY_RE.finditer(ITEM_RANGE_RE.sub("", sentence))]
             tallies = [t for t in tallies if QUORUM <= sum(t) <= SEATS]
             items = ITEM_RE.findall(sentence)
             one_item = (len(items) == 1 and len(ANY_ITEM_RE.findall(sentence)) == 1
@@ -193,6 +195,29 @@ def compare(tallies, votes):
     return problems
 
 
+NUMBER_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven",
+                "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen")
+
+
+def announced(ours, meeting_id):
+    """Whether the meeting's captions have the clerk reading out this count.
+
+    Captions usually spell "ayes" as "eyes". Returns None without a transcript.
+    """
+    path = Path(f"data/transcripts/meeting_{meeting_id}_transcript.txt")
+    if not path.exists():
+        return None
+    text = " ".join(path.read_text().split())
+    ayes, noes = (int(n) for n in ours.split("-"))
+    said = rf"\b(?:{ayes}|{NUMBER_WORDS[ayes]}) (?:ayes|eyes|eye|yeses)\b"
+    no_word = r"(?:nos?|noes|nose|nays?)\b"
+    if noes:
+        said += rf"[,.]? (?:and )?(?:{noes}|{NUMBER_WORDS[noes]}) {no_word}"
+    else:
+        said += rf"(?![,.]? (?:and )?(?:\d+|{'|'.join(NUMBER_WORDS[1:8])}) {no_word})"
+    return bool(re.search(said, text, re.I))
+
+
 def council_meetings(since):
     """[(date, meeting id, summary data)] for council meetings, newest first."""
     out = []
@@ -218,6 +243,11 @@ def alert_text(new):
         lines.append(f"### [{day:%B} {day.day}, {day.year}](https://councilreader.com/meetings/{meeting_id}.html)")
         for p in problems:
             lines += [f"- We say **{p['ours']}**. The city lists {p['city']}.", f"  > {p['sentence']}"]
+            if p.get("announced") is not None:
+                lines += ["", "  " + ("The clerk did read out this count at some point in the meeting, so our summary "
+                                      "may match what was said and the city's record may differ."
+                                      if p["announced"] else
+                                      "This count wasn't found in the meeting's captions, so our summary may be wrong.")]
         lines += [f"- To fix: `data/video_summaries/meeting_{meeting_id}_summary.json`", ""]
     lines.append(f"Check against the city's [vote search]({SEARCH_URL}) or the meeting video. "
                  "The city calls its data unofficial, so it could be the one that's wrong; "
@@ -265,13 +295,16 @@ def main():
                         cache[date] = city.votes(date)
                     problems = compare(tallies, cache[date])
                     status = "mismatch" if problems else "match"
+                    for p in problems:
+                        p["announced"] = announced(p["ours"], meeting_id)
                     if problems and date > settled:
                         status, problems = "not checked", []  # city may still be posting
 
             counts[status] += 1
             print(f"{date} {meeting_id}: {status} ({len(tallies)} counts)")
             for p in problems:
-                print(f"    ours {p['ours']}, city {p['city']}: {p['sentence'][:200]}")
+                print(f"    ours {p['ours']}, city {p['city']}: {p['sentence'][:200]}"
+                      f" [read aloud: {p['announced']}]")
             reported = set(old.get("reported", []))
             unreported = [p for p in problems if f"{p['ours']} {p['city']}" not in reported]
             if unreported:

@@ -101,6 +101,7 @@ la-council-scraper/
 
 ### Main Pipeline
 - `run_pipeline.py` - Orchestrates the full pipeline from fetching to summarization
+- `vote_check.py` - Compares council vote counts in summaries with the City Clerk's vote search; mismatches open a `vote-check` issue
 - `generate_site.py` - Generates meeting pages and homepage
 - `generate_councilfile_pages.py` - Generates council file detail pages
 - `deploy.sh` - Deploys to GitHub Pages

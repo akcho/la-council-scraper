@@ -35,6 +35,11 @@ class VoteCheckTest(unittest.TestCase):
         self.assertEqual(self.tallies("**Item 33:** Passed 13–1 separately."), [(13, 1, "33")])
         self.assertEqual(self.tallies("Items 9, 10 and 12 through 29 passed 13-0."), [(13, 0, None)])
 
+    def test_ignores_item_ranges(self):
+        self.assertEqual(self.tallies("It approved items 1–3 (11-0) and 6–8 (14-0)."),
+                         [(11, 0, None), (14, 0, None)])
+        self.assertEqual(self.tallies("Items 6-8 passed 13-0."), [(13, 0, None)])
+
     def test_compare(self):
         def bad(text):
             return [p["ours"] for p in vc.compare(vc.find_tallies([text]), VOTES)]
