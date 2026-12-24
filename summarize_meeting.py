@@ -94,7 +94,7 @@ ABSOLUTELY DO NOT:
 
 Start the full article directly with "## What Happened" - no preamble."""
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 
 def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, str]:
@@ -121,13 +121,13 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
     client = Anthropic(api_key=api_key)
 
     try:
-        # Opus 5.5 always thinks, and thinking tokens count against max_tokens, so
+        # Opus 5.6 always thinks, and thinking tokens count against max_tokens, so
         # leave plenty of room. Streaming avoids HTTP timeouts on the long input.
         # Server-side fallback reruns the request on another model if this one
         # declines it for safety reasons.
         with client.beta.messages.stream(
             model=MODEL,
-            max_tokens=32000,
+            max_tokens=64000,
             output_config={"effort": "high"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
