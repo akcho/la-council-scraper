@@ -22,7 +22,7 @@ from pathlib import Path
 
 from anthropic import Anthropic
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 SUMMARIES_DIR = Path("data/video_summaries")
 AGENDAS_DIR = Path("data/agendas")
 MAX_WORDS = 16

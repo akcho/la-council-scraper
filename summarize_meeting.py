@@ -94,7 +94,21 @@ ABSOLUTELY DO NOT:
 
 Start the full article directly with "## What Happened" - no preamble."""
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
+
+
+def parse_outputs(response: str) -> tuple[str, str]:
+    """Split the response into (article, newsletter blurb).
+
+    Raises if either is missing. When a transcript can't be summarized (say it
+    holds only pre-meeting programming), Claude explains why instead of writing
+    the article, and that note must not be published as a summary.
+    """
+    article, _, blurb = response.partition("---NEWSLETTER---")
+    article, blurb = article.strip(), blurb.strip()
+    if "## What Happened" not in article[:300] or not blurb:
+        raise RuntimeError(f"Response isn't a meeting summary: {response.strip()[:300]!r}")
+    return article, blurb
 
 
 def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, str]:
@@ -121,13 +135,13 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
     client = Anthropic(api_key=api_key)
 
     try:
-        # Opus 5.5 always thinks, and thinking tokens count against max_tokens, so
+        # Opus 5.6 always thinks, and thinking tokens count against max_tokens, so
         # leave plenty of room. Streaming avoids HTTP timeouts on the long input.
         # Server-side fallback reruns the request on another model if this one
         # declines it for safety reasons.
         with client.beta.messages.stream(
             model=MODEL,
-            max_tokens=32000,
+            max_tokens=64000,
             output_config={"effort": "high"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
@@ -162,16 +176,7 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
         full_response = "".join(b.text for b in message.content if b.type == "text")
         print(f"✅ Got response: {len(full_response)} characters")
 
-        # Parse the two outputs
-        if "---NEWSLETTER---" in full_response:
-            parts = full_response.split("---NEWSLETTER---", 1)
-            full_summary = parts[0].strip()
-            newsletter_blurb = parts[1].strip()
-        else:
-            # Fallback if delimiter not found
-            print("⚠️  Newsletter delimiter not found, using full summary")
-            full_summary = full_response
-            newsletter_blurb = ""
+        full_summary, newsletter_blurb = parse_outputs(full_response)
 
         print(f"   Full summary: {len(full_summary)} chars")
         print(f"   Newsletter blurb: {len(newsletter_blurb)} chars")
