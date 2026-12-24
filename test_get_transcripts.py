@@ -25,6 +25,17 @@ class ParseVttTest(unittest.TestCase):
     def test_keeps_numbers_and_times(self):
         self.assertEqual(parse_vtt(cues("14", "10:00 a.m. on item", "118")), "14 10:00 a.m. on item 118")
 
+    def test_line_repeated_after_the_screen_clears(self):
+        self.assertEqual(parse_vtt(cues(" \n[music]", " \n ", " \n[music]")), "[music] [music]")
+
+    def test_first_line_blank_with_no_hold_caption(self):
+        self.assertEqual(parse_vtt(cues(" \nMotion<00:00:00.500><c> passes.</c>", " \n&gt;&gt; Next.")),
+                         "Motion passes. >> Next.")
+
+    def test_caption_ids_are_not_speech(self):
+        vtt = "WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\nHello.\n\n2\n00:00:01.000 --> 00:00:02.000\n14\n"
+        self.assertEqual(parse_vtt(vtt), "Hello. 14")
+
     def test_plain_captions(self):
         self.assertEqual(parse_vtt(cues("Good morning.", "Please call\nthe roll.")),
                          "Good morning. Please call the roll.")

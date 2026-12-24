@@ -4,6 +4,7 @@ Get transcripts from YouTube videos using yt-dlp.
 """
 
 import json
+from html import unescape
 import subprocess
 import re
 import time
@@ -47,19 +48,23 @@ def parse_vtt(vtt_content: str) -> str:
     times. Lines a caption carries over from the one before are dropped; a line
     that was really said twice is kept.
     """
+    captions = []
+    lines = vtt_content.replace('\r', '').split('\n')
+    for i, line in enumerate(lines):
+        if '-->' in line:
+            captions.append([])
+        elif captions and not (i + 1 < len(lines) and '-->' in lines[i + 1]):
+            # (a line touching the next timestamp is that caption's ID, not speech)
+            text = unescape(re.sub(r'<[^>]+>', '', line)).strip()
+            if text:
+                captions[-1].append(text)
+
     kept, previous = [], []
-    for block in re.split(r'\n[ \t]*\n', vtt_content.replace('\r', '')):
-        lines = block.split('\n')
-        start = next((i for i, line in enumerate(lines) if '-->' in line), None)
-        if start is None:
-            # Header, notes, or the blank half of a scrolling caption
-            continue
-        current = [re.sub(r'<[^>]+>', '', line).strip() for line in lines[start + 1:]]
-        current = [line for line in current if line]
+    for current in captions:
         carried = next((n for n in range(min(len(previous), len(current)), 0, -1)
                         if previous[-n:] == current[:n]), 0)
         kept += current[carried:]
-        previous = current or previous
+        previous = current  # empty when the screen clears, so nothing carries over
     return ' '.join(kept)
 
 
