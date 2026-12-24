@@ -1,0 +1,63 @@
+{
+  "failures": 0,
+  "meetings": {
+    "202611101": {
+      "date": "2026-11-10",
+      "status": "match",
+      "text": "311f10f17d89"
+    },
+    "202611131": {
+      "date": "2026-11-13",
+      "reported": [
+        "10-1 9-1 (for item 12)"
+      ],
+      "status": "mismatch",
+      "text": "33c5e9d730ff"
+    },
+    "202611171": {
+      "date": "2026-11-17",
+      "status": "match",
+      "text": "a4483607eb3f"
+    },
+    "202611181": {
+      "date": "2026-11-18",
+      "status": "match",
+      "text": "731656d7500f"
+    },
+    "202611201": {
+      "date": "2026-11-20",
+      "status": "match",
+      "text": "4b431f1191c1"
+    },
+    "202612021": {
+      "date": "2026-12-02",
+      "status": "match",
+      "text": "70007516a280"
+    },
+    "202612041": {
+      "date": "2026-12-04",
+      "status": "match",
+      "text": "d936fbfc52fe"
+    },
+    "202612081": {
+      "date": "2026-12-08",
+      "status": "not checked",
+      "text": "4b597b65fe3d"
+    },
+    "202612091": {
+      "date": "2026-12-09",
+      "status": "match",
+      "text": "f40f43a6238c"
+    },
+    "202612111": {
+      "date": "2026-12-11",
+      "status": "not checked",
+      "text": "166e1152a9c2"
+    },
+    "202612151": {
+      "date": "2026-12-15",
+      "status": "match",
+      "text": "882cbe7f1fd1"
+    }
+  }
+}
