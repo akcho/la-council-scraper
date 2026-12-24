@@ -42,10 +42,10 @@ jobs:
           python - <<'EOF_PY'
           from pathlib import Path
           from summarize_meeting import MODEL, summarize_with_claude
-          path = max(Path("data/transcripts").glob("meeting_20*_transcript.txt"))
-          summary, blurb = summarize_with_claude(path.read_text()[:60000])
+          # Newest YouTube meeting (IDs like 202612151); skip the programming aired before it starts
+          path = max(Path("data/transcripts").glob("meeting_" + "[0-9]" * 9 + "_transcript.txt"))
+          summary, blurb = summarize_with_claude(path.read_text()[100000:200000])
           print(f"MODEL {MODEL}, excerpt of {path.name}\nSUMMARY\n{summary}\nBLURB\n{blurb}")
-          assert summary and blurb, "missing summary or blurb"
           EOF_PY
       - name: Generate sample headlines
         if: github.event.inputs.what != 'email' && github.event.inputs.what != 'summary'

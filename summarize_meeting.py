@@ -97,6 +97,20 @@ Start the full article directly with "## What Happened" - no preamble."""
 MODEL = "claude-opus-5-6"
 
 
+def parse_outputs(response: str) -> tuple[str, str]:
+    """Split the response into (article, newsletter blurb).
+
+    Raises if either is missing. When a transcript can't be summarized (say it
+    holds only pre-meeting programming), Claude explains why instead of writing
+    the article, and that note must not be published as a summary.
+    """
+    article, _, blurb = response.partition("---NEWSLETTER---")
+    article, blurb = article.strip(), blurb.strip()
+    if "## What Happened" not in article[:300] or not blurb:
+        raise RuntimeError(f"Response isn't a meeting summary: {response.strip()[:300]!r}")
+    return article, blurb
+
+
 def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, str]:
     """
     Summarize meeting transcript using Claude API.
@@ -162,16 +176,7 @@ def summarize_with_claude(transcript: str, api_key: str = None) -> tuple[str, st
         full_response = "".join(b.text for b in message.content if b.type == "text")
         print(f"✅ Got response: {len(full_response)} characters")
 
-        # Parse the two outputs
-        if "---NEWSLETTER---" in full_response:
-            parts = full_response.split("---NEWSLETTER---", 1)
-            full_summary = parts[0].strip()
-            newsletter_blurb = parts[1].strip()
-        else:
-            # Fallback if delimiter not found
-            print("⚠️  Newsletter delimiter not found, using full summary")
-            full_summary = full_response
-            newsletter_blurb = ""
+        full_summary, newsletter_blurb = parse_outputs(full_response)
 
         print(f"   Full summary: {len(full_summary)} chars")
         print(f"   Newsletter blurb: {len(newsletter_blurb)} chars")
