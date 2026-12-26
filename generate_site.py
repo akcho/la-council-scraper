@@ -274,13 +274,11 @@ def needs_regeneration(meeting_id):
     return False
 
 
-def article_json_ld(meeting_id, headline, context, metadata, agenda, body, date):
+def article_json_ld(meeting_id, headline, context):
     """schema.org Article for a summarized meeting, safe to put in a <script>."""
     url = f"https://councilreader.com/meetings/{meeting_id}.html"
-    start = str((metadata or {}).get('dateTime') or agenda.get('meeting_datetime') or '')[:10]
-    event = {"@type": "Event", "name": f"Los Angeles {body} meeting, {date}"}
-    if start:
-        event["startDate"] = start
+    # No schema.org Event: Google treats it as an event listing and rejects it
+    # without a location. These pages are articles about past meetings.
     data = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -291,7 +289,6 @@ def article_json_ld(meeting_id, headline, context, metadata, agenda, body, date)
         "image": "https://councilreader.com/og-image.png",
         "publisher": {"@type": "Organization", "name": "Council Reader",
                       "url": "https://councilreader.com/"},
-        "about": event,
     }
     if context.get('video_url'):
         data["isBasedOn"] = context['video_url']
@@ -412,7 +409,7 @@ def generate_meeting_page(meeting_id, force=False):
     context['page_title'] = (f"{headline} | {body}, {date}" if headline
                              else f"{context['meeting_title']}, {date} - Council Reader")
     if headline:
-        context['json_ld'] = article_json_ld(meeting_id, headline, context, metadata, agenda, body, date)
+        context['json_ld'] = article_json_ld(meeting_id, headline, context)
 
     # Set up Jinja2 environment
     env = Environment(

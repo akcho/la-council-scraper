@@ -561,8 +561,8 @@ def generate_council_file_page(file_data: Dict[str, Any], output_dir: Path, meet
     <header>
         <div class="container">
             <div class="breadcrumb">
-                <a href="../index.html">Home</a> /
-                <a href="index.html">Council files</a> /
+                <a href="/">Home</a> /
+                <a href="/councilfiles/">Council files</a> /
                 {council_file}
             </div>
             <div class="file-number">{council_file}</div>
@@ -995,7 +995,7 @@ def generate_index_page(all_files: List[Dict[str, Any]], output_dir: Path, analy
     <header>
         <div class="container">
             <div class="breadcrumb">
-                <a href="../index.html">Home</a> / Council files
+                <a href="/">Home</a> / Council files
             </div>
             <h1>Council files</h1>
             <p class="subtitle">Track issues across multiple meetings</p>
