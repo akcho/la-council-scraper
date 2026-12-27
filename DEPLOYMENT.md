@@ -133,7 +133,9 @@ without saving anything. Emailed meetings are recorded in
 holds `start_date` (no emails before it; set to 2027-01-04) and `relaunch`, a
 one-time first issue with its own subject and intro that covers meetings back
 to its `since` date. The homepage signup shows when `newsletter_enabled` is
-true in `site_config.json`.
+true in `site_config.json`. In Buttondown, set the page people see
+after confirming (`subscription_confirmation_redirect_url`) to
+`https://councilreader.com/?subscribed`, which shows them they're signed up.
 
 ### Alerts
 
