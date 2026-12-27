@@ -34,6 +34,7 @@ INDEXNOW_BATCH = 10000  # most URLs IndexNow takes per request
 def sitemap_paths():
     """Site-relative paths ('' is the home page), only for pages that exist."""
     paths = ["", "about.html", "councilfiles/"]
+    paths += [f"{name}.html" for name in json.loads(Path("data/issue_pages.json").read_text())]
     for f in sorted(SUMMARIES_DIR.glob("meeting_*_summary.json"), reverse=True):
         path = f"meetings/{f.stem.split('_')[1]}.html"
         if (SITE_DIR / path).exists():

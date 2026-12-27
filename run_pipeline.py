@@ -328,6 +328,11 @@ def main():
     run_command("python vote_check.py", "Step 3/6: Checking vote counts against city records",
                 allow_fail=True)
 
+    # A new meeting may make a hand-written issue page stale; the workflow opens
+    # a GitHub issue from issue_page_alert.md.
+    run_command("python issue_pages.py", "Step 3/6: Checking issue pages for new mentions",
+                allow_fail=True)
+
     run_command("python aggregate_council_files.py", "Step 4/6: Aggregating council files")
     pdf_ok = True
     if args.pdf_limit > 0:

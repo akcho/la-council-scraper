@@ -470,6 +470,14 @@ def generate_about_page():
     return output_file
 
 
+def generate_issue_pages():
+    """Hand-written pages about one issue, listed in data/issue_pages.json."""
+    for name, page in json.loads(Path("data/issue_pages.json").read_text()).items():
+        d = datetime.strptime(page["updated"], "%Y-%m-%d")
+        render_page(f"{name}.html", Path("site") / f"{name}.html",
+                    updated=f"{d:%B} {d.day}, {d.year}", updated_iso=page["updated"])
+
+
 def render_page(template_name, output_path, **context):
     config = load_site_config()
     if config.get('analytics_script'):
@@ -646,6 +654,7 @@ def generate_all_meetings():
         print()
         generate_index_page(meetings_data)
         generate_about_page()
+        generate_issue_pages()
 
     # Summary
     print()
@@ -739,6 +748,7 @@ def generate_all_meetings_forced():
         print()
         generate_index_page(meetings_data)
         generate_about_page()
+        generate_issue_pages()
 
     print()
     print(f"Generated {len(generated)} meeting page(s)")
