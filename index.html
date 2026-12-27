@@ -29,6 +29,41 @@
             <input type="hidden" value="1" name="embed" />
             <input type="submit" value="Get it by email" />
         </form>
+        <p class="newsletter-status" role="status" hidden></p>
+        <script>
+        // Sign up without leaving the page (Buttondown otherwise shows its own site).
+        // Without JavaScript the form still posts to Buttondown.
+        (function () {
+            var form = document.querySelector('.newsletter-form');
+            var status = document.querySelector('.newsletter-status');
+            var button = form.querySelector('[type=submit]');
+            function say(text) { status.textContent = text; status.hidden = false; }
+            form.addEventListener('submit', function (event) {
+                if (!window.fetch || !window.URLSearchParams) return;
+                event.preventDefault();
+                button.disabled = true;
+                // Buttondown answers a successful signup with a redirect to its own site
+                fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), redirect: 'manual' })
+                    .then(function (response) {
+                        if (response.ok || response.type === 'opaqueredirect') {
+                            form.hidden = true;
+                            say('Thanks! If you get an email asking you to confirm, click the link in it.');
+                            return;
+                        }
+                        button.disabled = false;
+                        return response.text().then(function (html) {
+                            say(/already/i.test(html) ? "You're already signed up."
+                                : /not valid/i.test(html) ? "That email address doesn't look right. Please check it."
+                                : "That didn't work. Please try again in a few minutes.");
+                        });
+                    })
+                    .catch(function () {
+                        button.disabled = false;
+                        say("That didn't work. Please try again in a few minutes.");
+                    });
+            });
+        })();
+        </script>
         
 
         
