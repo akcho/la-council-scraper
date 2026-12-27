@@ -113,6 +113,13 @@ Then regenerate the site with `python generate_site.py`.
 5. Commits new data (`data/agendas`, `data/video_summaries`, `data/pdf_summaries`,
    `data/transcripts`, `data/pdf_batches.json`, `data/backfill_state.json`) to `master`, then rebuilds and deploys `gh-pages`
 
+### Issue pages
+
+Pages like `mansion-tax.html` say where one issue stands. They're written by
+hand in `templates/` and listed in `data/issue_pages.json`. When a new meeting
+mentions the issue, `issue_pages.py` has the daily run open a `page-update`
+issue, so someone can check whether the page is still right.
+
 ### Search engines
 
 `generate_seo.py` writes `site/sitemap.xml` (only pages with a summary),

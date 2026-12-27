@@ -79,6 +79,7 @@ jobs:
           [ -f data/pdf_batches.json ] && git add data/pdf_batches.json
           [ -f data/backfill_state.json ] && git add data/backfill_state.json
           [ -f data/vote_checks.json ] && git add data/vote_checks.json
+          git add data/issue_pages.json
           [ -d data/transcripts ] && git add data/transcripts
           if git diff --cached --quiet; then
             echo "No data changes to commit"
@@ -105,6 +106,15 @@ jobs:
           { echo "@${{ github.repository_owner }}"; echo; cat vote_check_alert.md; } > vote_issue.md
           gh label create vote-check --color fbca04 --description "Vote count differs from city records" 2>/dev/null || true
           gh issue create --title "Check vote counts ($(date -u '+%B %-d, %Y'))" --label vote-check --body-file vote_issue.md
+
+      - name: Open issue when an issue page may need updating
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s issue_page_alert.md ] || { echo "No issue pages to update"; exit 0; }
+          { echo "@${{ github.repository_owner }}"; echo; cat issue_page_alert.md; } > page_issue.md
+          gh label create page-update --color 0e8a16 --description "An issue page may be out of date" 2>/dev/null || true
+          gh issue create --title "Issue page may need an update ($(date -u '+%B %-d, %Y'))" --label page-update --body-file page_issue.md
 
       - name: Fail if pipeline reported failures
         if: steps.pipeline.outcome == 'failure'
