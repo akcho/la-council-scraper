@@ -38,6 +38,12 @@
             var status = document.querySelector('.newsletter-status');
             var button = form.querySelector('[type=submit]');
             function say(text) { status.textContent = text; status.hidden = false; }
+            // Buttondown sends people here from the link in its confirmation email
+            if (/[?&]subscribed\b/.test(location.search)) {
+                form.hidden = true;
+                say("You're signed up. Emails go out on Monday mornings.");
+                return;
+            }
             form.addEventListener('submit', function (event) {
                 if (!window.fetch || !window.URLSearchParams) return;
                 event.preventDefault();
@@ -47,7 +53,7 @@
                     .then(function (response) {
                         if (response.ok || response.type === 'opaqueredirect') {
                             form.hidden = true;
-                            say('Thanks! If you get an email asking you to confirm, click the link in it.');
+                            say('Almost done! Click the link in the email we just sent you.');
                             return;
                         }
                         button.disabled = false;
