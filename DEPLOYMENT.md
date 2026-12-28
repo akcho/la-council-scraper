@@ -115,8 +115,9 @@ Then regenerate the site with `python generate_site.py`.
 
 ### Issue pages
 
-Pages like `mansion-tax.html` say where one issue stands. They're written by
-hand in `templates/` and listed in `data/issue_pages.json`. When a new meeting
+`issues.html` lists pages that each say where one issue stands, like
+`mansion-tax.html`. They're written by hand in `templates/` (extending
+`issue.html`) and listed in `data/issue_pages.json`. When a new meeting
 mentions the issue, `issue_pages.py` has the daily run open a `page-update`
 issue, so someone can check whether the page is still right.
 

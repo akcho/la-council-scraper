@@ -1,6 +1,8 @@
 {
   "mansion-tax": {
     "title": "Is LA changing its mansion tax?",
+    "answer": "Not for most sales yet.",
+    "description": "Not for most sales yet. Where Measure ULA stands, what it costs, and every major LA City Council vote on it in 2026.",
     "updated": "2026-12-27",
     "pattern": "\\bULA\\b|\\bMeasure TE\\b|mansion tax",
     "seen": [
@@ -35,6 +37,58 @@
       "202612025",
       "202612081",
       "20663"
+    ]
+  },
+  "lahsa": {
+    "title": "Is LA leaving LAHSA?",
+    "answer": "Yes, but not until 2028.",
+    "description": "Yes, but not until 2028. What has changed at the homelessness agency, what happens next, and how the LA City Council voted.",
+    "updated": "2026-12-27",
+    "pattern": "\\bLAHSA\\b",
+    "seen": [
+      "17590",
+      "17691",
+      "17750",
+      "17752",
+      "17807",
+      "17829",
+      "17876",
+      "17894",
+      "18105",
+      "18241",
+      "18328",
+      "18364",
+      "18474",
+      "18525",
+      "18575",
+      "18628",
+      "18636",
+      "19640",
+      "202610287",
+      "202611107",
+      "202612041",
+      "202612097",
+      "202612111",
+      "23734",
+      "23760",
+      "23786"
+    ]
+  },
+  "license-plate-cameras": {
+    "title": "Can LAPD use license plate cameras?",
+    "answer": "Yes. The council tried to block a new test and fell one vote short.",
+    "description": "Yes. LAPD can test new Axon cameras after a council veto fell one vote short. Every council vote on the cameras and the Axon contract.",
+    "updated": "2026-12-27",
+    "pattern": "\\bAxon\\b|\\bFlock\\b|license plate (?:reader|camera)|\\bALPR",
+    "seen": [
+      "17619",
+      "18410",
+      "202610271",
+      "202610287",
+      "202612081",
+      "202612091",
+      "202612111",
+      "23726"
     ]
   }
 }

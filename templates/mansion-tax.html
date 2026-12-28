@@ -1,28 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Is LA changing its mansion tax? | Council Reader</title>
-    {% set description = "Not for most sales yet. Where Measure ULA stands, what it costs, and every major LA City Council vote on it in 2026." %}
-    <meta name="description" content="{{ description }}">
-    <meta property="og:title" content="Is LA changing its mansion tax?">
-    <meta property="og:description" content="{{ description }}">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://councilreader.com/mansion-tax.html">
-    <meta property="og:image" content="https://councilreader.com/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://councilreader.com/mansion-tax.html">
-    <link rel="stylesheet" href="/css/style.css">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is LA changing its mansion tax?", "description": "{{ description }}", "url": "https://councilreader.com/mansion-tax.html", "mainEntityOfPage": "https://councilreader.com/mansion-tax.html", "image": "https://councilreader.com/og-image.png", "dateModified": "{{ updated_iso }}", "publisher": {"@type": "Organization", "name": "Council Reader", "url": "https://councilreader.com/"}}</script>
-</head>
-<body class="home">
-    <main class="home-main issue-page">
-        <p class="muted"><a href="/">← All Meetings</a></p>
-        <h1>Is LA changing its mansion tax?</h1>
+{% extends "issue.html" %}
+{% block answer %}
         <p><strong>Not for most sales yet.</strong> Measure ULA still applies to nearly any property sold in the city for more than $5.4 million. In November, voters exempted homes damaged in the Palisades fire. The council also wants a lower rate for some new apartment buildings, but that isn't law yet.</p>
-        <p class="muted">Updated <time datetime="{{ updated_iso }}">{{ updated }}</time></p>
-
+{% endblock %}
+{% block details %}
         <h2>What it costs</h2>
         <table>
             <tr><th>Sale price</th><th>Tax on the full price</th></tr>
@@ -53,15 +33,4 @@
             <li><a href="/meetings/18193.html">Apr 29</a>: Voted 11-0 to spend $360 million on 80 housing projects.</li>
             <li><a href="/meetings/17921.html">Mar 11</a>: Voted 15-0 to create a committee to review the tax.</li>
         </ul>
-    </main>
-
-    <footer class="home-footer">
-        <a href="/councilfiles/">Council files</a>
-        <a href="/about.html">About</a>
-    </footer>
-
-    {% if analytics_script %}
-    {{ analytics_script | safe }}
-    {% endif %}
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA City Council issues | Council Reader</title>
+    <meta name="description" content="Where LA City Council issues stand now, with every major vote: the mansion tax, LAHSA and license plate cameras.">
+    <meta property="og:title" content="LA City Council issues">
+    <meta property="og:description" content="Where LA City Council issues stand now, with every major vote: the mansion tax, LAHSA and license plate cameras.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://councilreader.com/issues.html">
+    <meta property="og:image" content="https://councilreader.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://councilreader.com/issues.html">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="home">
+    <main class="home-main issue-page">
+        <p class="muted"><a href="/">← All Meetings</a></p>
+        <h1>Issues</h1>
+        <ul class="issue-list">
+            {% for name, page in pages.items() %}
+            <li><a href="/{{ name }}.html">{{ page.title }}</a><br>{{ page.answer }}</li>
+            {% endfor %}
+        </ul>
+    </main>
+
+    <footer class="home-footer">
+        <a href="/issues.html">Issues</a>
+        <a href="/councilfiles/">Council files</a>
+        <a href="/about.html">About</a>
+    </footer>
+
+    {% if analytics_script %}
+    {{ analytics_script | safe }}
+    {% endif %}
+</body>
+</html>
