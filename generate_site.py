@@ -471,11 +471,24 @@ def generate_about_page():
 
 
 def generate_issue_pages():
-    """Hand-written pages about one issue, listed in data/issue_pages.json."""
-    for name, page in json.loads(Path("data/issue_pages.json").read_text()).items():
+    """Hand-written pages about one issue each (data/issue_pages.json), and the
+    page that lists them."""
+    pages = json.loads(Path("data/issue_pages.json").read_text())
+    for name, page in pages.items():
         d = datetime.strptime(page["updated"], "%Y-%m-%d")
-        render_page(f"{name}.html", Path("site") / f"{name}.html",
-                    updated=f"{d:%B} {d.day}, {d.year}", updated_iso=page["updated"])
+        url = f"https://councilreader.com/{name}.html"
+        json_ld = json.dumps({
+            "@context": "https://schema.org", "@type": "Article",
+            "headline": page["title"], "description": page["description"],
+            "url": url, "mainEntityOfPage": url,
+            "image": "https://councilreader.com/og-image.png",
+            "dateModified": page["updated"],
+            "publisher": {"@type": "Organization", "name": "Council Reader",
+                          "url": "https://councilreader.com/"},
+        }, ensure_ascii=False).replace("<", "\\u003c")
+        render_page(f"{name}.html", Path("site") / f"{name}.html", name=name, page=page,
+                    updated=f"{d:%B} {d.day}, {d.year}", json_ld=json_ld)
+    render_page("issues.html", Path("site") / "issues.html", pages=pages)
 
 
 def render_page(template_name, output_path, **context):

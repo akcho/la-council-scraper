@@ -1,0 +1,39 @@
+{# Shared layout for hand-written issue pages; see data/issue_pages.json #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} | Council Reader</title>
+    <meta name="description" content="{{ page.description }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://councilreader.com/{{ name }}.html">
+    <meta property="og:image" content="https://councilreader.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://councilreader.com/{{ name }}.html">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="application/ld+json">{{ json_ld | safe }}</script>
+</head>
+<body class="home">
+    <main class="home-main issue-page">
+        <p class="muted"><a href="/issues.html">← Issues</a></p>
+        <h1>{{ page.title }}</h1>
+        {% block answer %}{% endblock %}
+        <p class="muted">Updated <time datetime="{{ page.updated }}">{{ updated }}</time></p>
+
+        {% block details %}{% endblock %}
+    </main>
+
+    <footer class="home-footer">
+        <a href="/issues.html">Issues</a>
+        <a href="/councilfiles/">Council files</a>
+        <a href="/about.html">About</a>
+    </footer>
+
+    {% if analytics_script %}
+    {{ analytics_script | safe }}
+    {% endif %}
+</body>
+</html>
