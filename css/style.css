@@ -690,6 +690,19 @@ body.home {
     margin: 0.6rem 0;
 }
 
+.issue-page .issue-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.issue-page .issue-list li {
+    margin: 1.25rem 0;
+}
+
+.issue-page .issue-list a {
+    font-weight: 600;
+}
+
 .issue-page table {
     width: 100%;
     border-collapse: collapse;
