@@ -83,8 +83,8 @@ def new_meetings(state, since=None):
 
 
 def compose(meetings, intro=None, subject=None):
-    """(subject, markdown body) for the email. `intro` replaces the usual
-    opening line (used once, for the relaunch issue)."""
+    """(subject, markdown body) for the email. `intro` goes above the
+    meetings (used once, for the relaunch issue)."""
     first, last = meetings[0]["date"], meetings[-1]["date"]
     if first.date() == last.date():
         span = f"{first:%B} {first.day}"
@@ -94,7 +94,7 @@ def compose(meetings, intro=None, subject=None):
         span = f"{first:%B} {first.day} to {last:%B} {last.day}"
     subject = subject or f"LA City Council, {span}"
 
-    parts = [intro.strip(), ""] if intro else [f"What the LA City Council did, {span}.", ""]
+    parts = [intro.strip(), ""] if intro else []
     for m in meetings:
         d = m["date"]
         parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
