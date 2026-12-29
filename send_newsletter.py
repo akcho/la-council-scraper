@@ -82,9 +82,10 @@ def new_meetings(state, since=None):
     return meetings
 
 
-def compose(meetings, intro=None, subject=None):
-    """(subject, markdown body) for the email. `intro` goes above the
-    meetings (used once, for the relaunch issue)."""
+def compose(meetings, intro=None, subject=None, outro=None, bullets_for=None):
+    """(subject, markdown body) for the email. The rest is used once, for the
+    relaunch issue: `intro` goes above the meetings, `outro` below them, and
+    `bullets_for` replaces a meeting's bullets ({meeting id: [bullets]})."""
     first, last = meetings[0]["date"], meetings[-1]["date"]
     if first.date() == last.date():
         span = f"{first:%B} {first.day}"
@@ -100,7 +101,7 @@ def compose(meetings, intro=None, subject=None):
         parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
         parts.append("")
         # Fact-checked bullets (generate_headlines.py); the headline if there are none
-        bullets = m["highlights"] or ([m["headline"]] if m["headline"] else [])
+        bullets = (bullets_for or {}).get(m["id"]) or m["highlights"] or ([m["headline"]] if m["headline"] else [])
         if bullets:
             parts += [f"- {b}" for b in bullets]
         elif m["blurb"]:
@@ -108,6 +109,8 @@ def compose(meetings, intro=None, subject=None):
         parts.append("")
         parts.append(f"[Full summary]({SITE_URL}/meetings/{m['id']}.html)")
         parts.append("")
+    if outro:
+        parts += [outro.strip(), ""]
     parts.append(f"Summaries are written by AI from the City Clerk's meeting videos. "
                  f"Every meeting is at [councilreader.com]({SITE_URL}).")
     return subject, "\n".join(parts)
@@ -154,7 +157,9 @@ def main():
         return
 
     subject, body = compose(meetings, intro=relaunch and relaunch.get("intro"),
-                            subject=relaunch and relaunch.get("subject"))
+                            subject=relaunch and relaunch.get("subject"),
+                            outro=relaunch and relaunch.get("outro"),
+                            bullets_for=relaunch and relaunch.get("bullets"))
     print(f"Subject: {subject}\n\n{body}")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
