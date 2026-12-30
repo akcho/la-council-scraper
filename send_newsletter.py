@@ -82,10 +82,9 @@ def new_meetings(state, since=None):
     return meetings
 
 
-def compose(meetings, intro=None, subject=None, outro=None, bullets_for=None):
+def compose(meetings, intro=None, subject=None, outro=None):
     """(subject, markdown body) for the email. The rest is used once, for the
-    relaunch issue: `intro` goes above the meetings, `outro` below them, and
-    `bullets_for` replaces a meeting's bullets ({meeting id: [bullets]})."""
+    relaunch issue: `intro` goes above the meetings, `outro` below them."""
     first, last = meetings[0]["date"], meetings[-1]["date"]
     if first.date() == last.date():
         span = f"{first:%B} {first.day}"
@@ -101,7 +100,7 @@ def compose(meetings, intro=None, subject=None, outro=None, bullets_for=None):
         parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
         parts.append("")
         # Fact-checked bullets (generate_headlines.py); the headline if there are none
-        bullets = (bullets_for or {}).get(m["id"]) or m["highlights"] or ([m["headline"]] if m["headline"] else [])
+        bullets = m["highlights"] or ([m["headline"]] if m["headline"] else [])
         if bullets:
             parts += [f"- {b}" for b in bullets]
         elif m["blurb"]:
@@ -158,8 +157,7 @@ def main():
 
     subject, body = compose(meetings, intro=relaunch and relaunch.get("intro"),
                             subject=relaunch and relaunch.get("subject"),
-                            outro=relaunch and relaunch.get("outro"),
-                            bullets_for=relaunch and relaunch.get("bullets"))
+                            outro=relaunch and relaunch.get("outro"))
     print(f"Subject: {subject}\n\n{body}")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
