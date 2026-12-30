@@ -4,7 +4,7 @@ Weekly Council Reader email, sent through Buttondown.
 
 Includes every summarized meeting that hasn't been in an email yet (newest
 meetings from the last two weeks only, so a first run doesn't send the whole
-archive): 2-3 fact-checked bullets of what it decided and a link to the full page. Weeks with
+archive): 2-3 fact-checked bullets of what it decided under a heading that links to the full page. Weeks with
 no new meetings (recess) send nothing.
 
 Usage:
@@ -97,7 +97,7 @@ def compose(meetings, intro=None, subject=None, outro=None):
     parts = [intro.strip(), ""] if intro else []
     for m in meetings:
         d = m["date"]
-        parts.append(f"## {m['body']}, {d:%A}, {d:%B} {d.day}")
+        parts.append(f"## [{m['body']}, {d:%A}, {d:%B} {d.day}]({SITE_URL}/meetings/{m['id']}.html)")
         parts.append("")
         # Fact-checked bullets (generate_headlines.py); the headline if there are none
         bullets = m["highlights"] or ([m["headline"]] if m["headline"] else [])
@@ -105,8 +105,6 @@ def compose(meetings, intro=None, subject=None, outro=None):
             parts += [f"- {b}" for b in bullets]
         elif m["blurb"]:
             parts.append(m["blurb"])
-        parts.append("")
-        parts.append(f"[Full summary]({SITE_URL}/meetings/{m['id']}.html)")
         parts.append("")
     if outro:
         parts += [outro.strip(), ""]
